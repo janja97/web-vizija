@@ -32,7 +32,7 @@
 
       </div>
 
-      <nav class="footer-markets" aria-label="Izrada web stranica po državama">
+      <nav class="footer-markets" aria-label="Izrada web stranica po lokacijama">
         <router-link v-for="m in marketList" :key="m.key" :to="`/${m.slug}`">{{ m.introHeading }}</router-link>
       </nav>
 

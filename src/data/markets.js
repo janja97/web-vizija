@@ -77,6 +77,30 @@ export const markets = {
     areaServed: 'Montenegro',
     hreflang: 'sr-ME',
   },
+  // Gradska stranica (sjedište) — nije jezična varijanta, pa nema hreflang
+  mostar: {
+    type: 'city',
+    slug: 'izrada-web-stranica-mostar',
+    country: 'Mostar · Hercegovina',
+    countryShort: 'Mostar',
+    flag: '📍',
+    title: 'Izrada web stranica Mostar | Web shop i aplikacije | Web Vizija',
+    metaDescription: 'Izrada web stranica u Mostaru od 250 €, web shopova i aplikacija od 1.500 €. Lokalni web developer — sastanak uživo u Mostaru, isporuka za 7–14 dana.',
+    eyebrow: 'Lokalni web developer iz Mostara',
+    heroTitleHtml: 'Izrada web stranica<br>u <em>Mostaru</em><br>— uživo, bez posrednika.',
+    heroDesc: 'Web stranice, web shopovi i web aplikacije za firme, obrte, apartmane i ugostitelje iz Mostara i Hercegovine. Dogovor uz kafu, direktna komunikacija i podrška kad zatreba.',
+    introHeading: 'Izrada web stranica u Mostaru',
+    introParagraphs: [
+      'Web Vizija ima sjedište u Mostaru, pa s klijentima iz Mostara, Širokog Brijega, Čitluka, Međugorja, Ljubuškog, Čapljine, Stoca i Konjica radim uživo — od prvog sastanka do predaje gotove web stranice. Nema call centara ni posrednika: razgovaraš direktno s osobom koja ti pravi web.',
+      'Hercegovina živi od turizma, ugostiteljstva i malih obiteljskih firmi, i za njih radim najviše: web stranice za apartmane s upitima za direktne rezervacije (bez provizije booking platformi), stranice kafića i restorana s cjenikom i rezervacijom stola, te web shopove za lokalne trgovine. Svaka stranica je brza, prilagođena mobitelu i optimizirana da te ljudi pronađu kad u Google upišu ono čime se baviš.',
+    ],
+    cities: ['Mostar', 'Široki Brijeg', 'Čitluk', 'Međugorje', 'Ljubuški', 'Čapljina', 'Stolac', 'Konjic'],
+    ogLocale: 'bs_BA',
+    lang: 'bs',
+  },
 }
 
 export const marketList = Object.keys(markets).map((key) => ({ key, ...markets[key] }))
+
+// Samo države (jezične/regionalne varijante za hreflang i areaServed)
+export const countryList = marketList.filter((m) => m.type !== 'city')

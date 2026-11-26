@@ -28,14 +28,14 @@
 
 <script setup>
 import { computed } from 'vue'
-import { marketList } from '../data/markets'
+import { countryList } from '../data/markets'
 
 const props = defineProps({
   market: { type: Object, required: true },
   marketKey: { type: String, required: true },
 })
 
-const otherMarkets = computed(() => marketList.filter((m) => m.key !== props.marketKey))
+const otherMarkets = computed(() => countryList.filter((m) => m.key !== props.marketKey))
 </script>
 
 <style scoped>

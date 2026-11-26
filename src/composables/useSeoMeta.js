@@ -4,7 +4,7 @@
 
 import { watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
-import { pageSeo, hreflangEntries } from '../data/seo'
+import { pageSeo } from '../data/seo'
 
 function setMetaTag(attr, key, content) {
   let el = document.querySelector(`meta[${attr}="${key}"]`)
@@ -82,6 +82,6 @@ export function useSeoMeta() {
     setMetaTag('name', 'twitter:description', seo.description)
     setCanonical(seo.canonical)
     setJsonLd('ld-page', seo.jsonLd)
-    setHreflangLinks(seo.noindex ? [] : hreflangEntries)
+    setHreflangLinks(seo.alternates || [])
   })
 }

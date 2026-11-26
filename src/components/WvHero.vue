@@ -86,7 +86,7 @@
 
 <script setup>
 defineProps({
-  eyebrow:    { type: String, default: 'BiH · HR · SRB — Regionalni digitalni partner' },
+  eyebrow:    { type: String, default: 'BiH · HR · SRB · CG — Regionalni digitalni partner' },
   titleHtml:  { type: String, default: 'Izrada web stranica<br>i <em>web aplikacija</em><br>koje donose klijente.' },
   desc:       { type: String, default: 'Tvoj biznis zaslužuje pravo digitalno lice: web stranice, aplikacije, web shopovi, fotografija i pisanje sadržaja — sve na jednom mjestu. Jedan partner, jedno rješenje, nula komplikacija.' },
   browserUrl: { type: String, default: 'webvizija.com' },
@@ -94,7 +94,7 @@ defineProps({
 
 const stats = [
   { num: '50', suffix: '+', label: 'Završenih projekata' },
-  { num: '3',  suffix: '+', label: 'Države' },
+  { num: '4',  suffix: '', label: 'Države' },
   { num: '100',suffix: '%', label: 'Zadovoljnih klijenata' },
 ]
 

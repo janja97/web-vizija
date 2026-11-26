@@ -151,13 +151,13 @@ const projects = [
     url: null,
   },
   {
-    image: '/img/tvornica.webp',
-    imageMobile: '/img/mobile/tvornica.jpg',
+    image: '/img/tvornica-zabave.jpg',
+    imageMobile: '/img/mobile/tvornica-zabave.jpg',
     emoji: '🎭',
     category: 'Zabava & Events',
     title: 'Tvornica Zabave',
     desc: 'Vesela web stranica igraonice — predstavlja ponudu, cjenik proslava i omogućuje rezervaciju termina.',
-    url: 'https://tvornica-zabave.netlify.app/',
+    url: 'https://tvornica-zabave.com/',
   },
   {
     image: '/img/flash.webp',

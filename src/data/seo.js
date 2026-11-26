@@ -1,6 +1,6 @@
 // SEO podaci po ruti — isti izvor koriste prerender (scripts/prerender.mjs) i klijent (useSeoMeta)
 
-import { markets, marketList } from './markets'
+import { markets, countryList } from './markets'
 import { faq } from './faq'
 
 export const SITE_URL = 'https://webvizija.com'
@@ -20,11 +20,23 @@ const business = {
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Mostar',
+    postalCode: '88000',
     addressRegion: 'Federacija Bosne i Hercegovine',
     addressCountry: 'BA',
   },
   geo: { '@type': 'GeoCoordinates', latitude: 43.3438, longitude: 17.8078 },
-  areaServed: marketList.map((m) => ({ '@type': 'Country', name: m.areaServed })),
+  areaServed: [
+    { '@type': 'City', name: 'Mostar' },
+    ...countryList.map((m) => ({ '@type': 'Country', name: m.areaServed })),
+  ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer service',
+    telephone: '+38763685787',
+    email: 'webbvizija@gmail.com',
+    availableLanguage: ['bs', 'hr', 'sr', 'en'],
+  },
+  knowsAbout: ['Izrada web stranica', 'Web dizajn', 'Izrada web shopova', 'Razvoj web aplikacija', 'SEO optimizacija', 'Vue.js', 'React'],
   priceRange: '€€',
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
@@ -91,7 +103,7 @@ function buildJsonLd({ canonical, title, description, lang, breadcrumb }) {
 
 export const hreflangEntries = [
   { hreflang: 'x-default', href: `${SITE_URL}/` },
-  ...marketList.map((m) => ({ hreflang: m.hreflang, href: `${SITE_URL}/${m.slug}` })),
+  ...countryList.map((m) => ({ hreflang: m.hreflang, href: `${SITE_URL}/${m.slug}` })),
 ]
 
 export function pageSeo(path) {
@@ -104,6 +116,7 @@ export function pageSeo(path) {
       canonical: `${SITE_URL}/`,
       lang: 'bs',
       ogLocale: 'bs_BA',
+      alternates: hreflangEntries,
     }
     return { ...page, jsonLd: buildJsonLd(page) }
   }
@@ -114,9 +127,11 @@ export function pageSeo(path) {
       title: market.title,
       description: market.metaDescription,
       canonical: `${SITE_URL}/${market.slug}`,
-      lang: market.hreflang,
+      lang: market.lang || market.hreflang,
       ogLocale: market.ogLocale,
       breadcrumb: market.introHeading,
+      // gradske stranice nisu dio hreflang skupa (hreflang mora biti recipročan i samoreferencirajući)
+      alternates: market.type === 'city' ? [] : hreflangEntries,
     }
     return { ...page, jsonLd: buildJsonLd(page) }
   }

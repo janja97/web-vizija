@@ -32,7 +32,9 @@
         </div>
 
         <div class="cal-grid" role="grid" :aria-label="`${months[cursor.getMonth()]} ${cursor.getFullYear()}`">
-          <div v-for="w in weekdays" :key="w" class="cal-wd" role="columnheader">{{ w }}</div>
+          <div v-for="w in weekdays" :key="w" class="cal-wd" role="columnheader" :aria-label="w">
+            <span class="wd-long">{{ w }}</span><span class="wd-short" aria-hidden="true">{{ w.charAt(0) }}</span>
+          </div>
           <div
             v-for="day in days"
             :key="day.key"
@@ -40,11 +42,17 @@
             :class="{ 'is-out': !day.inMonth, 'is-today': day.key === todayKey, 'is-selected': day.key === selectedKey, 'has-conflict': day.conflicts.size }"
             role="gridcell"
             :aria-selected="day.key === selectedKey"
-            @click="selectDay(day.date)"
+            :aria-label="`${day.date.toLocaleDateString('hr-HR', { day: 'numeric', month: 'long' })}: ${plural(day.sessions.length, 'slikanje', 'slikanja', 'slikanja')}`"
+            @click="selectDay(day.date, true)"
           >
             <div class="cal-day-top">
               <span class="cal-day-num">{{ day.date.getDate() }}</span>
               <span v-if="day.conflicts.size" class="cal-warn" title="Preklapanje termina">⚠</span>
+            </div>
+            <!-- Mobitel: točkice u boji vrste slikanja -->
+            <div v-if="day.sessions.length" class="cal-dots" aria-hidden="true">
+              <i v-for="s in day.sessions.slice(0, 4)" :key="s.id" :class="{ off: s.status === 'cancelled' }" :style="{ background: typeOf(s.session_type).color }"></i>
+              <span v-if="day.sessions.length > 4" class="cal-more">+{{ day.sessions.length - 4 }}</span>
             </div>
             <button
               v-for="s in day.sessions"
@@ -66,7 +74,13 @@
 
       <div class="side">
         <!-- Dnevni raspored po satima -->
-        <section class="adm-card day" aria-labelledby="day-title">
+        <section
+          ref="dayPanel"
+          class="adm-card day"
+          aria-labelledby="day-title"
+          @touchstart.passive="onTouchStart"
+          @touchend.passive="onTouchEnd"
+        >
           <div class="day-head">
             <button type="button" class="icon-btn" aria-label="Prethodni dan" @click="moveDay(-1)">←</button>
             <div class="day-title-wrap">
@@ -109,7 +123,7 @@
               type="button"
               class="tl-ev"
               :class="{ 'is-conflict': b.conflict, 'is-cancelled': b.s.status === 'cancelled' }"
-              :style="{ top: `${b.top}px`, height: `${b.height}px`, left: `calc(3.4rem + (100% - 3.6rem) * ${b.col / b.cols})`, width: `calc((100% - 3.6rem) / ${b.cols} - 3px)`, '--c': typeOf(b.s.session_type).color }"
+              :style="{ top: `${b.top}px`, height: `${b.height}px`, left: `calc(var(--tl-g) + (100% - var(--tl-g)) * ${b.col / b.cols})`, width: `calc((100% - var(--tl-g)) / ${b.cols} - 3px)`, '--c': typeOf(b.s.session_type).color }"
               @click="openEdit(b.s)"
             >
               <span class="tl-ev-time">{{ range(b.s) }}<template v-if="b.conflict"> ⚠</template></span>
@@ -117,7 +131,10 @@
               <span v-if="b.height > 48" class="tl-ev-meta">{{ typeOf(b.s.session_type).label }}<template v-if="b.s.theme"> · {{ b.s.theme }}</template><template v-if="b.s.client_name"> · {{ b.s.client_name }}</template></span>
             </button>
           </div>
-          <p class="small muted tl-hint">Kliknite prazan sat za novo slikanje.</p>
+          <p class="small muted tl-hint">
+            <span class="hint-desktop">Kliknite prazan sat za novo slikanje.</span>
+            <span class="hint-touch">Dodirnite prazan sat za novo slikanje · prijeđite prstom lijevo/desno za drugi dan.</span>
+          </p>
         </section>
 
         <!-- Nadolazeća -->
@@ -140,6 +157,9 @@
         </aside>
       </div>
     </div>
+
+    <!-- Mobitel: plutajući gumb za novo slikanje -->
+    <button type="button" class="fab" aria-label="Novo slikanje" @click="openNew(selected)">+</button>
 
     <!-- Modal: novo / uredi -->
     <div v-if="editing" class="modal-backdrop" @click.self="close" @keydown.esc="close">
@@ -392,11 +412,30 @@ const reload = () => Promise.all([loadMonth(), loadUpcoming()])
 
 // ── Navigacija ────────────────────────────────────────────
 function shift(step) { cursor.value = new Date(cursor.value.getFullYear(), cursor.value.getMonth() + step, 1) }
-function selectDay(date) {
+const dayPanel = ref(null)
+const isNarrow = () => window.matchMedia('(max-width: 1200px)').matches
+
+function selectDay(date, fromMonth = false) {
   selected.value = new Date(date.getFullYear(), date.getMonth(), date.getDate())
   if (date.getMonth() !== cursor.value.getMonth() || date.getFullYear() !== cursor.value.getFullYear()) {
     cursor.value = new Date(date.getFullYear(), date.getMonth(), 1)
   }
+  // Kad je dnevni raspored ispod kalendara (mobitel/tablet), pomakni se do njega
+  if (fromMonth && isNarrow()) {
+    nextTick(() => dayPanel.value?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }
+}
+
+// Prelazak prstom lijevo/desno po dnevnom rasporedu mijenja dan
+let touch = null
+function onTouchStart(e) { const t = e.changedTouches[0]; touch = { x: t.clientX, y: t.clientY } }
+function onTouchEnd(e) {
+  if (!touch) return
+  const t = e.changedTouches[0]
+  const dx = t.clientX - touch.x
+  const dy = t.clientY - touch.y
+  touch = null
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) moveDay(dx < 0 ? 1 : -1)
 }
 function moveDay(step) { const d = selected.value; selectDay(new Date(d.getFullYear(), d.getMonth(), d.getDate() + step)) }
 function goToday() { selectDay(today) }
@@ -566,7 +605,7 @@ onUnmounted(() => clearInterval(clock))
 .day-summary { margin: 0.9rem 0; font-size: 0.85rem; color: var(--text-soft); display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 0.8rem; }
 .day-conflicts { flex-direction: column; gap: 0.25rem; font-size: 0.82rem; margin-bottom: 1rem; }
 
-.tl { position: relative; border-top: 1px solid var(--line); }
+.tl { --tl-g: 3.4rem; position: relative; border-top: 1px solid var(--line); }
 .tl-hour {
   position: absolute; left: 0; right: 0; display: block; padding: 0; border: 0; border-bottom: 1px solid var(--line);
   background: transparent; cursor: copy; text-align: left;
@@ -603,12 +642,67 @@ onUnmounted(() => clearInterval(clock))
 .f-grid.inner { grid-template-columns: 1fr 1fr; gap: 0 0.8rem; }
 .modal .msg--warn { margin: 0; flex-direction: column; gap: 0.2rem; font-size: 0.85rem; }
 
-@media (max-width: 1200px) { .cal-layout { grid-template-columns: 1fr; } .side { grid-template-columns: 1fr 1fr; align-items: start; } }
-@media (max-width: 760px) { .side { grid-template-columns: 1fr; } }
-@media (max-width: 640px) {
-  .cal-day { min-height: 58px; padding: 0.2rem; }
-  .cal-ev { font-size: 0; padding: 0; height: 6px; }
-  .cal-ev-time { display: none; }
-  .cal-title { min-width: 0; font-size: 1.2rem; }
+/* Elementi samo za mobitel (skriveni na desktopu) */
+.wd-short, .cal-dots, .hint-touch, .fab { display: none; }
+.cal-dots { gap: 3px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 2px; }
+.cal-dots i { width: 6px; height: 6px; border-radius: 50%; }
+.cal-dots i.off { opacity: 0.35; }
+.cal-more { font-size: 0.6rem; color: var(--text-soft); line-height: 1; }
+.fab {
+  position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 60;
+  width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--petrol); color: var(--ivory); font-size: 1.9rem; line-height: 1;
+  box-shadow: 0 10px 24px -8px rgba(12, 43, 39, 0.6);
 }
+.fab:active { transform: scale(0.95); }
+
+/* Tablet: dnevni raspored i nadolazeća ispod kalendara */
+@media (max-width: 1200px) {
+  .cal-layout { grid-template-columns: 1fr; }
+  .side { grid-template-columns: 1fr 1fr; align-items: start; }
+  .day { scroll-margin-top: 1rem; }
+}
+
+/* Mobitel */
+@media (max-width: 760px) {
+  .side { grid-template-columns: 1fr; gap: 1rem; }
+  .cal-layout { gap: 1rem; }
+  .adm-card { padding: 1rem; }
+  .day { scroll-margin-top: 7.5rem; } /* ispod zaglavlja s navigacijom */
+
+  .adm-page-head { margin-bottom: 1rem; }
+  .adm-page-head p { display: none; }
+  .adm-page-head .adm-actions { display: none; } /* zamjenjuje ga plutajući gumb */
+  .fab { display: block; }
+
+  .cal-head { gap: 0.4rem; margin-bottom: 0.8rem; }
+  .cal-title { order: -1; flex: 1 0 100%; min-width: 0; margin: 0 0 0.3rem !important; font-size: 1.35rem; }
+  .cal-head .btn--sm { margin-left: auto; }
+
+  .wd-long { display: none; }
+  .wd-short { display: inline; }
+  .cal-wd { padding: 0.35rem 0; text-align: center; font-size: 0.68rem; }
+  .cal-day { min-height: 50px; padding: 0.3rem 0.1rem; align-items: center; gap: 0; }
+  .cal-day-top { justify-content: center; position: relative; width: 100%; }
+  .cal-day-num { width: 30px; height: 30px; font-size: 0.88rem; }
+  .cal-day.is-selected { box-shadow: none; background: transparent; }
+  .cal-day.is-selected .cal-day-num { box-shadow: inset 0 0 0 2px var(--petrol); }
+  .cal-day.is-today.is-selected .cal-day-num { box-shadow: 0 0 0 2px var(--ivory), 0 0 0 4px var(--petrol); }
+  .cal-warn { position: absolute; top: -2px; right: 1px; font-size: 0.65rem; }
+  .cal-ev { display: none; }
+  .cal-dots { display: flex; }
+  .legend { gap: 0.3rem 0.8rem; font-size: 0.7rem; }
+
+  .day-title { font-size: 1.3rem !important; }
+  .tl { --tl-g: 2.8rem; }
+  .tl-label { width: 2.6rem; font-size: 0.66rem; }
+  .tl-now { left: 2.6rem; }
+  .tl-ev { font-size: 0.72rem; padding: 3px 6px; }
+  .hint-desktop { display: none; }
+  .hint-touch { display: inline; }
+
+  .up-item { padding: 0.6rem; }
+}
+
+@media (hover: none) { .cal-day:hover { background: inherit; } .tl-hour:hover { background: transparent; } }
 </style>

@@ -41,7 +41,13 @@
 
       <!-- Upload -->
       <section class="adm-card">
-        <h2>Fotografije</h2>
+        <div class="photos-head">
+          <h2>Fotografije</h2>
+          <button v-if="photos.length" type="button" class="btn btn--ghost btn--sm" :disabled="zip.busy || uploading" @click="downloadAll">
+            {{ zip.busy ? `Pripremam ZIP… ${zip.done}/${zip.total}` : `Preuzmi sve — ZIP (${fmtSize(totalSize)})` }}
+          </button>
+        </div>
+        <p v-if="zip.error" class="msg msg--error" role="alert" style="margin-bottom: 1rem">{{ zip.error }}</p>
         <label
           class="drop"
           :class="{ 'is-over': dragOver, 'is-busy': uploading }"
@@ -128,6 +134,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { getSupabase, errorMessage, randomToken } from '../lib/supabase'
 import { fmtDate, fmtDateTime, fmtSize, plural, galleryUrl, ymd } from './constants'
 import { processImage, extensionOf, ACCEPTED_TYPES, MAX_FILE_SIZE } from './imageProcessing'
+import { downloadZip, safeZipName } from '../utils/zipDownload'
 
 const BUCKET = 'galleries'
 const route = useRoute()
@@ -244,6 +251,25 @@ function saveSettings() {
   })
 }
 
+// ── Preuzimanje svih originala (ZIP) ─────────────────────
+const zip = reactive({ busy: false, done: 0, total: 0, error: '' })
+
+async function downloadAll() {
+  zip.error = ''; zip.busy = true; zip.done = 0; zip.total = photos.value.length
+  try {
+    const supabase = await getSupabase()
+    const list = photos.value
+    const { data, error: e } = await supabase.storage.from(BUCKET).createSignedUrls(list.map((p) => p.full_path), 3600)
+    if (e) throw e
+    const files = list.map((p, i) => ({ name: p.file_name, url: data?.[i]?.signedUrl })).filter((f) => f.url)
+    await downloadZip(files, safeZipName(gallery.value.title), (done, total) => { zip.done = done; zip.total = total })
+  } catch (e) {
+    zip.error = errorMessage(e)
+  } finally {
+    zip.busy = false
+  }
+}
+
 // ── Upload ───────────────────────────────────────────────
 function onPick(e) { addFiles([...e.target.files]); e.target.value = '' }
 function onDrop(e) { dragOver.value = false; addFiles([...e.dataTransfer.files]) }
@@ -339,6 +365,8 @@ onMounted(load)
 .share-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; margin-top: 1rem; }
 .views { margin-top: 1rem; }
 
+.photos-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem 1rem; margin-bottom: 1.2rem; }
+.photos-head h2 { margin: 0 !important; }
 .drop { display: grid; gap: 0.4rem; justify-items: center; text-align: center; padding: 2.2rem 1rem; border: 2px dashed var(--line-strong); cursor: pointer; transition: border-color var(--t-fast), background var(--t-fast); }
 .drop:hover, .drop.is-over { border-color: var(--petrol); background: #f7f5f0; }
 .drop.is-busy { cursor: progress; opacity: 0.85; }

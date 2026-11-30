@@ -56,12 +56,21 @@ async function logout() {
 .adm-main { padding: clamp(1.25rem, 4vw, 3rem); min-width: 0; }
 
 @media (max-width: 860px) {
-  .adm-shell { grid-template-columns: 1fr; }
-  .adm-side { position: sticky; z-index: 50; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; padding: 0.8rem 1rem; }
+  .adm-shell { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-content: start; }
+  .adm-side { position: sticky; top: 0; z-index: 50; height: auto; align-content: center; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; padding: 0.8rem 1rem; }
   .adm-side :deep(.logo-tag) { display: none; }
   .adm-nav { order: 3; width: 100%; grid-auto-flow: column; grid-auto-columns: 1fr; }
   .adm-nav-link { justify-content: center; padding: 0.55rem; font-size: 0.82rem; }
   .adm-side-foot { margin: 0 0 0 auto; grid-auto-flow: column; align-items: center; }
   .adm-user, .adm-site { display: none; }
+}
+
+@media (max-width: 560px) {
+  .adm-side { padding: 0.55rem 0.75rem 0.45rem; gap: 0.5rem; }
+  .adm-side :deep(.logo-mark) { width: 30px; height: 30px; }
+  .adm-side :deep(.logo-name) { font-size: 1.15rem; }
+  .adm-nav-link { flex-direction: column; gap: 0.15rem; padding: 0.35rem 0.2rem; font-size: 0.7rem; }
+  .adm-logout { padding: 0.35rem 0.7rem; }
+  .adm-main { padding: 1rem 0.75rem 5.5rem; } /* dolje mjesto za plutajući gumb */
 }
 </style>

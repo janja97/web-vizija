@@ -33,10 +33,16 @@
           <p v-if="data.gallery.message" class="lead cg-message">{{ data.gallery.message }}</p>
           <div v-if="data.gallery.allow_download && data.photos.length" class="cg-actions">
             <button type="button" class="btn btn--primary" :disabled="dl.busy" @click="downloadAll">
-              {{ dl.busy ? `Preuzimanje… ${dl.done}/${data.photos.length}` : `Preuzmi sve (${fmtSize(totalSize)})` }}
+              {{ dl.busy ? `Pripremam ZIP… ${dl.done}/${dl.total}` : `Preuzmi sve — ZIP (${fmtSize(totalSize)})` }}
             </button>
-            <span class="small muted">Preglednik vas može pitati smije li stranica preuzeti više datoteka — odaberite „Dopusti”.</span>
+            <span v-if="dl.busy" class="small muted">Ne zatvarajte stranicu dok preuzimanje ne završi.</span>
+            <span v-else-if="dl.ok" class="small cg-ok">✓ Sve fotografije su preuzete.</span>
+            <span v-else class="small muted">Sve fotografije u punoj kvaliteti u jednoj datoteci.</span>
           </div>
+          <p v-if="dl.error" class="msg msg--error cg-dl-error" role="alert">
+            {{ dl.error }}
+            <button type="button" class="linkish" @click="downloadOneByOne">Preuzmi jednu po jednu</button>
+          </p>
         </div>
       </section>
 
@@ -69,13 +75,14 @@ import WvLightbox from '../components/WvLightbox.vue'
 import { site } from '../data/site'
 import { getSupabase } from '../lib/supabase'
 import { fmtDate, fmtSize, plural } from '../admin/constants'
+import { downloadZip, safeZipName } from '../utils/zipDownload'
 import '../admin/admin.css'
 
 const route = useRoute()
 const state = ref('loading') // loading | ok | notfound | expired | error
 const data = ref(null)
 const active = ref(null)
-const dl = reactive({ busy: false, done: 0 })
+const dl = reactive({ busy: false, done: 0, total: 0, error: '', ok: false })
 let refreshTimer = null
 
 const messages = {
@@ -115,8 +122,26 @@ async function load(silent = false) {
 
 function sleep(ms) { return new Promise((r) => setTimeout(r, ms)) }
 
+// Sve fotografije u jednoj ZIP datoteci
 async function downloadAll() {
-  dl.busy = true; dl.done = 0
+  dl.busy = true; dl.done = 0; dl.total = data.value.photos.length; dl.error = ''; dl.ok = false
+  try {
+    const files = data.value.photos.filter((p) => p.download).map((p) => ({ name: p.file_name, url: p.download }))
+    const finished = await downloadZip(files, safeZipName(data.value.gallery.title), (done, total) => {
+      dl.done = done; dl.total = total
+    })
+    dl.ok = finished
+  } catch (e) {
+    console.error(e)
+    dl.error = 'ZIP preuzimanje nije uspjelo (možda je link za preuzimanje istekao — osvježite stranicu).'
+  } finally {
+    dl.busy = false
+  }
+}
+
+// Rezervna opcija: datoteku po datoteku
+async function downloadOneByOne() {
+  dl.busy = true; dl.done = 0; dl.total = data.value.photos.length; dl.error = ''
   for (const p of data.value.photos) {
     if (!p.download) continue
     const a = document.createElement('a')
@@ -160,6 +185,9 @@ onUnmounted(() => clearTimeout(refreshTimer))
 .cg-message { margin-top: 1.2rem; }
 .cg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin-top: 1.8rem; }
 .cg-actions .small { max-width: 30rem; }
+.cg-ok { color: #2f6b4f; font-weight: 600; }
+.cg-dl-error { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: baseline; }
+.linkish { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
 
 .cg-grid-wrap { padding-bottom: 4rem; }
 .cg-grid { list-style: none; columns: 3; column-gap: 0.9rem; }

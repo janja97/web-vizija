@@ -1,0 +1,38 @@
+// Osnovni podaci o studiju — jedini izvor za kontakt, navigaciju i footer.
+
+export const SITE_URL = 'https://webvizija.com'
+
+export const site = {
+  name: 'Web Vizija',
+  tagline: 'Vaša vizija. Naš kreativni potpis.',
+  supporting: 'Fotografija, web stranice i digitalna rješenja koja predstavljaju vaš brend.',
+  positioning: 'Creative Digital Studio — We create. We capture. We grow.',
+  city: 'Mostar',
+  country: 'Bosna i Hercegovina',
+  email: 'webbvizija@gmail.com',
+  phone: '+387 63 685 787',
+  phoneHref: 'tel:+38763685787',
+  hours: 'Ponedjeljak – petak, 9:00 – 17:00',
+  instagram: 'https://www.instagram.com/web_vizija/',
+  instagramHandle: '@web_vizija',
+}
+
+export const mainNav = [
+  { to: '/', label: 'Početna' },
+  { to: '/fotografija', label: 'Fotografija' },
+  { to: '/web', label: 'Web & E-commerce' },
+  { to: '/upravljanje', label: 'Održavanje i upravljanje' },
+  { to: '/portfolio', label: 'Portfolio' },
+  { to: '/o-nama', label: 'O nama' },
+  { to: '/kontakt', label: 'Kontakt' },
+]
+
+export const footerServices = [
+  { to: '/fotografija/product', label: 'Fotografija proizvoda' },
+  { to: '/fotografija/food', label: 'Fotografija hrane' },
+  { to: '/fotografija/studio', label: 'Tematska studijska fotografiranja' },
+  { to: '/web/web-stranice', label: 'Izrada web stranica' },
+  { to: '/web/web-shopovi', label: 'Izrada web shopova' },
+  { to: '/web/web-aplikacije', label: 'Web aplikacije po mjeri' },
+  { to: '/upravljanje', label: 'Održavanje i vođenje web shopa' },
+]

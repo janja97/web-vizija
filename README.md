@@ -1,64 +1,61 @@
-# Web Vizija — Vue 3 projekt
+# Web Vizija — Creative Digital Studio
 
-## Struktura komponenti
-
-```
-src/
-├── main.js                   # Entry point
-├── App.vue                   # Root — assembles sve komponente
-├── composables/
-│   └── useReveal.js          # Scroll reveal animacija (reusable)
-└── components/
-    ├── WvLogo.vue             # Logo (SVG ikonica + wordmark)
-    ├── WvNav.vue              # Navigacija (sticky, mobile hamburger)
-    ├── WvHero.vue             # Hero sekcija
-    ├── WvServices.vue         # Usluge grid
-    ├── WvWhy.vue              # Zašto mi? (tamna sekcija)
-    ├── WvPortfolio.vue        # Portfolio / Radovi
-    ├── WvReviews.vue          # Recenzije klijenata
-    ├── WvCta.vue              # Kontakt forma
-    └── WvFooter.vue           # Footer
-```
+Vue 3 + Vue Router + Vite, sa statičkim prerenderom svake rute (SEO) i objavom na Netlifyju.
 
 ## Pokretanje
 
 ```bash
 npm install
-npm run dev
+npm run dev       # razvoj
+npm run build     # produkcija: klijent + SSR build + prerender (HTML, sitemap.xml, _redirects)
+npm run preview   # pregled produkcijskog builda
 ```
 
-## Build za produkciju
+## Gdje se što mijenja
 
-```bash
-npm run build
+Sav sadržaj je u `src/data/` — komponente ne sadrže tvrdo kodirane tekstove, cijene ni slike.
+
+| Datoteka | Sadržaj |
+|---|---|
+| `data/site.js` | Kontakt podaci, navigacija, footer linkovi |
+| `data/images.js` | **Registar svih fotografija** (privremene Pexels slike) |
+| `data/pricing.js` | Svi cjenici i napomene uz cijene, satnica dodatnog rada |
+| `data/services.js` | Tekstovi usluga, kategorije fotografije, web usluge, proces, opcije obrasca |
+| `data/portfolio.js` | Klijentski projekti (svaki dobiva `/portfolio/<slug>`) i inspiracijska galerija |
+| `data/faq.js` | Česta pitanja po stranicama (prikaz + FAQ JSON-LD) |
+| `data/markets.js` | Lokalne SEO stranice (BiH, HR, SRB, CG, Mostar) — URL-ovi se ne mijenjaju |
+| `data/reviews.js` | Iskustva klijenata (stranica O nama) |
+| `data/seo.js` | Naslovi, opisi, canonical, hreflang i strukturirani podaci po ruti |
+
+## Zamjena privremenih fotografija vlastitima
+
+1. Spremite fotografiju u `public/img/foto/` (npr. `parfem.jpg`, ~2000 px po duljoj strani, JPG/WebP).
+2. U `src/data/images.js` zamijenite `pexels(…)` s `local(…)`:
+   ```js
+   perfumeSand: local('/img/foto/parfem.jpg', 2 / 3, 'Opis fotografije na hrvatskom'),
+   ```
+   Drugi argument je omjer širina/visina. Za brže učitavanje možete dodati i manje verzije:
+   `local('/img/foto/parfem.jpg', 2/3, 'Opis', { 800: '/img/foto/parfem-800.jpg', 1600: '/img/foto/parfem.jpg' })`
+3. Vlastite fotografije automatski gube oznaku „Ilustracija/Inspiracija”.
+4. Kad imate gotove foto projekte, dodajte ih u `projects` u `data/portfolio.js` i uklonite odgovarajuće stavke iz `inspiration`.
+
+## Struktura
+
+```
+src/
+├── data/          # sav sadržaj (vidi gore)
+├── pages/         # Home, Photography(+Category), Web(+Service), Management, Portfolio(+Project),
+│                  # About, Contact, Privacy, LocalLandingPage, NotFound
+├── components/    # WvHeader, WvFooter, WvPageHero, WvSectionHead, WvPricing, WvGallery,
+│                  # WvLightbox, WvProjectCard, WvContactForm, WvFaq, WvProcess, WvCtaBand, WvImage, WvLogo
+├── directives/    # v-reveal (animacija otkrivanja, poštuje prefers-reduced-motion)
+├── styles/        # global.css — dizajnerski sustav (boje, tipografija, gumbi)
+└── composables/   # useSeoMeta — ažurira <head> pri navigaciji
+scripts/prerender.mjs  # generira HTML po ruti, sitemap.xml i Netlify _redirects
 ```
 
-## Što trebaš promijeniti
+## Kontakt obrazac
 
-| Fajl              | Šta mijenjati                                      |
-|-------------------|----------------------------------------------------|
-| `WvNav.vue`       | Linkovi u navigaciji                               |
-| `WvHero.vue`      | Statistike (50+ projekata itd.)                    |
-| `WvServices.vue`  | Usluge, tagovi                                     |
-| `WvPortfolio.vue` | Projekti, URL-ovi, emojiji, opisi                  |
-| `WvReviews.vue`   | Prave recenzije klijenata                          |
-| `WvCta.vue`       | `handleSubmit()` — povezi s email servisom         |
-| `WvFooter.vue`    | Email, telefon, social media linkovi               |
-| `App.vue`         | CSS varijable (boje, fontovi u `:root`)            |
-
-## Forma — email integracija
-
-U `WvCta.vue`, funkcija `handleSubmit()` je pripremljena za backend.
-Preporučene opcije:
-- **EmailJS** (besplatno, samo frontend)
-- **Netlify Forms** (ako deployaš na Netlify)
-- **Formspree** (jednostavno, besplatno)
-
-## Brand boje
-
-| Varijabla                  | Vrijednost  | Opis                     |
-|----------------------------|-------------|--------------------------|
-| `--brand-primary`          | `#0f7b6c`   | Rich teal (glavni)       |
-| `--brand-accent`           | `#f4845f`   | Warm coral (akcent)      |
-| `--brand-navy`             | `#1e3a5f`   | Deep navy (logo grad.)   |
-# web-vizija
+Koristi postojeću EmailJS integraciju (`WvContactForm.vue`). Polja usluga, paket i budžet
+šalju se i kao zasebne varijable (`service`, `budget`) i unutar `message`, tako da stižu
+e-mailom i bez izmjene EmailJS predloška.

@@ -1,15 +1,13 @@
 import { createMemoryHistory } from 'vue-router'
 import { renderToString } from 'vue/server-renderer'
 import { createWebVizijaApp } from './createApp'
-import { marketList } from './data/markets'
-import { pageSeo, hreflangEntries } from './data/seo'
+import { pageSeo, indexablePaths } from './data/seo'
 
-export { pageSeo, hreflangEntries }
+export { pageSeo }
 
-// Rute koje se prerenderaju: putanja → izlazni fajl u dist/
+// Rute koje se prerenderiraju: putanja → izlazni fajl u dist/ (npr. /fotografija/product → fotografija/product.html)
 export const prerenderRoutes = [
-  { path: '/', file: 'index.html' },
-  ...marketList.map((m) => ({ path: `/${m.slug}`, file: `${m.slug}.html` })),
+  ...indexablePaths.map((path) => ({ path, file: path === '/' ? 'index.html' : `${path.slice(1)}.html` })),
   { path: '/404', file: '404.html' },
 ]
 

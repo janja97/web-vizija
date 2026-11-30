@@ -1,24 +1,28 @@
-// Generiše statički HTML za svaku rutu, da Google i društvene mreže dobiju puni sadržaj i tačan <head>.
+// Generira statički HTML za svaku rutu, da Google i društvene mreže dobiju puni sadržaj i točan <head>.
 // Pokreće se nakon oba vite builda (vidi "build" u package.json).
+// Uz HTML generira i sitemap.xml te _redirects (Netlify) za čiste URL-ove bez .html.
 
-import { readFileSync, writeFileSync, rmSync } from 'node:fs'
+import { readFileSync, writeFileSync, rmSync, mkdirSync } from 'node:fs'
+import { dirname } from 'node:path'
 import { render, prerenderRoutes, pageSeo } from '../dist-ssr/entry-server.mjs'
 
-const escapeAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+const escapeAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 const meta = (attr, key, content) => (content ? `<meta ${attr}="${key}" content="${escapeAttr(content)}" />` : '')
 
 function renderHead(seo) {
   return [
     `<title>${escapeAttr(seo.title)}</title>`,
     meta('name', 'description', seo.description),
-    meta('name', 'robots', seo.noindex ? 'noindex' : 'index, follow'),
+    meta('name', 'robots', seo.noindex ? 'noindex' : 'index, follow, max-image-preview:large'),
     seo.canonical && `<link rel="canonical" href="${seo.canonical}" />`,
     meta('property', 'og:title', seo.title),
     meta('property', 'og:description', seo.description),
     meta('property', 'og:url', seo.canonical),
     meta('property', 'og:locale', seo.ogLocale),
+    meta('property', 'og:image', seo.ogImage),
     meta('name', 'twitter:title', seo.title),
     meta('name', 'twitter:description', seo.description),
+    meta('name', 'twitter:image', seo.ogImage),
     ...(seo.alternates || []).map(({ hreflang, href }) =>
       `<link rel="alternate" hreflang="${hreflang}" href="${href}" data-hreflang="true" />`),
     seo.jsonLd && `<script type="application/ld+json" id="ld-page">${JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c')}</script>`,
@@ -31,26 +35,25 @@ for (const { path, file } of prerenderRoutes) {
   const seo = pageSeo(path)
   const appHtml = await render(path)
   const html = template
-    .replace('<html lang="bs">', `<html lang="${seo.lang}">`)
+    .replace('<html lang="hr">', `<html lang="${seo.lang}">`)
     .replace('<!--seo-head-->', () => renderHead(seo))
     .replace('<div id="app"></div>', () => `<div id="app">${appHtml}</div>`)
+  mkdirSync(dirname(`dist/${file}`), { recursive: true })
   writeFileSync(`dist/${file}`, html)
   console.log(`prerender: ${path} -> dist/${file}`)
 }
 
-// sitemap.xml — generiše se iz istih ruta, s datumom builda i hreflang alternativama
+// sitemap.xml — iz istih ruta, s datumom builda i hreflang alternativama
 const today = new Date().toISOString().slice(0, 10)
-const urls = prerenderRoutes
-  .map(({ path }) => pageSeo(path))
-  .filter((seo) => !seo.noindex && seo.canonical)
-  .map((seo) => [
-    '  <url>',
-    `    <loc>${seo.canonical}</loc>`,
-    `    <lastmod>${today}</lastmod>`,
-    ...(seo.alternates || []).map(({ hreflang, href }) =>
-      `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`),
-    '  </url>',
-  ].join('\n'))
+const pages = prerenderRoutes.map(({ path }) => pageSeo(path)).filter((seo) => !seo.noindex && seo.canonical)
+const urls = pages.map((seo) => [
+  '  <url>',
+  `    <loc>${seo.canonical}</loc>`,
+  `    <lastmod>${today}</lastmod>`,
+  ...(seo.alternates || []).map(({ hreflang, href }) =>
+    `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`),
+  '  </url>',
+].join('\n'))
 writeFileSync('dist/sitemap.xml', [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
@@ -60,4 +63,12 @@ writeFileSync('dist/sitemap.xml', [
 ].join('\n'))
 console.log(`prerender: sitemap.xml (${urls.length} URL-ova)`)
 
-rmSync('dist-ssr',{ recursive: true, force: true })
+// _redirects — čisti URL-ovi (npr. /fotografija/product) poslužuju odgovarajući .html,
+// i kad postoji istoimena mapa (/fotografija.html + /fotografija/…). Kosa crta na kraju → 301 na kanonski URL.
+const rules = prerenderRoutes
+  .filter(({ path }) => path !== '/' && path !== '/404')
+  .flatMap(({ path, file }) => [`${path}/  ${path}  301!`, `${path}  /${file}  200!`])
+writeFileSync('dist/_redirects', `${rules.join('\n')}\n`)
+console.log(`prerender: _redirects (${rules.length} pravila)`)
+
+rmSync('dist-ssr', { recursive: true, force: true })

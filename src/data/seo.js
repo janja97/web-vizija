@@ -1,22 +1,30 @@
-// SEO podaci po ruti — isti izvor koriste prerender (scripts/prerender.mjs) i klijent (useSeoMeta)
+// SEO podaci po ruti — isti izvor koriste prerender (scripts/prerender.mjs), router i klijent (useSeoMeta).
 
+import { SITE_URL, site } from './site'
 import { markets, countryList } from './markets'
 import { faq } from './faq'
+import { pricing } from './pricing'
+import { photoCategories, webServices } from './services'
+import { publicProjects } from './portfolio'
+import { imageUrl } from '../utils/image'
 
-export const SITE_URL = 'https://webvizija.com'
+export { SITE_URL }
 
 const BUSINESS_ID = `${SITE_URL}/#business`
+const DEFAULT_OG_IMAGE = `${SITE_URL}/img/og-image.jpg`
 
+// ── Organizacija (na svakoj stranici) ─────────────────────
 const business = {
   '@type': 'ProfessionalService',
   '@id': BUSINESS_ID,
-  name: 'Web Vizija',
-  description: 'Izrada web stranica, web shopova i web aplikacija po mjeri, uz SEO optimizaciju, fotografiju i pisanje sadržaja.',
+  name: site.name,
+  slogan: site.tagline,
+  description: 'Kreativni digitalni studio iz Mostara: fotografija proizvoda i hrane, tematska studijska fotografiranja, izrada web stranica, web shopova i web aplikacija te održavanje i vođenje web shopova.',
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/apple-touch-icon.png`,
-  image: `${SITE_URL}/img/og-image.jpg`,
-  email: 'webbvizija@gmail.com',
-  telephone: '+38763685787',
+  image: DEFAULT_OG_IMAGE,
+  email: site.email,
+  telephone: site.phoneHref.replace('tel:', ''),
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Mostar',
@@ -32,11 +40,11 @@ const business = {
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'customer service',
-    telephone: '+38763685787',
-    email: 'webbvizija@gmail.com',
-    availableLanguage: ['bs', 'hr', 'sr', 'en'],
+    telephone: site.phoneHref.replace('tel:', ''),
+    email: site.email,
+    availableLanguage: ['hr', 'bs', 'sr', 'en'],
   },
-  knowsAbout: ['Izrada web stranica', 'Web dizajn', 'Izrada web shopova', 'Razvoj web aplikacija', 'SEO optimizacija', 'Vue.js', 'React'],
+  knowsAbout: ['Fotografija proizvoda', 'Fotografija hrane', 'Studijska fotografija', 'Izrada web stranica', 'Izrada web shopova', 'Razvoj web aplikacija', 'Održavanje web stranica', 'SEO optimizacija'],
   priceRange: '€€',
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
@@ -44,39 +52,43 @@ const business = {
     opens: '09:00',
     closes: '17:00',
   },
-  sameAs: ['https://www.instagram.com/web_vizija/'],
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Digitalne usluge — Web Vizija',
-    itemListElement: [
-      offer('Izrada web stranica', 'Moderne, brze i mobilno prilagođene web stranice — landing stranice i poslovni webovi, optimizirani za Google pretragu.', { minPrice: 250, maxPrice: 1000 }),
-      offer('Izrada web shopova', 'E-commerce rješenja s upravljanjem narudžbama, admin panelom i statistikom prodaje.', { minPrice: 1500 }),
-      offer('Izrada web aplikacija i SaaS sistema', 'Web aplikacije i sistemi po mjeri — rezervacijski sistemi, portali, dashboardi i konfiguratori.', { minPrice: 1500 }),
-    ],
-  },
+  sameAs: [site.instagram],
 }
 
-function offer(name, description, price) {
+function planOffer(plan) {
+  const spec = { '@type': plan.period ? 'UnitPriceSpecification' : 'PriceSpecification', priceCurrency: 'EUR' }
+  if (plan.from) spec.minPrice = plan.price
+  else spec.price = plan.price
+  if (plan.period === 'month') spec.unitCode = 'MON'
+  return { '@type': 'Offer', name: plan.name, description: plan.summary, priceSpecification: spec }
+}
+
+function serviceNode(canonical, name, description, groups = []) {
+  const plans = groups.flatMap((g) => pricing[g].plans)
   return {
-    '@type': 'Offer',
-    priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'EUR', ...price },
-    itemOffered: { '@type': 'Service', name, description, provider: { '@id': BUSINESS_ID } },
+    '@type': 'Service',
+    '@id': `${canonical}#service`,
+    name,
+    description,
+    provider: { '@id': BUSINESS_ID },
+    areaServed: business.areaServed,
+    ...(plans.length && { offers: plans.map(planOffer) }),
   }
 }
 
-const faqPage = {
-  '@type': 'FAQPage',
-  mainEntity: faq.map(({ q, a }) => ({
-    '@type': 'Question',
-    name: q,
-    acceptedAnswer: { '@type': 'Answer', text: a },
-  })),
+function faqNode(canonical, items) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${canonical}#faq`,
+    mainEntity: items.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  }
 }
 
-function buildJsonLd({ canonical, title, description, lang, breadcrumb }) {
+function buildJsonLd(page) {
+  const { canonical, title, description, lang, breadcrumb, faqKey, service } = page
   const graph = [
     business,
-    { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'Web Vizija', url: `${SITE_URL}/`, publisher: { '@id': BUSINESS_ID } },
+    { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: site.name, url: `${SITE_URL}/`, inLanguage: 'hr', publisher: { '@id': BUSINESS_ID } },
     {
       '@type': 'WebPage',
       '@id': `${canonical}#webpage`,
@@ -86,18 +98,20 @@ function buildJsonLd({ canonical, title, description, lang, breadcrumb }) {
       inLanguage: lang,
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: { '@id': BUSINESS_ID },
+      ...(page.ogImage && { primaryImageOfPage: page.ogImage }),
     },
-    { ...faqPage, '@id': `${canonical}#faq` },
   ]
-  if (breadcrumb) {
+  if (breadcrumb?.length) {
+    const crumbs = [{ name: 'Početna', path: '/' }, ...breadcrumb]
     graph.push({
       '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Početna', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: breadcrumb, item: canonical },
-      ],
+      itemListElement: crumbs.map((c, i) => ({
+        '@type': 'ListItem', position: i + 1, name: c.name, item: c.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${c.path}`,
+      })),
     })
   }
+  if (service) graph.push(serviceNode(canonical, service.name, service.description || description, service.groups))
+  if (faqKey) graph.push(faqNode(canonical, faq[faqKey]))
   return { '@context': 'https://schema.org', '@graph': graph }
 }
 
@@ -106,41 +120,157 @@ export const hreflangEntries = [
   ...countryList.map((m) => ({ hreflang: m.hreflang, href: `${SITE_URL}/${m.slug}` })),
 ]
 
+// ── Registar stranica ─────────────────────────────────────
+// OG slika 1200×630 (Pexels podržava rezanje; vlastite slike koriste se kakve jesu)
+const ogFrom = (img) => {
+  if (!img) return undefined
+  if (img.provider === 'pexels') return `${imageUrl(img, 1200)}&h=630&fit=crop`
+  return img.src.startsWith('http') ? img.src : `${SITE_URL}${img.src}`
+}
+
+const staticPages = {
+  '/': {
+    title: 'Web Vizija — fotografija, web stranice i web shopovi | Mostar',
+    description: 'Kreativni digitalni studio iz Mostara: fotografija proizvoda i hrane, izrada web stranica od 350 €, web shopova od 1.200 € te održavanje i vođenje web shopa.',
+    alternates: hreflangEntries,
+    faqKey: 'general',
+  },
+  '/fotografija': {
+    title: 'Profesionalna fotografija proizvoda i hrane u Mostaru | Web Vizija',
+    description: 'Fotografija proizvoda za web shopove od 90 €, fotografija hrane za restorane od 100 € i tematska studijska fotografiranja od 35 €. Studio u Mostaru.',
+    breadcrumb: [{ name: 'Fotografija', path: '/fotografija' }],
+    faqKey: 'photo',
+    service: { name: 'Profesionalna fotografija', groups: ['product', 'food', 'studio'] },
+    ogImage: ogFrom(photoCategories[0].image),
+  },
+  '/web': {
+    title: 'Izrada web stranica i web shopova | Web Vizija Mostar',
+    description: 'Izrada web stranica od 350 €, poslovnih webova od 650 € i web shopova od 1.200 €. Web aplikacije po mjeri, SEO i brzina. Kreativni digitalni studio iz Mostara.',
+    breadcrumb: [{ name: 'Web & E-commerce', path: '/web' }],
+    faqKey: 'web',
+    service: { name: 'Izrada web stranica i web shopova', groups: ['web'] },
+  },
+  '/upravljanje': {
+    title: 'Održavanje web stranica i vođenje web shopa | Web Vizija',
+    description: 'Tehničko održavanje web stranica od 39 €/mj. i upravljanje web shopom od 99 €/mj. — proizvodi, cijene, zalihe, akcije, SEO i mjesečni izvještaji.',
+    breadcrumb: [{ name: 'Održavanje i upravljanje', path: '/upravljanje' }],
+    faqKey: 'management',
+    service: { name: 'Održavanje web stranica i upravljanje web shopom', groups: ['maintenance', 'shopManagement'] },
+  },
+  '/portfolio': {
+    title: 'Portfolio — web stranice, web shopovi i fotografija | Web Vizija',
+    description: 'Odabrani radovi Web Vizije: web shopovi, web stranice i web aplikacije za klijente iz BiH i regije te smjer naše fotografije proizvoda, hrane i studijskih sesija.',
+    breadcrumb: [{ name: 'Portfolio', path: '/portfolio' }],
+  },
+  '/o-nama': {
+    title: 'O nama — kreativni digitalni studio iz Mostara | Web Vizija',
+    description: 'Web Vizija spaja kreativnu fotografiju, moderan web dizajn i tehnološka rješenja kako bi se brendovi profesionalno predstavili i jednostavnije poslovali.',
+    breadcrumb: [{ name: 'O nama', path: '/o-nama' }],
+  },
+  '/kontakt': {
+    title: 'Kontakt i upit za ponudu | Web Vizija Mostar',
+    description: 'Zatražite ponudu za fotografiju, web stranicu, web shop ili održavanje. Besplatan uvodni razgovor, odgovor u roku od jednog radnog dana. Mostar, BiH.',
+    breadcrumb: [{ name: 'Kontakt', path: '/kontakt' }],
+  },
+  '/politika-privatnosti': {
+    title: 'Politika privatnosti | Web Vizija',
+    description: 'Kako Web Vizija prikuplja, koristi i štiti osobne podatke poslane putem kontakt obrasca i prikupljene analitikom posjeta.',
+    breadcrumb: [{ name: 'Politika privatnosti', path: '/politika-privatnosti' }],
+  },
+}
+
+const photoPages = Object.fromEntries(photoCategories.map((c) => [
+  `/fotografija/${c.slug}`,
+  {
+    title: {
+      product: 'Fotografija proizvoda za web shop i kataloge | Web Vizija',
+      food: 'Fotografija hrane za restorane i kafiće | Web Vizija Mostar',
+      studio: 'Tematska fotografiranja — Božić, Uskrs, rođendani | Web Vizija',
+    }[c.slug],
+    description: {
+      product: 'Profesionalna fotografija proizvoda za web shopove, kataloge i kampanje. Paketi od 90 € (do 5 proizvoda) do 320 € (do 20 proizvoda). Studio u Mostaru.',
+      food: 'Fotografija jela, pića i ambijenta za restorane, kafiće, pekare i hotele. Paketi od 100 € (5 jela) do 300 € (20 jela i atmosfera objekta).',
+      studio: 'Tematska studijska fotografiranja za Božić, Uskrs, rođendane i posebne prigode u Mostaru. Termini od 15 minuta i 35 €.',
+    }[c.slug],
+    breadcrumb: [{ name: 'Fotografija', path: '/fotografija' }, { name: c.name, path: `/fotografija/${c.slug}` }],
+    service: { name: c.name, description: c.teaser, groups: [c.slug] },
+    ogImage: ogFrom(c.image),
+  },
+]))
+
+const webPages = Object.fromEntries(webServices.map((s) => [
+  `/web/${s.slug}`,
+  {
+    title: {
+      'web-stranice': 'Izrada web stranica po mjeri — od 350 € | Web Vizija',
+      'web-shopovi': 'Izrada web shopa — od 1.200 € | Web Vizija Mostar',
+      'web-aplikacije': 'Izrada web aplikacija po mjeri | Web Vizija Mostar',
+    }[s.slug],
+    description: {
+      'web-stranice': 'Izrada brzih, responzivnih i SEO optimiziranih web stranica: Start Website 350 €, Business Website s CMS-om i naprednim SEO-om 650 €.',
+      'web-shopovi': 'Izrada web shopa s kategorijama, filterima, narudžbama, zalihama i akcijama od 1.200 €. Uz fotografiju proizvoda i mjesečno vođenje shopa.',
+      'web-aplikacije': 'Web aplikacije po mjeri: rezervacijski sustavi, programi vjernosti, korisnički portali, nadzorne ploče i integracije. Individualna ponuda.',
+    }[s.slug],
+    breadcrumb: [{ name: 'Web & E-commerce', path: '/web' }, { name: s.name, path: `/web/${s.slug}` }],
+    service: {
+      name: s.name,
+      description: s.teaser,
+      groups: s.planIndexes.length ? ['web'] : [],
+    },
+  },
+]))
+
+const projectPages = Object.fromEntries(publicProjects.map((p) => [
+  `/portfolio/${p.slug}`,
+  {
+    title: `${p.title}: ${p.label.charAt(0).toLowerCase()}${p.label.slice(1)} | Web Vizija`,
+    description: `${p.summary} Projekt kreativnog digitalnog studija Web Vizija.`,
+    breadcrumb: [{ name: 'Portfolio', path: '/portfolio' }, { name: p.title, path: `/portfolio/${p.slug}` }],
+    ogImage: `${SITE_URL}${p.cover.src}`,
+  },
+]))
+
+const marketPages = Object.fromEntries(Object.values(markets).map((m) => [
+  `/${m.slug}`,
+  {
+    title: m.title,
+    description: m.metaDescription,
+    lang: m.lang || m.hreflang,
+    ogLocale: m.ogLocale,
+    breadcrumb: [{ name: m.introHeading, path: `/${m.slug}` }],
+    // gradske stranice nisu dio hreflang skupa (hreflang mora biti recipročan i samoreferencirajući)
+    alternates: m.type === 'city' ? [] : hreflangEntries,
+    service: { name: m.introHeading, groups: ['web', 'product'] },
+  },
+]))
+
+const registry = { ...staticPages, ...photoPages, ...webPages, ...projectPages, ...marketPages }
+
+/** Sve indeksirane putanje (za prerender i sitemap) */
+export const indexablePaths = Object.keys(registry)
+
 export function pageSeo(path) {
-  const clean = path.replace(/\/+$/, '') || '/'
+  const clean = path.split(/[?#]/)[0].replace(/\/+$/, '') || '/'
+  const entry = registry[clean]
 
-  if (clean === '/') {
-    const page = {
-      title: 'Izrada web stranica i web aplikacija | Web Vizija',
-      description: 'Izrada web stranica od 250 €, web shopova i web aplikacija od 1.500 €. Besplatne konzultacije, isporuka web stranice za 7–14 dana. Mostar, BiH i regija.',
-      canonical: `${SITE_URL}/`,
-      lang: 'bs',
-      ogLocale: 'bs_BA',
-      alternates: hreflangEntries,
+  if (!entry) {
+    return {
+      title: 'Stranica nije pronađena | Web Vizija',
+      description: 'Tražena stranica ne postoji. Vratite se na početnu stranicu Web Vizije.',
+      lang: 'hr',
+      ogLocale: 'hr_HR',
+      ogImage: DEFAULT_OG_IMAGE,
+      noindex: true,
+      alternates: [],
     }
-    return { ...page, jsonLd: buildJsonLd(page) }
   }
 
-  const market = Object.values(markets).find((m) => `/${m.slug}` === clean)
-  if (market) {
-    const page = {
-      title: market.title,
-      description: market.metaDescription,
-      canonical: `${SITE_URL}/${market.slug}`,
-      lang: market.lang || market.hreflang,
-      ogLocale: market.ogLocale,
-      breadcrumb: market.introHeading,
-      // gradske stranice nisu dio hreflang skupa (hreflang mora biti recipročan i samoreferencirajući)
-      alternates: market.type === 'city' ? [] : hreflangEntries,
-    }
-    return { ...page, jsonLd: buildJsonLd(page) }
+  const page = {
+    lang: 'hr',
+    ogLocale: 'hr_HR',
+    alternates: [],
+    ...entry,
+    canonical: clean === '/' ? `${SITE_URL}/` : `${SITE_URL}${clean}`,
   }
-
-  return {
-    title: 'Stranica nije pronađena | Web Vizija',
-    description: 'Tražena stranica ne postoji. Vrati se na početnu stranicu Web Vizije.',
-    lang: 'bs',
-    ogLocale: 'bs_BA',
-    noindex: true,
-  }
+  return { ...page, ogImage: page.ogImage || DEFAULT_OG_IMAGE, jsonLd: buildJsonLd(page) }
 }

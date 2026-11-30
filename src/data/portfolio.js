@@ -25,22 +25,6 @@ const shot = (src, alt, ratio = 16 / 10) => ({ provider: 'local', src, alt, rati
 
 export const projects = [
   {
-    slug: 'silver-trend',
-    type: 'web',
-    category: 'ecommerce',
-    title: 'Silver-Trend',
-    label: 'Web shop — nakit i satovi',
-    summary: 'Web shop nakita i satova s administracijom, statistikom prodaje i praćenjem poslovanja.',
-    body: [
-      'Silver-Trend je web shop nakita i satova za tržište Bosne i Hercegovine. Cilj je bio napraviti elegantan katalog u kojem proizvodi dolaze do izražaja, uz sustav koji vlasniku omogućuje jednostavno upravljanje ponudom.',
-      'Izradili smo web shop s kategorijama proizvoda, administracijskim panelom, upravljanjem narudžbama i statistikom prodaje te praćenjem poslovanja i baze kupaca.',
-    ],
-    services: ['Dizajn web shopa', 'Razvoj', 'Administracija i statistika'],
-    url: 'https://silver-trend.ba/',
-    cover: shot('/img/Silver-Trend.webp', 'Silver-Trend — naslovnica web shopa nakita i satova'),
-    featured: true,
-  },
-  {
     slug: 'tvornica-zabave',
     type: 'web',
     category: 'web',
@@ -142,6 +126,7 @@ export const projects = [
     url: 'https://branch-cafe.netlify.app/',
     cover: shot('/img/branch.webp', 'Branch Café — naslovnica web stranice kafića'),
     mobile: shot('/img/mobile/branch.jpg', 'Branch Café — prikaz web stranice na mobitelu', 189 / 439),
+    featured: true,
   },
   {
     slug: 'pulsecollection',

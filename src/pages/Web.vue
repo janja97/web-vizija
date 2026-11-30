@@ -15,12 +15,12 @@
   <section class="showcase">
     <div class="container">
       <div class="showcase-frame" v-reveal>
-        <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><em>silver-trend.ba</em></div>
+        <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><em>tvornica-zabave.com</em></div>
         <div class="media showcase-screen">
-          <WvImage :image="silverTrend.cover" eager sizes="(max-width: 1300px) 100vw, 1280px" position="top center" />
+          <WvImage :image="showcase.cover" eager sizes="(max-width: 1300px) 100vw, 1280px" position="top center" />
         </div>
       </div>
-      <p class="showcase-caption">Stvarni projekt — <router-link to="/portfolio/silver-trend">Silver-Trend, web shop nakita i satova</router-link></p>
+      <p class="showcase-caption">Stvarni projekt — <router-link to="/portfolio/tvornica-zabave">Tvornica Zabave, web stranica igraonice</router-link></p>
     </div>
   </section>
 
@@ -90,8 +90,8 @@ import { pricing, notes } from '../data/pricing'
 import { publicProjects, projectBySlug } from '../data/portfolio'
 import { faq } from '../data/faq'
 
-const silverTrend = projectBySlug('silver-trend')
-const featured = publicProjects.filter((p) => p.featured && p.slug !== 'silver-trend').slice(0, 4)
+const showcase = projectBySlug('tvornica-zabave')
+const featured = publicProjects.filter((p) => p.featured && p.slug !== showcase.slug).slice(0, 4)
 </script>
 
 <style scoped>

@@ -5,7 +5,11 @@ export const faq = {
   general: [
     {
       q: 'Koje usluge nudi Web Vizija?',
-      a: 'Web Vizija je kreativni digitalni studio iz Mostara. Bavimo se fotografijom proizvoda, hrane i tematskim studijskim fotografiranjima, izradom web stranica, web shopova i web aplikacija te održavanjem web stranica i vođenjem web shopova.',
+      a: 'Web Vizija je kreativni digitalni studio iz Mostara. Najviše se bavimo fotografiranjem proizvoda i izradom web stranica, a radimo i fotografiju hrane, tematska studijska fotografiranja, web shopove, web aplikacije te održavanje web stranica i vođenje web shopova.',
+    },
+    {
+      q: 'Koliko košta fotografiranje proizvoda i izrada web stranice u Mostaru?',
+      a: 'Fotografiranje proizvoda počinje od 90 € za do 5 proizvoda, a izrada web stranice od 350 € (Start Website) odnosno 650 € (Business Website). Za kombinaciju fotografiranja proizvoda i izrade web stranice pripremamo jednu, zajedničku ponudu.',
     },
     {
       q: 'Radite li za klijente izvan Mostara?',
@@ -41,6 +45,54 @@ export const faq = {
     {
       q: 'Mogu li fotografije koristiti u oglasima i na društvenim mrežama?',
       a: 'Da. Fotografije izrađene za vaše poslovanje smijete koristiti na web stranici, u web shopu, na društvenim mrežama i u oglasima.',
+    },
+  ],
+
+  // Fotografiranje proizvoda (stranica /fotografija/product)
+  product: [
+    {
+      q: 'Koliko košta fotografiranje proizvoda u Mostaru?',
+      a: 'Paket Essential košta 90 € (do 5 proizvoda, 1 fotografija po proizvodu), Professional 180 € (do 12 proizvoda, do 2 fotografije po proizvodu) i Signature 320 € (do 20 proizvoda, do 3 fotografije, kreativni styling i rekviziti). Za veći broj proizvoda pripremamo individualnu ponudu.',
+    },
+    {
+      q: 'Kako izgleda fotografiranje proizvoda u studiju?',
+      a: 'Proizvode fotografiramo u studiju u Mostaru. Najprije dogovorimo stil, pozadinu i broj fotografija, zatim fotografiramo, obrađujemo i isporučujemo fotografije digitalno. Za veće količine ili proizvode koje je teško prenositi dogovaramo fotografiranje na vašoj lokaciji.',
+    },
+    {
+      q: 'Jesu li fotografije prilagođene za web shop?',
+      a: 'Da. Fotografije proizvoda isporučujemo u visokoj rezoluciji i u formatima optimiziranima za web shop (WooCommerce, Shopify i slično), kataloge, Instagram i Facebook oglase — ujednačene po veličini, pozadini i boji.',
+    },
+    {
+      q: 'Fotografirate li proizvode za mala poduzeća i obrte?',
+      a: 'Naravno. Fotografiranje (slikanje) proizvoda radimo za web shopove, obrte, lokalne proizvođače vina, meda, maslinovog ulja i kozmetike, butike nakita i odjeće te za svakoga tko prodaje putem Instagrama, Facebooka ili OLX-a.',
+    },
+    {
+      q: 'Mogu li uz fotografije dobiti i web stranicu ili web shop?',
+      a: 'Možete. Fotografiranje proizvoda i izradu web stranice radimo pod istim krovom, pa fotografije od prvog dana savršeno pristaju vašem webu. Za kombinaciju pripremamo jednu ponudu.',
+    },
+  ],
+
+  // Lokalna stranica /izrada-web-stranica-mostar
+  mostar: [
+    {
+      q: 'Koliko košta izrada web stranice u Mostaru?',
+      a: 'Start Website s do 3–4 stranice košta 350 €, a Business Website s do 8 stranica, sustavom za samostalno uređivanje i naprednom SEO optimizacijom 650 €. Domena i hosting naplaćuju se zasebno.',
+    },
+    {
+      q: 'Mogu li se sastati s vama uživo u Mostaru?',
+      a: 'Da. Studio je u Mostaru, pa se s klijentima iz Mostara i okolice — Širokog Brijega, Čitluka, Međugorja, Čapljine, Ljubuškog, Stoca i Konjica — rado nalazimo uživo. Po želji sve možemo dogovoriti i online.',
+    },
+    {
+      q: 'Koliko traje izrada web stranice?',
+      a: 'Izrada web stranice obično traje između 7 i 14 dana, ovisno o opsegu i tome koliko brzo pripremimo sadržaj i fotografije.',
+    },
+    {
+      q: 'Hoće li me klijenti iz Mostara pronaći na Googleu?',
+      a: 'Svaka web stranica dobiva SEO optimizaciju — strukturu, naslove, opise, brzinu učitavanja i lokalne podatke o vašem poslovanju — kako biste se pojavljivali kad ljudi u Mostaru i Hercegovini pretražuju ono čime se bavite. Preporučujemo i povezivanje s Google Business profilom.',
+    },
+    {
+      q: 'Možete li fotografirati proizvode za moju web stranicu?',
+      a: 'Možemo — to nas izdvaja. Profesionalno fotografiranje proizvoda radimo u našem studiju u Mostaru, pa web stranica od prvog dana ima kvalitetne, ujednačene fotografije umjesto fotografija s mobitela.',
     },
   ],
 

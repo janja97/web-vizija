@@ -34,7 +34,7 @@
   <!-- Tri područja -->
   <section class="section">
     <div class="container">
-      <WvSectionHead eyebrow="Usluge" title="Fotografija, web i upravljanje — <em>iz jednog studija.</em>" />
+      <WvSectionHead eyebrow="Usluge" title="Web stranice i fotografiranje proizvoda — <em>iz jednog studija.</em>" />
       <div class="areas">
         <router-link v-for="(a, i) in areas" :key="a.to" :to="a.to" class="area hover-zoom" v-reveal="i * 100">
           <div class="media area-media"><WvImage :image="a.image" sizes="(max-width: 900px) 100vw, 33vw" /></div>
@@ -58,7 +58,24 @@
     </div>
   </section>
 
-  <WvProcess />
+  <!-- Cjenik web stranica (samo gdje je uključen, npr. Mostar) -->
+  <section v-if="market.showWebPricing" class="section">
+    <div class="container">
+      <WvSectionHead
+        eyebrow="Cijene"
+        title="Koliko košta izrada web stranice <em>u Mostaru?</em>"
+        lead="Jasne polazne cijene bez iznenađenja. Uz web stranicu možete dodati i profesionalno fotografiranje proizvoda — paketi od 90 €."
+      />
+      <WvPricing :plans="pricing.web.plans.slice(0, 2)" service-key="website" :note="notes.web" />
+      <p class="pricing-links">
+        <router-link to="/fotografija/product#paketi" class="link-arrow">Paketi fotografiranja proizvoda <span class="arr">→</span></router-link>
+        <router-link to="/web/web-shopovi" class="link-arrow">Izrada web shopa <span class="arr">→</span></router-link>
+      </p>
+    </div>
+  </section>
+
+  <WvProcess :bg="market.showWebPricing ? 'bg-white' : ''" />
+  <WvFaq v-if="market.faqKey" :items="faq[market.faqKey]" />
   <WvCtaBand />
 </template>
 
@@ -71,6 +88,10 @@ import WvImage from '../components/WvImage.vue'
 import WvProjectCard from '../components/WvProjectCard.vue'
 import WvProcess from '../components/WvProcess.vue'
 import WvCtaBand from '../components/WvCtaBand.vue'
+import WvPricing from '../components/WvPricing.vue'
+import WvFaq from '../components/WvFaq.vue'
+import { pricing, notes } from '../data/pricing'
+import { faq } from '../data/faq'
 import { markets, countryList } from '../data/markets'
 import { images } from '../data/images'
 import { publicProjects } from '../data/portfolio'
@@ -80,14 +101,16 @@ const market = computed(() => markets[route.meta.marketKey])
 const otherMarkets = computed(() => countryList.filter((m) => m.key !== route.meta.marketKey))
 const featured = publicProjects.filter((p) => p.featured).slice(0, 4)
 
+// Prioritet: izrada web stranica i fotografiranje proizvoda
 const areas = [
-  { to: '/fotografija', title: 'Fotografija', text: 'Fotografija proizvoda za web shopove, fotografija hrane za restorane i tematska studijska fotografiranja.', price: 'Paketi od 35 €', image: images.croissants },
-  { to: '/web', title: 'Web & E-commerce', text: 'Poslovne web stranice, web shopovi i web aplikacije po mjeri — brzi, responzivni i optimizirani za Google.', price: 'Web stranice od 350 € · web shopovi od 1.200 €', image: images.laptopWhite },
-  { to: '/upravljanje', title: 'Održavanje i upravljanje', text: 'Tehničko održavanje, unos proizvoda, cijene, zalihe, akcije, SEO i mjesečni izvještaji.', price: 'Od 39 € mjesečno', image: images.studioDriftwood },
+  { to: '/web/web-stranice', title: 'Izrada web stranica', text: 'Poslovne web stranice po mjeri — brze, responzivne, optimizirane za Google i jednostavne za samostalno uređivanje.', price: 'Od 350 €', image: images.laptopWhite },
+  { to: '/fotografija/product', title: 'Fotografiranje proizvoda', text: 'Produktna fotografija u studiju za web shopove, kataloge i društvene mreže — čista pozadina ili kreativni styling.', price: 'Paketi od 90 €', image: images.serumBottles },
+  { to: '/upravljanje', title: 'Održavanje i vođenje web shopa', text: 'Ažuriranja, sigurnost, unos proizvoda, cijene, akcije i mjesečni izvještaji — dok se vi bavite poslom.', price: 'Od 39 € mjesečno', image: images.studioDriftwood },
 ]
 </script>
 
 <style scoped>
+.pricing-links { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-top: 2rem; }
 .local { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
 .local-body { display: grid; gap: 1.2rem; color: var(--text-soft); font-size: 1.02rem; }
 .cities { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }

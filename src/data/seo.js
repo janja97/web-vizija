@@ -19,7 +19,7 @@ const business = {
   '@id': BUSINESS_ID,
   name: site.name,
   slogan: site.tagline,
-  description: 'Kreativni digitalni studio iz Mostara: fotografija proizvoda i hrane, tematska studijska fotografiranja, izrada web stranica, web shopova i web aplikacija te održavanje i vođenje web shopova.',
+  description: 'Kreativni digitalni studio u Mostaru specijaliziran za fotografiranje proizvoda i izradu web stranica. Radimo i fotografiju hrane, tematska studijska fotografiranja, web shopove, web aplikacije te održavanje i vođenje web shopova.',
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/apple-touch-icon.png`,
   image: DEFAULT_OG_IMAGE,
@@ -33,8 +33,11 @@ const business = {
     addressCountry: 'BA',
   },
   geo: { '@type': 'GeoCoordinates', latitude: 43.3438, longitude: 17.8078 },
+  // Lokalni fokus: Mostar i Hercegovina, zatim regija
   areaServed: [
-    { '@type': 'City', name: 'Mostar' },
+    ...['Mostar', 'Široki Brijeg', 'Čitluk', 'Međugorje', 'Ljubuški', 'Čapljina', 'Stolac', 'Konjic', 'Jablanica', 'Posušje', 'Grude', 'Neum']
+      .map((name) => ({ '@type': 'City', name })),
+    { '@type': 'AdministrativeArea', name: 'Hercegovina' },
     ...countryList.map((m) => ({ '@type': 'Country', name: m.areaServed })),
   ],
   contactPoint: {
@@ -44,7 +47,11 @@ const business = {
     email: site.email,
     availableLanguage: ['hr', 'bs', 'sr', 'en'],
   },
-  knowsAbout: ['Fotografija proizvoda', 'Fotografija hrane', 'Studijska fotografija', 'Izrada web stranica', 'Izrada web shopova', 'Razvoj web aplikacija', 'Održavanje web stranica', 'SEO optimizacija'],
+  knowsAbout: ['Fotografiranje proizvoda', 'Produktna fotografija', 'Izrada web stranica', 'Web dizajn', 'SEO optimizacija', 'Izrada web shopova', 'Fotografija hrane', 'Studijska fotografija', 'Održavanje web stranica'],
+  makesOffer: [
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Fotografiranje proizvoda u Mostaru', url: `${SITE_URL}/fotografija/product` } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Izrada web stranica u Mostaru', url: `${SITE_URL}/izrada-web-stranica-mostar` } },
+  ],
   priceRange: '€€',
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
@@ -130,14 +137,14 @@ const ogFrom = (img) => {
 
 const staticPages = {
   '/': {
-    title: 'Web Vizija — fotografija, web stranice i web shopovi | Mostar',
-    description: 'Kreativni digitalni studio iz Mostara: fotografija proizvoda i hrane, izrada web stranica od 350 €, web shopova od 1.200 € te održavanje i vođenje web shopa.',
+    title: 'Fotografiranje proizvoda i izrada web stranica Mostar | Web Vizija',
+    description: 'Kreativni digitalni studio u Mostaru: profesionalno fotografiranje proizvoda od 90 € i izrada web stranica od 350 €. Sastanak uživo, isporuka za 7–14 dana.',
     alternates: hreflangEntries,
     faqKey: 'general',
   },
   '/fotografija': {
-    title: 'Profesionalna fotografija proizvoda i hrane u Mostaru | Web Vizija',
-    description: 'Fotografija proizvoda za web shopove od 90 €, fotografija hrane za restorane od 100 € i tematska studijska fotografiranja od 35 €. Studio u Mostaru.',
+    title: 'Fotograf u Mostaru — proizvodi, hrana i studio | Web Vizija',
+    description: 'Fotografski studio u Mostaru: fotografiranje proizvoda za web shopove od 90 €, fotografija hrane za restorane od 100 € i tematska fotografiranja od 35 €.',
     breadcrumb: [{ name: 'Fotografija', path: '/fotografija' }],
     faqKey: 'photo',
     service: { name: 'Profesionalna fotografija', groups: ['product', 'food', 'studio'] },
@@ -183,17 +190,18 @@ const photoPages = Object.fromEntries(photoCategories.map((c) => [
   `/fotografija/${c.slug}`,
   {
     title: {
-      product: 'Fotografija proizvoda za web shop i kataloge | Web Vizija',
+      product: 'Fotografiranje proizvoda Mostar — od 90 € | Web Vizija',
       food: 'Fotografija hrane za restorane i kafiće | Web Vizija Mostar',
       studio: 'Tematska fotografiranja — Božić, Uskrs, rođendani | Web Vizija',
     }[c.slug],
     description: {
-      product: 'Profesionalna fotografija proizvoda za web shopove, kataloge i kampanje. Paketi od 90 € (do 5 proizvoda) do 320 € (do 20 proizvoda). Studio u Mostaru.',
+      product: 'Profesionalno fotografiranje proizvoda u studiju u Mostaru za web shopove, kataloge i Instagram. Paketi od 90 € (do 5 proizvoda) do 320 € (do 20 proizvoda).',
       food: 'Fotografija jela, pića i ambijenta za restorane, kafiće, pekare i hotele. Paketi od 100 € (5 jela) do 300 € (20 jela i atmosfera objekta).',
       studio: 'Tematska studijska fotografiranja za Božić, Uskrs, rođendane i posebne prigode u Mostaru. Termini od 15 minuta i 35 €.',
     }[c.slug],
     breadcrumb: [{ name: 'Fotografija', path: '/fotografija' }, { name: c.name, path: `/fotografija/${c.slug}` }],
-    service: { name: c.name, description: c.teaser, groups: [c.slug] },
+    service: { name: c.slug === 'product' ? 'Fotografiranje proizvoda u Mostaru' : c.name, description: c.teaser, groups: [c.slug] },
+    faqKey: c.faqKey,
     ogImage: ogFrom(c.image),
   },
 ]))
@@ -241,6 +249,7 @@ const marketPages = Object.fromEntries(Object.values(markets).map((m) => [
     // gradske stranice nisu dio hreflang skupa (hreflang mora biti recipročan i samoreferencirajući)
     alternates: m.type === 'city' ? [] : hreflangEntries,
     service: { name: m.introHeading, groups: ['web', 'product'] },
+    faqKey: m.faqKey,
   },
 ]))
 

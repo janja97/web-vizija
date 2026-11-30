@@ -66,7 +66,7 @@ const countFor = (key) =>
 
 const filters = [
   { key: 'all', label: 'Sve', count: publicProjects.length + inspiration.length },
-  ...categories.map((c) => ({ key: c.key, label: c.label, count: countFor(c.key) })),
+  ...categories.map((c) => ({ key: c.key, label: c.label, count: countFor(c.key) })).filter((f) => f.count > 0),
 ]
 
 const visibleProjects = computed(() =>

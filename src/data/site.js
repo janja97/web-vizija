@@ -28,11 +28,12 @@ export const mainNav = [
 ]
 
 export const footerServices = [
-  { to: '/fotografija/product', label: 'Fotografija proizvoda' },
+  { to: '/fotografija/product', label: 'Fotografiranje proizvoda Mostar' },
+  { to: '/izrada-web-stranica-mostar', label: 'Izrada web stranica Mostar' },
+  { to: '/web/web-stranice', label: 'Web stranice po mjeri' },
+  { to: '/web/web-shopovi', label: 'Izrada web shopova' },
   { to: '/fotografija/food', label: 'Fotografija hrane' },
   { to: '/fotografija/studio', label: 'Tematska studijska fotografiranja' },
-  { to: '/web/web-stranice', label: 'Izrada web stranica' },
-  { to: '/web/web-shopovi', label: 'Izrada web shopova' },
   { to: '/web/web-aplikacije', label: 'Web aplikacije po mjeri' },
   { to: '/upravljanje', label: 'Održavanje i vođenje web shopa' },
 ]

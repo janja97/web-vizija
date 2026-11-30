@@ -3,16 +3,19 @@
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-text">
-        <p class="eyebrow">Creative Digital Studio · Mostar</p>
-        <h1 class="display hero-title">Vaša vizija. <em>Naš kreativni potpis.</em></h1>
-        <p class="lead hero-lead">{{ site.supporting }}</p>
+        <h1 class="eyebrow hero-h1">Fotografiranje proizvoda i izrada web stranica · Mostar</h1>
+        <p class="display hero-title">Vaša vizija. <em>Naš kreativni potpis.</em></p>
+        <p class="lead hero-lead">
+          Kreativni digitalni studio iz Mostara: profesionalno fotografiranje proizvoda za web shopove i kataloge
+          te izrada brzih web stranica koje predstavljaju vaš brend i donose upite.
+        </p>
         <div class="hero-actions">
           <router-link to="/portfolio" class="btn btn--primary">Pogledaj portfolio <span class="arr">→</span></router-link>
           <router-link to="/kontakt" class="btn btn--ghost">Zatraži ponudu</router-link>
         </div>
         <ul class="hero-services" role="list">
-          <li><router-link to="/fotografija">Fotografija</router-link></li>
-          <li><router-link to="/web">Web & E-commerce</router-link></li>
+          <li><router-link to="/fotografija/product">Fotografiranje proizvoda</router-link></li>
+          <li><router-link to="/izrada-web-stranica-mostar">Izrada web stranica Mostar</router-link></li>
           <li><router-link to="/upravljanje">Održavanje i upravljanje</router-link></li>
         </ul>
       </div>
@@ -73,13 +76,13 @@
         <div class="device-laptop">
           <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
           <div class="media device-screen">
-            <WvImage :image="silverTrend.cover" sizes="(max-width: 900px) 92vw, 46vw" position="top center" />
+            <WvImage :image="tvornica.cover" sizes="(max-width: 900px) 92vw, 46vw" position="top center" />
           </div>
         </div>
         <div class="device-phone media">
-          <WvImage :image="tvornica.mobile" sizes="160px" position="top center" />
+          <WvImage :image="sentic.mobile" sizes="160px" position="top center" />
         </div>
-        <p class="web-visual-caption">Stvarni projekti: <router-link to="/portfolio/silver-trend">Silver-Trend</router-link> i <router-link to="/portfolio/tvornica-zabave">Tvornica Zabave</router-link></p>
+        <p class="web-visual-caption">Stvarni projekti: <router-link to="/portfolio/tvornica-zabave">Tvornica Zabave</router-link> i <router-link to="/portfolio/apartmani-sentic">Apartmani Sentić</router-link></p>
       </div>
 
       <div class="web-text">
@@ -188,7 +191,44 @@
     </div>
   </section>
 
-  <WvFaq :items="faq.general" bg="bg-white" />
+  <!-- LOKALNO · MOSTAR -->
+  <section class="section bg-white local" aria-labelledby="home-local">
+    <div class="container local-grid">
+      <div>
+        <p class="eyebrow" v-reveal>Studio u Mostaru</p>
+        <h2 id="home-local" class="h2 local-title" v-reveal>Fotografiranje proizvoda i web stranice — <em>lokalno, uživo, bez posrednika.</em></h2>
+        <p class="lead local-lead" v-reveal>
+          Studio je u Mostaru, pa s tvrtkama, obrtima i proizvođačima iz Mostara i Hercegovine radimo uživo:
+          dogovor uz kavu, fotografiranje proizvoda u studiju i predaja gotove web stranice — s ljudima koji
+          stvarno rade na vašem projektu.
+        </p>
+        <div class="local-links" v-reveal>
+          <router-link to="/fotografija/product" class="local-card">
+            <span class="local-card-title">Fotografiranje proizvoda u Mostaru</span>
+            <span class="local-card-meta">Paketi od 90 € · do 20 proizvoda</span>
+          </router-link>
+          <router-link to="/izrada-web-stranica-mostar" class="local-card">
+            <span class="local-card-title">Izrada web stranica u Mostaru</span>
+            <span class="local-card-meta">Od 350 € · isporuka 7–14 dana</span>
+          </router-link>
+        </div>
+      </div>
+      <div class="local-aside" v-reveal="120">
+        <h3 class="local-h">Dolazimo i radimo za klijente iz</h3>
+        <ul class="local-towns" role="list">
+          <li v-for="town in towns" :key="town">{{ town }}</li>
+        </ul>
+        <address class="local-nap">
+          <strong>Web Vizija</strong><br>
+          {{ site.city }}, {{ site.country }}<br>
+          <a :href="site.phoneHref">{{ site.phone }}</a> · <a :href="`mailto:${site.email}`">{{ site.email }}</a><br>
+          <span class="muted">{{ site.hours }}</span>
+        </address>
+      </div>
+    </div>
+  </section>
+
+  <WvFaq :items="faq.general" />
 
   <!-- 8 · CTA -->
   <WvCtaBand />
@@ -210,19 +250,22 @@ import { publicProjects, projectBySlug } from '../data/portfolio'
 import { faq } from '../data/faq'
 
 const photoBlockImages = [images.serumAmber, images.croissants, images.christmasBaubles]
-const silverTrend = projectBySlug('silver-trend')
 const tvornica = projectBySlug('tvornica-zabave')
+const sentic = projectBySlug('apartmani-sentic')
 
+// Kartice bez projekata se ne prikazuju
 const tabs = [
   { key: 'photo', label: 'Fotografija' },
   { key: 'web', label: 'Web stranice' },
   { key: 'ecommerce', label: 'Web shopovi' },
   { key: 'webapp', label: 'Web aplikacije' },
-]
+].filter((t) => t.key === 'photo' || publicProjects.some((p) => p.category === t.key))
 const activeTab = ref('photo')
 const projectsBy = (cat) => publicProjects.filter((p) => p.category === cat).slice(0, 4)
 
-const photoTeaser = ['perfumeGlass', 'fineDiningPlates', 'serumBottles', 'latteWood', 'easterTable', 'watchSteel']
+const towns = ['Mostar', 'Široki Brijeg', 'Čitluk', 'Međugorje', 'Ljubuški', 'Čapljina', 'Stolac', 'Konjic', 'Jablanica', 'Posušje', 'Grude', 'Neum']
+
+const photoTeaser =['perfumeGlass', 'fineDiningPlates', 'serumBottles', 'latteWood', 'easterTable', 'watchSteel']
   .map((key) => ({ image: images[key] }))
 </script>
 
@@ -230,7 +273,25 @@ const photoTeaser = ['perfumeGlass', 'fineDiningPlates', 'serumBottles', 'latteW
 /* HERO */
 .hero { padding: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem)) 0 var(--section); }
 .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+.hero-h1 { font-family: var(--font-sans); font-size: 0.72rem; line-height: 1.5; letter-spacing: 0.2em; }
 .hero-title { margin-top: 1.6rem; }
+
+/* LOKALNO */
+.local-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+.local-title { margin-top: 1.1rem; }
+.local-lead { margin-top: 1.4rem; }
+.local-links { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.2rem; }
+.local-card { display: grid; gap: 0.4rem; padding: 1.4rem 1.5rem; border: 1px solid var(--line-strong); text-decoration: none; transition: border-color var(--t-fast), background var(--t-fast); }
+.local-card:hover { border-color: var(--petrol); background: var(--ivory); }
+.local-card-title { font-family: var(--font-serif); font-size: 1.35rem; line-height: 1.2; }
+.local-card-meta { font-size: 0.82rem; color: var(--text-soft); }
+.local-aside { padding: 2rem; background: var(--ivory); }
+.local-h { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--petrol); }
+.local-towns { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1.1rem 0 1.8rem; }
+.local-towns li { padding: 0.3rem 0.8rem; border: 1px solid var(--line-strong); border-radius: 100px; font-size: 0.8rem; }
+.local-nap { font-style: normal; font-size: 0.9rem; line-height: 1.8; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.local-nap a { color: var(--petrol); }
+@media (max-width: 900px) { .local-grid, .local-links { grid-template-columns: 1fr; } }
 .hero-title em { display: block; color: var(--petrol); }
 .hero-lead { margin-top: 1.8rem; max-width: 30em; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.5rem; }

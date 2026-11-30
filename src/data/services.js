@@ -10,11 +10,20 @@ export const photoCategories = [
     name: 'Fotografija proizvoda',
     short: 'Product Photography',
     teaser: 'Profesionalno fotografiranje proizvoda za web shopove, kataloge i promociju brenda.',
-    heroTitle: 'Fotografija proizvoda koja <em>prodaje</em>',
-    intro: 'Kupac u web shopu ne može dodirnuti proizvod — zato fotografija mora odraditi taj posao. Fotografiramo proizvode na čistoj studijskoj pozadini za web shop, u kreativnim kompozicijama za kampanje i u dosljednom stilu koji vaš brend čini prepoznatljivim.',
+    heroTitle: 'Fotografiranje proizvoda <em>u Mostaru</em>',
+    intro: 'Kupac u web shopu ne može dodirnuti proizvod — zato fotografija mora odraditi taj posao. U našem studiju u Mostaru fotografiramo proizvode na čistoj pozadini za web shop, u kreativnim kompozicijama za kampanje i u dosljednom stilu koji vaš brend čini prepoznatljivim.',
     image: images.perfumeSand,
     gallery: ['perfumeSand', 'serumAmber', 'goldPendant', 'perfumeGlass', 'serumBottles', 'watchSteel', 'diamondRings', 'cosmeticsWhite', 'perfumeDark'],
-    idealFor: ['Web shopove i webshop kataloge', 'Kozmetiku i njegu kože', 'Nakit, satove i modne dodatke', 'Parfeme i premium proizvode', 'Lokalne proizvođače i obrte', 'Kataloge, letke i oglase'],
+    idealFor: ['Web shopove i kataloge proizvoda', 'Kozmetiku i njegu kože', 'Nakit, satove i modne dodatke', 'Vina, med i maslinovo ulje iz Hercegovine', 'Lokalne proizvođače i obrte', 'Prodaju putem Instagrama, Facebooka i OLX-a'],
+    faqKey: 'product',
+    local: {
+      title: 'Studio za fotografiranje proizvoda <em>u Mostaru</em>',
+      paragraphs: [
+        'Fotografiranje proizvoda radimo u studiju u Mostaru, za web shopove, obrte i proizvođače iz cijele Hercegovine — Širokog Brijega, Čitluka, Međugorja, Ljubuškog, Čapljine i Konjica. Proizvode donesete ili dogovorimo preuzimanje, a fotografije dobivate obrađene i spremne za objavu.',
+        'Hercegovina ima izvrsne proizvode — vina, med, maslinovo ulje, prirodnu kozmetiku i rukotvorine — koji online često izgledaju lošije nego uživo. Profesionalna produktna fotografija to mijenja: čista pozadina, prirodno svjetlo i dosljedan stil grade povjerenje i povećavaju prodaju u web shopu, na Instagramu i u katalogu.',
+        'Budući da radimo i izradu web stranica, fotografije isporučujemo u točnim formatima za vaš web shop — bez dodatnog rezanja i prilagođavanja.',
+      ],
+    },
     includes: [
       { title: 'Čista pozadina za web shop', text: 'Ujednačene fotografije na bijeloj ili neutralnoj pozadini, spremne za kategorije i stranice proizvoda.' },
       { title: 'Kreativne kompozicije', text: 'Styling, rekviziti i igra svjetla za naslovnice, kampanje i društvene mreže.' },
@@ -68,7 +77,7 @@ export const webServices = [
     name: 'Poslovne web stranice',
     teaser: 'Brze, elegantne i pregledne web stranice koje predstavljaju vaš brend i donose upite.',
     heroTitle: 'Izrada web stranica koje <em>donose upite</em>',
-    intro: 'Web stranica je često prvi susret klijenta s vašim poslovanjem. Izrađujemo brze, responzivne i SEO optimizirane web stranice po mjeri — od jednostavne prezentacije do poslovnog weba sa sustavom za samostalno uređivanje sadržaja.',
+    intro: 'Web stranica je često prvi susret klijenta s vašim poslovanjem. U studiju u Mostaru izrađujemo brze, responzivne i SEO optimizirane web stranice po mjeri — od jednostavne prezentacije do poslovnog weba sa sustavom za samostalno uređivanje sadržaja i profesionalnim fotografijama proizvoda.',
     planIndexes: [0, 1],
     projectCategory: 'web',
     features: [

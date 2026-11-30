@@ -69,10 +69,13 @@ writeFileSync('dist/app.html', template
 console.log('prerender: app.html (admin + galerije)')
 
 // _redirects — čisti URL-ovi (npr. /fotografija/product) poslužuju odgovarajući .html,
-// i kad postoji istoimena mapa (/fotografija.html + /fotografija/…). Kosa crta na kraju → 301 na kanonski URL.
+// i kad postoji istoimena mapa (/fotografija.html + /fotografija/…).
 const rules = prerenderRoutes
   .filter(({ path }) => path !== '/' && path !== '/404')
-  .flatMap(({ path, file }) => [`${path}/  ${path}  301!`, `${path}  /${file}  200!`])
+  // VAŽNO: bez pravila "/putanja/ → /putanja 301" — Netlify zanemaruje kosu crtu na kraju pri usporedbi,
+  // pa bi takvo pravilo preusmjeravalo stranicu samu na sebe (beskonačna petlja). Duplikat s kosom
+  // crtom rješava <link rel="canonical">.
+  .map(({ path, file }) => `${path}  /${file}  200!`)
 const appRules = ['/admin  /app.html  200!', '/admin/*  /app.html  200!', '/galerija/*  /app.html  200!']
 writeFileSync('dist/_redirects', `${[...appRules, ...rules].join('\n')}\n`)
 console.log(`prerender: _redirects (${rules.length} pravila)`)

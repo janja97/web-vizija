@@ -20,6 +20,7 @@
           <span>{{ current.caption || current.image.alt }}</span>
           <span v-if="current.image.stock" class="lb-stock">Ilustrativna fotografija · Pexels</span>
           <span class="lb-count">{{ index + 1 }} / {{ items.length }}</span>
+          <a v-if="current.download" :href="current.download" class="lb-dl" download>Preuzmi original ↓</a>
         </figcaption>
       </figure>
 
@@ -33,7 +34,7 @@ import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
 import { imageUrl } from '../utils/image'
 
 const props = defineProps({
-  items: { type: Array, required: true }, // [{ image, caption? }]
+  items: { type: Array, required: true }, // [{ image, caption?, download? }]
   index: { type: Number, default: null },
 })
 const emit = defineEmits(['update:index'])
@@ -101,6 +102,7 @@ onUnmounted(() => {
 }
 .lb-stock { color: var(--muted-green); }
 .lb-count { letter-spacing: 0.12em; }
+.lb-dl { color: var(--ivory); font-weight: 600; text-underline-offset: 3px; }
 .lb-btn {
   width: 48px; height: 48px; border: 1px solid rgba(244, 241, 235, 0.25); background: transparent; color: var(--ivory);
   font-size: 1.1rem; cursor: pointer; border-radius: 50%; transition: background var(--t-fast), border-color var(--t-fast);

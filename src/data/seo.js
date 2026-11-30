@@ -262,6 +262,19 @@ export function pageSeo(path) {
   const clean = path.split(/[?#]/)[0].replace(/\/+$/, '') || '/'
   const entry = registry[clean]
 
+  // Privatne stranice: admin i galerije za klijente — nikad u Googleu
+  if (clean === '/admin' || clean.startsWith('/admin/') || clean.startsWith('/galerija/')) {
+    const isGallery = clean.startsWith('/galerija/')
+    return {
+      title: isGallery ? 'Vaša galerija | Web Vizija' : 'Admin | Web Vizija',
+      description: isGallery ? 'Privatna galerija fotografija.' : 'Administracija.',
+      lang: 'hr',
+      ogLocale: 'hr_HR',
+      noindex: true,
+      alternates: [],
+    }
+  }
+
   if (!entry) {
     return {
       title: 'Stranica nije pronađena | Web Vizija',

@@ -46,19 +46,51 @@ const routes = [
     path: `/${markets[key].slug}`, name: key, component: LocalLandingPage, meta: { marketKey: key },
   })),
 
+  // ── Admin (samo klijentski render, učitava se lijeno; nije u sitemapu, noindex) ──
+  { path: '/admin/prijava', name: 'admin-login', component: () => import('../admin/AdminLogin.vue'), meta: { bare: true } },
+  { path: '/admin/nova-lozinka', name: 'admin-reset', component: () => import('../admin/AdminResetPassword.vue'), meta: { bare: true } },
+  {
+    path: '/admin',
+    component: () => import('../admin/AdminLayout.vue'),
+    meta: { bare: true, requiresAdmin: true },
+    children: [
+      { path: '', redirect: '/admin/kalendar' },
+      { path: 'kalendar', name: 'admin-calendar', component: () => import('../admin/AdminCalendar.vue') },
+      { path: 'galerije', name: 'admin-galleries', component: () => import('../admin/AdminGalleries.vue') },
+      { path: 'galerije/:id', name: 'admin-gallery', component: () => import('../admin/AdminGallery.vue') },
+      { path: 'postavke', name: 'admin-settings', component: () => import('../admin/AdminSettings.vue') },
+    ],
+  },
+
+  // ── Galerija za klijente — pristup samo s tajnim linkom ──
+  { path: '/galerija/:token', name: 'client-gallery', component: () => import('../pages/ClientGallery.vue'), meta: { bare: true } },
+
   { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFound },
 ]
 
 export function createAppRouter(history) {
-  return createRouter({
+  const router = createRouter({
     history,
     routes,
     scrollBehavior(to, from, savedPosition) {
       if (savedPosition) return savedPosition
-      if (to.hash) return { el: to.hash, behavior: 'smooth' }
+      if (/^#[A-Za-z][\w-]*$/.test(to.hash)) return { el: to.hash, behavior: 'smooth' }
       // filtriranje portfolija mijenja samo query — ne skrolaj na vrh
       if (to.path === from.path) return false
       return { top: 0 }
     },
   })
+
+  // Zaštita admin ruta (samo u pregledniku — admin se nikad ne prerenderira)
+  if (!import.meta.env.SSR) {
+    router.beforeEach(async (to) => {
+      if (!to.matched.some((r) => r.meta.requiresAdmin)) return true
+      const { auth, initAuth } = await import('../composables/useAuth')
+      try { await initAuth() } catch { /* nije podešeno ili nema mreže → na prijavu */ }
+      if (auth.session && auth.isAdmin) return true
+      return { name: 'admin-login', query: { next: to.fullPath } }
+    })
+  }
+
+  return router
 }

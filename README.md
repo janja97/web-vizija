@@ -54,6 +54,15 @@ src/
 scripts/prerender.mjs  # generira HTML po ruti, sitemap.xml i Netlify _redirects
 ```
 
+## Admin (kalendar slikanja, galerije za klijente)
+
+`/admin` — prijava, kalendar slikanja, galerije s uploadom fotografija u punoj kvaliteti i privatnim
+linkovima za klijente (`/galerija/<token>`), promjena lozinke i postavke. Radi na Supabaseu.
+Upute za postavljanje: [supabase/README.md](supabase/README.md).
+
+Kod: `src/admin/` (admin sučelje), `src/pages/ClientGallery.vue` (stranica za klijenta),
+`src/lib/supabase.js`, `src/composables/useAuth.js`, `supabase/schema.sql`, `supabase/functions/gallery/`.
+
 ## Kontakt obrazac
 
 Koristi postojeću EmailJS integraciju (`WvContactForm.vue`). Polja usluga, paket i budžet

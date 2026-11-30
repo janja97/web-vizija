@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /galerija/
 
 Sitemap: https://webvizija.com/sitemap.xml

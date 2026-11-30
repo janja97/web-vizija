@@ -63,12 +63,18 @@ writeFileSync('dist/sitemap.xml', [
 ].join('\n'))
 console.log(`prerender: sitemap.xml (${urls.length} URL-ova)`)
 
+// app.html — prazna ljuska za admin i galerije klijenata (renderiraju se samo u pregledniku, noindex)
+writeFileSync('dist/app.html', template
+  .replace('<!--seo-head-->', () => renderHead(pageSeo('/admin'))))
+console.log('prerender: app.html (admin + galerije)')
+
 // _redirects — čisti URL-ovi (npr. /fotografija/product) poslužuju odgovarajući .html,
 // i kad postoji istoimena mapa (/fotografija.html + /fotografija/…). Kosa crta na kraju → 301 na kanonski URL.
 const rules = prerenderRoutes
   .filter(({ path }) => path !== '/' && path !== '/404')
   .flatMap(({ path, file }) => [`${path}/  ${path}  301!`, `${path}  /${file}  200!`])
-writeFileSync('dist/_redirects', `${rules.join('\n')}\n`)
+const appRules = ['/admin  /app.html  200!', '/admin/*  /app.html  200!', '/galerija/*  /app.html  200!']
+writeFileSync('dist/_redirects', `${[...appRules, ...rules].join('\n')}\n`)
 console.log(`prerender: _redirects (${rules.length} pravila)`)
 
 rmSync('dist-ssr', { recursive: true, force: true })

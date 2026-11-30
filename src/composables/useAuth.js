@@ -62,8 +62,11 @@ export async function signOut() {
 
 export async function sendPasswordReset(email) {
   const supabase = await getSupabase()
+  // Na live verziji uvijek vodi na webvizija.com; lokalno (npm run dev) na localhost.
+  // Ta adresa mora biti u Supabase → Authentication → URL Configuration → Redirect URLs.
+  const origin = import.meta.env.DEV ? window.location.origin : 'https://webvizija.com'
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${window.location.origin}/admin/nova-lozinka`,
+    redirectTo: `${origin}/admin/nova-lozinka`,
   })
   if (error) throw error
 }

@@ -13,7 +13,9 @@ import { createClient } from 'npm:@supabase/supabase-js@2.119.2'
 const SIGNED_URL_TTL = 60 * 60 // 1 sat
 const TOKEN_RE = /^[A-Za-z0-9_-]{24,64}$/
 
-const corsHeaders = {
+// VAŽNO: funkciju postavite s ISKLJUČENIM "Verify JWT" — novi publishable ključevi (sb_publishable_…)
+// nisu JWT. Funkcija je namjerno javna; zaštitu čini tajni token galerije koji se provjerava ispod.
+let corsHeaders: Record<string, string> = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
@@ -26,6 +28,12 @@ const json = (body: unknown, status = 200) =>
   })
 
 Deno.serve(async (req) => {
+  // Dopusti zaglavlja koja preglednik najavi (novije verzije supabase-js šalju dodatna)
+  const requested = req.headers.get('access-control-request-headers')
+  corsHeaders = {
+    ...corsHeaders,
+    'Access-Control-Allow-Headers': requested || 'authorization, x-client-info, apikey, content-type',
+  }
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
   if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405)
 

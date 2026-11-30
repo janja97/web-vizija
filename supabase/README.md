@@ -30,7 +30,9 @@ Jednokratno, ~15 minuta. Sve se radi u pregledniku na https://supabase.com/dashb
 **Edge Functions → Deploy a new function → Via Editor**
 - Ime: `gallery` (točno ovako)
 - Zalijepite sadržaj [`functions/gallery/index.ts`](functions/gallery/index.ts) → **Deploy**
-- Ostavite uključeno **Verify JWT** (stranica šalje javni anon ključ).
+- Zatim u funkciji **Details / Settings** → **isključite „Verify JWT“ (Enforce JWT verification)** → Save.
+  Novi `sb_publishable_…` ključevi nisu JWT pa bi ih ta provjera odbila. Funkcija je namjerno javna —
+  pristup štiti tajni token galerije koji sama provjerava.
 
 `SUPABASE_URL` i `SUPABASE_SERVICE_ROLE_KEY` funkcija dobiva automatski — ništa ne upisujete.
 

@@ -19,20 +19,24 @@
       <p>Kreirajte prvu galeriju, dodajte fotografije i pošaljite link klijentu.</p>
     </div>
 
-    <div v-else class="g-list">
-      <router-link v-for="g in galleries" :key="g.id" :to="`/admin/galerije/${g.id}`" class="g-row adm-card">
-        <div class="g-main">
+    <div v-else class="g-grid">
+      <router-link v-for="g in galleries" :key="g.id" :to="`/admin/galerije/${g.id}`" class="g-card">
+        <div class="g-cover">
+          <img v-if="covers[g.id]" :src="covers[g.id]" :alt="g.title" loading="lazy" />
+          <span v-else class="g-cover-empty">{{ g.photo_count ? 'Učitavanje…' : 'Još nema fotografija' }}</span>
+          <span class="pill g-pill" :class="statusPill(g).cls">{{ statusPill(g).label }}</span>
+        </div>
+        <div class="g-body">
           <h2 class="g-title">{{ g.title }}</h2>
           <p class="g-meta">
             <span v-if="g.client_name">{{ g.client_name }}</span>
             <span v-if="g.shoot_date">{{ fmtDate(g.shoot_date) }}</span>
+          </p>
+          <p class="g-meta g-stats">
             <span>{{ plural(g.photo_count, 'fotografija', 'fotografije', 'fotografija') }}</span>
             <span>{{ plural(g.view_count, 'pregled', 'pregleda', 'pregleda') }}</span>
+            <span v-if="g.expires_at">do {{ fmtDate(g.expires_at) }}</span>
           </p>
-        </div>
-        <div class="g-status">
-          <span class="pill" :class="statusPill(g).cls">{{ statusPill(g).label }}</span>
-          <span v-if="g.expires_at" class="small muted">do {{ fmtDate(g.expires_at) }}</span>
         </div>
       </router-link>
     </div>
@@ -84,7 +88,7 @@
 </template>
 
 <script setup>
-import { nextTick, onMounted, ref } from 'vue'
+import { nextTick, onMounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getSupabase, errorMessage, randomToken } from '../lib/supabase'
 import { fmtDate, ymd, plural } from './constants'
@@ -92,6 +96,7 @@ import { fmtDate, ymd, plural } from './constants'
 const route = useRoute()
 const router = useRouter()
 const galleries = ref([])
+const covers = reactive({})
 const loading = ref(true)
 const error = ref('')
 const creating = ref(null)
@@ -111,7 +116,7 @@ async function load() {
   try {
     const supabase = await getSupabase()
     const [{ data, error: e }, { data: s }] = await Promise.all([
-      supabase.from('galleries').select('id, title, client_name, shoot_date, is_active, expires_at, view_count, created_at, gallery_photos(count)')
+      supabase.from('galleries').select('id, title, client_name, shoot_date, is_active, expires_at, view_count, created_at, cover_photo_id, gallery_photos(count)')
         .order('created_at', { ascending: false }),
       supabase.from('settings').select('default_expiry_days, default_message').eq('id', 1).maybeSingle(),
     ])
@@ -123,6 +128,30 @@ async function load() {
   } finally {
     loading.value = false
   }
+  loadCovers()
+}
+
+// Naslovna fotografija svake galerije: označena zvjezdicom ili prva po redu
+async function loadCovers() {
+  const withPhotos = galleries.value.filter((g) => g.photo_count)
+  if (!withPhotos.length) return
+  try {
+    const supabase = await getSupabase()
+    const { data: photos, error: e } = await supabase.from('gallery_photos')
+      .select('id, gallery_id, thumb_path, full_path')
+      .in('gallery_id', withPhotos.map((g) => g.id))
+      .order('position').order('created_at')
+    if (e) throw e
+    const pick = {}
+    for (const g of withPhotos) {
+      const own = photos.filter((p) => p.gallery_id === g.id)
+      const p = own.find((x) => x.id === g.cover_photo_id) || own[0]
+      if (p) pick[g.id] = p.thumb_path || p.full_path
+    }
+    const ids = Object.keys(pick)
+    const { data: signed } = await supabase.storage.from('galleries').createSignedUrls(ids.map((id) => pick[id]), 3600)
+    ids.forEach((id, i) => { if (signed?.[i]?.signedUrl) covers[id] = signed[i].signedUrl })
+  } catch { /* naslovne slike nisu kritične */ }
 }
 
 async function openNew(fromSession = null) {
@@ -184,10 +213,21 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.g-list { display: grid; gap: 0.75rem; }
-.g-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; text-decoration: none; color: inherit; margin: 0 !important; transition: border-color var(--t-fast); }
-.g-row:hover { border-color: var(--line-strong); }
-.g-title { font-size: 1.35rem !important; margin: 0 !important; }
-.g-meta { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin-top: 0.35rem; font-size: 0.82rem; color: var(--text-soft); }
-.g-status { display: grid; justify-items: end; gap: 0.3rem; }
+.g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.25rem; }
+.g-card {
+  display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line);
+  text-decoration: none; color: inherit; overflow: hidden;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast);
+}
+.g-card:hover { border-color: var(--line-strong); box-shadow: 0 18px 40px -28px rgba(18, 61, 55, 0.5); transform: translateY(-2px); }
+.g-cover { position: relative; aspect-ratio: 4 / 3; background: var(--sand-soft); overflow: hidden; }
+.g-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s var(--ease); }
+.g-card:hover .g-cover img { transform: scale(1.04); }
+.g-cover-empty { position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.82rem; color: var(--text-faint); }
+.g-pill { position: absolute; top: 0.7rem; left: 0.7rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
+.g-body { padding: 1rem 1.1rem 1.15rem; display: grid; gap: 0.3rem; }
+.g-title { font-size: 1.3rem !important; margin: 0 !important; line-height: 1.2; }
+.g-meta { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font-size: 0.82rem; color: var(--text-soft); }
+.g-meta:empty { display: none; }
+.g-stats { font-size: 0.76rem; color: var(--text-faint); }
 </style>

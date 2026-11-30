@@ -40,7 +40,7 @@ async function logout() {
 </script>
 
 <style scoped>
-.adm-shell { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; background: var(--ivory); }
+.adm-shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; background: var(--ivory); }
 .adm-side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 2.5rem; padding: 1.8rem 1.4rem; background: var(--petrol-deep); color: var(--ivory); }
 .adm-side :deep(.logo-tag) { letter-spacing: 0.12em; font-size: 0.52rem; }
 .adm-nav { display: grid; gap: 0.25rem; }

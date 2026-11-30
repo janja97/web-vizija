@@ -34,6 +34,16 @@ export async function processImage(file) {
   }
 }
 
+/** Jedna smanjena WebP verzija (za slike u cjenicima) */
+export async function resizeToWebp(file, maxSide = 1600, quality = 0.84) {
+  const bitmap = await toBitmap(file)
+  try {
+    return await resize(bitmap, maxSide, quality)
+  } finally {
+    bitmap.close?.()
+  }
+}
+
 export function extensionOf(file) {
   const fromName = file.name.split('.').pop()?.toLowerCase()
   if (fromName && /^(jpe?g|png|webp)$/.test(fromName)) return fromName === 'jpeg' ? 'jpg' : fromName

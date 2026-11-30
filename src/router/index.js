@@ -58,12 +58,17 @@ const routes = [
       { path: 'kalendar', name: 'admin-calendar', component: () => import('../admin/AdminCalendar.vue') },
       { path: 'galerije', name: 'admin-galleries', component: () => import('../admin/AdminGalleries.vue') },
       { path: 'galerije/:id', name: 'admin-gallery', component: () => import('../admin/AdminGallery.vue') },
+      { path: 'cjenici', name: 'admin-menus', component: () => import('../admin/AdminMenus.vue') },
+      { path: 'cjenici/:id', name: 'admin-menu', component: () => import('../admin/AdminMenu.vue') },
       { path: 'postavke', name: 'admin-settings', component: () => import('../admin/AdminSettings.vue') },
     ],
   },
 
   // ── Galerija za klijente — pristup samo s tajnim linkom ──
   { path: '/galerija/:token', name: 'client-gallery', component: () => import('../pages/ClientGallery.vue'), meta: { bare: true } },
+
+  // ── QR cjenici kafića — javni (webvizija.com/meni/<adresa>) ──
+  { path: '/meni/:slug', name: 'menu', component: () => import('../pages/MenuPage.vue'), meta: { bare: true } },
 
   { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFound },
 ]

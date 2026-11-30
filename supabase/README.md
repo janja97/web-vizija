@@ -38,6 +38,11 @@ Jednokratno, ~15 minuta. Sve se radi u pregledniku na https://supabase.com/dashb
 
 *(Alternativa preko terminala: `npx supabase login` pa `npx supabase functions deploy gallery --project-ref <ref>`.)*
 
+## 5b. QR cjenici
+**SQL Editor → New query** → zalijepite cijeli [`menus.sql`](menus.sql) → **Run**.
+Kreira tablicu `menus` i javni bucket `menus` za slike artikala. Objavljene cjenike može
+čitati svatko (to je svrha QR koda), a uređivati ih mogu samo admini.
+
 ## 6. Ključevi u stranicu
 **Project Settings → API Keys** (ili Data API):
 - **Project URL** → `VITE_SUPABASE_URL`

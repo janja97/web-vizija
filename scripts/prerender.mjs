@@ -76,7 +76,7 @@ const rules = prerenderRoutes
   // pa bi takvo pravilo preusmjeravalo stranicu samu na sebe (beskonačna petlja). Duplikat s kosom
   // crtom rješava <link rel="canonical">.
   .map(({ path, file }) => `${path}  /${file}  200!`)
-const appRules = ['/admin  /app.html  200!', '/admin/*  /app.html  200!', '/galerija/*  /app.html  200!']
+const appRules = ['/admin  /app.html  200!', '/admin/*  /app.html  200!', '/galerija/*  /app.html  200!', '/meni/*  /app.html  200!']
 writeFileSync('dist/_redirects', `${[...appRules, ...rules].join('\n')}\n`)
 console.log(`prerender: _redirects (${rules.length} pravila)`)
 

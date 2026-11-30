@@ -63,6 +63,15 @@ Upute za postavljanje: [supabase/README.md](supabase/README.md).
 Kod: `src/admin/` (admin sučelje), `src/pages/ClientGallery.vue` (stranica za klijenta),
 `src/lib/supabase.js`, `src/composables/useAuth.js`, `supabase/schema.sql`, `supabase/functions/gallery/`.
 
+## QR cjenici (webvizija.com/meni/&lt;adresa&gt;)
+
+- **Dizajni** su u `src/menus/themes/` — jedan `.vue` fajl po dizajnu + unos u `themes/index.js`.
+  Novi dizajn: kopirajte `Elegant.vue`, promijenite izgled, dodajte ga u popis — odmah se pojavljuje u adminu.
+  Svi dizajni primaju iste podatke (`menu.content`, opis strukture u `src/menus/menuUtils.js`).
+- **Sadržaj** (naslov, kategorije, artikli, cijene, slike, Wi-Fi…) uređuje se u **Admin → Cjenici**,
+  uz pregled uživo i preuzimanje QR koda (PNG za print, SVG vektor).
+- Baza: `supabase/menus.sql` (pokrenuti jednom u SQL Editoru).
+
 ## Kontakt obrazac
 
 Koristi postojeću EmailJS integraciju (`WvContactForm.vue`). Polja usluga, paket i budžet

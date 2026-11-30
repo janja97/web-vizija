@@ -262,12 +262,12 @@ export function pageSeo(path) {
   const clean = path.split(/[?#]/)[0].replace(/\/+$/, '') || '/'
   const entry = registry[clean]
 
-  // Privatne stranice: admin i galerije za klijente — nikad u Googleu
-  if (clean === '/admin' || clean.startsWith('/admin/') || clean.startsWith('/galerija/')) {
-    const isGallery = clean.startsWith('/galerija/')
+  // Privatne / klijentske stranice: admin, galerije i QR cjenici — ne indeksiraju se pod webvizija.com
+  if (clean === '/admin' || clean.startsWith('/admin/') || clean.startsWith('/galerija/') || clean.startsWith('/meni/')) {
+    const kind = clean.startsWith('/galerija/') ? 'gallery' : clean.startsWith('/meni/') ? 'menu' : 'admin'
     return {
-      title: isGallery ? 'Vaša galerija | Web Vizija' : 'Admin | Web Vizija',
-      description: isGallery ? 'Privatna galerija fotografija.' : 'Administracija.',
+      title: { gallery: 'Vaša galerija | Web Vizija', menu: 'Cjenik', admin: 'Admin | Web Vizija' }[kind],
+      description: { gallery: 'Privatna galerija fotografija.', menu: 'Digitalni QR cjenik.', admin: 'Administracija.' }[kind],
       lang: 'hr',
       ogLocale: 'hr_HR',
       noindex: true,

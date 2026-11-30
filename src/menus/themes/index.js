@@ -24,6 +24,27 @@ export const themes = [
     swatch: ['#131514', '#D4A85A', '#F2EEE6'],
     component: defineAsyncComponent(() => import('./DarkBar.vue')),
   },
+  {
+    key: 'modern',
+    name: 'Moderni',
+    description: 'Velika fotografija, numerirane kategorije, moderni font — specialty kafići, bistroi.',
+    swatch: ['#EDE8E1', '#C0532B', '#1E1C1A'],
+    component: defineAsyncComponent(() => import('./Modern.vue')),
+  },
+  {
+    key: 'pastel',
+    name: 'Pastelni',
+    description: 'Zaobljene kartice s fotografijama, pastelne boje — slastičarnice, pekare, brunch.',
+    swatch: ['#FFF7F2', '#F6C9CF', '#CFE5DA'],
+    component: defineAsyncComponent(() => import('./Pastel.vue')),
+  },
+  {
+    key: 'mediteran',
+    name: 'Mediteran',
+    description: 'Fotografija u luku, centrirani klasični jelovnik — konobe, restorani, primorje.',
+    swatch: ['#F3EEE4', '#1F3A5F', '#C2643A'],
+    component: defineAsyncComponent(() => import('./Mediteran.vue')),
+  },
 ]
 
 export const themeOf = (key) => themes.find((t) => t.key === key) || themes[0]

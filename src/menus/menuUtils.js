@@ -12,6 +12,7 @@
 export const MENU_BUCKET = 'menus'
 
 export function publicImageUrl(image) {
+  if (image?.url) return image.url // vanjska slika (npr. primjeri cjenika)
   if (!image?.path) return ''
   return `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/${MENU_BUCKET}/${image.path}`
 }

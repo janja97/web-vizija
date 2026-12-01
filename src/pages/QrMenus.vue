@@ -34,9 +34,28 @@
       </div>
 
       <div class="demo">
-        <div class="phone" aria-label="Pregled cjenika">
-          <div v-for="m in demoMenus" v-show="active === m.slug" :key="m.slug" class="phone-screen" data-menu-scroll>
+        <div ref="phoneEl" class="phone" aria-label="Pregled cjenika">
+          <div
+            v-for="m in demoMenus"
+            v-show="active === m.slug"
+            :key="m.slug"
+            :ref="(el) => { if (el) screens[m.slug] = el }"
+            class="phone-screen"
+            data-menu-scroll
+            @pointerdown="userActive"
+            @touchstart.passive="userActive"
+            @touchmove.passive="userActive"
+            @wheel.passive="userActive"
+            @mouseenter="onHover(true)"
+            @mouseleave="onHover(false)"
+            @focusin="userActive"
+          >
             <component :is="themeOf(m.theme).component" :menu="m" preview />
+          </div>
+          <!-- Pokazatelj da se cjenik može skrolati (nestaje nakon prve interakcije) -->
+          <div class="scroll-hint" :class="{ 'is-hidden': interacted }" aria-hidden="true">
+            <span class="hint-desktop">Skrolaj</span><span class="hint-touch">Povucite prstom</span>
+            <span class="hint-arrow">↓</span>
           </div>
         </div>
 
@@ -102,7 +121,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import WvPageHero from '../components/WvPageHero.vue'
 import WvSectionHead from '../components/WvSectionHead.vue'
 import WvFaq from '../components/WvFaq.vue'
@@ -127,6 +146,87 @@ async function makeQr(slug) {
 onMounted(() => makeQr(active.value))
 watch(active, makeQr)
 
+// ── Automatsko polagano skrolanje cjenika u okviru mobitela ──
+// Pauzira se čim posjetitelj dotakne/skrola cjenik ili drži miš iznad njega,
+// a nastavlja nekoliko sekundi nakon zadnje interakcije. Radi samo dok je okvir vidljiv.
+const SPEED = 32          // px u sekundi
+const RESUME_AFTER = 5000 // ms nakon zadnje interakcije
+const EDGE_PAUSE = 1600   // ms pauze na vrhu i dnu
+
+const screens = {}
+const phoneEl = ref(null)
+const interacted = ref(false)
+const pauseHover = ref(false)
+let lastUser = 0
+let inView = false
+let raf = 0
+let lastTs = 0
+let pos = 0
+let holdUntil = 0
+let io = null
+
+function userActive() {
+  interacted.value = true
+  lastUser = performance.now()
+}
+
+// Pauza dok je miš iznad cjenika — samo na uređajima s mišem
+// (na dodirnim ekranima mouseenter se okine pri dodiru, a mouseleave nikad)
+function onHover(on) {
+  if (!window.matchMedia('(hover: hover)').matches) return
+  pauseHover.value = on
+  if (!on) userActive()
+}
+
+let rewinding = false
+
+function tick(ts) {
+  raf = requestAnimationFrame(tick)
+  const dt = lastTs ? Math.min(ts - lastTs, 100) : 0
+  lastTs = ts
+  const el = screens[active.value]
+  if (!el) return
+  const blocked = !inView || pauseHover.value || rewinding || ts - lastUser < RESUME_AFTER || ts < holdUntil
+  if (blocked) {
+    pos = el.scrollTop // nastavi od mjesta gdje je posjetitelj stao
+    return
+  }
+  const max = el.scrollHeight - el.clientHeight
+  if (max <= 0) return
+  if (pos >= max - 1) {
+    // na dnu: kratka pauza, pa glatko natrag na vrh (osim ako posjetitelj u međuvremenu sam skrola)
+    rewinding = true
+    setTimeout(() => {
+      if (performance.now() - lastUser > RESUME_AFTER) el.scrollTo({ top: 0, behavior: 'smooth' })
+      holdUntil = performance.now() + EDGE_PAUSE + 900
+      rewinding = false
+    }, EDGE_PAUSE)
+    return
+  }
+  pos = Math.min(max, pos + (SPEED * dt) / 1000)
+  el.scrollTop = pos
+}
+
+watch(active, () => {
+  // novi primjer kreće s vrha, uz kratku pauzu
+  const el = screens[active.value]
+  if (el) el.scrollTop = 0
+  pos = 0
+  holdUntil = performance.now() + EDGE_PAUSE
+})
+
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  holdUntil = performance.now() + 1200
+  io = new IntersectionObserver(([e]) => { inView = e.isIntersecting }, { threshold: 0.35 })
+  if (phoneEl.value) io.observe(phoneEl.value)
+  raf = requestAnimationFrame(tick)
+})
+onUnmounted(() => {
+  cancelAnimationFrame(raf)
+  io?.disconnect()
+})
+
 const benefits = [
   { title: 'Cijene mijenjate odmah', text: 'Nova cijena ili novi artikl vidljiv je gostima istog trena — bez ponovnog printanja cjenika i QR kodova.' },
   { title: 'Bez aplikacije', text: 'Gost skenira QR kod kamerom mobitela i cjenik se otvara u pregledniku. Radi na svakom telefonu.' },
@@ -147,8 +247,26 @@ const steps = [
 .demo-tabs { margin-bottom: 2rem; }
 .demo { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .demo > * { min-width: 0; } /* traka kategorija u cjeniku ne smije rastegnuti stupac */
-.phone { width: 100%; max-width: 380px; margin: 0 auto; border: 10px solid #1d1f1e; border-radius: 40px; overflow: hidden; background: #000; box-shadow: 0 40px 80px -40px rgba(18, 61, 55, 0.6); }
-.phone-screen { position: relative; height: min(72vh, 700px); overflow-y: auto; overscroll-behavior: contain; background: #fff; }
+.phone { position: relative; width: 100%; max-width: 380px; margin: 0 auto; border: 10px solid #1d1f1e; border-radius: 40px; overflow: hidden; background: #000; box-shadow: 0 40px 80px -40px rgba(18, 61, 55, 0.6); }
+.phone-screen {
+  position: relative; height: min(72vh, 700px); overflow-y: auto; overscroll-behavior: contain; background: #fff;
+  scrollbar-width: none; /* skrivena traka — skrolanje i dalje radi */
+}
+.phone-screen::-webkit-scrollbar { display: none; }
+
+/* Pokazatelj skrolanja na dnu okvira */
+.scroll-hint {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; gap: 0.1rem;
+  padding: 2.6rem 0 0.9rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #fff;
+  background: linear-gradient(transparent, rgba(18, 22, 20, 0.62));
+  transition: opacity 0.6s var(--ease);
+}
+.scroll-hint.is-hidden { opacity: 0; }
+.hint-arrow { font-size: 1.2rem; line-height: 1; animation: hint-bounce 1.6s var(--ease) infinite; }
+.hint-touch { display: none; }
+@media (hover: none) { .hint-desktop { display: none; } .hint-touch { display: inline; } }
+@keyframes hint-bounce { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(6px); opacity: 0.6; } }
 .demo-title { margin: 0.9rem 0 0.8rem; }
 .demo-facts { margin: 1.6rem 0; font-size: 0.95rem; }
 .demo-qr { display: flex; align-items: center; gap: 1.2rem; padding: 1rem; background: var(--ivory); border: 1px solid var(--line); max-width: 420px; }

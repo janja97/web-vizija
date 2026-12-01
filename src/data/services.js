@@ -150,5 +150,6 @@ export const serviceOptions = [
   { key: 'maintenance', label: 'Održavanje web stranice' },
   { key: 'shop-management', label: 'Upravljanje web shopom' },
   { key: 'webapp', label: 'Web aplikacija po mjeri' },
+  { key: 'qr-menu', label: 'QR cjenik za kafić / restoran' },
   { key: 'other', label: 'Ostalo' },
 ]

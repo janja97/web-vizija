@@ -40,6 +40,7 @@ const routes = [
   { path: '/o-nama', name: 'about', component: About },
   { path: '/kontakt', name: 'contact', component: Contact },
   { path: '/politika-privatnosti', name: 'privacy', component: Privacy },
+  { path: '/qr-cjenici', name: 'qr-menus', component: () => import('../pages/QrMenus.vue') },
 
   // Postojeće lokalne SEO stranice — URL-ovi ostaju isti
   ...Object.keys(markets).map((key) => ({

@@ -16,7 +16,16 @@ export function useMenuTheme(props) {
   const instagramUrl = computed(() => `https://www.instagram.com/${instagramHandle.value.slice(1)}/`)
 
   function jump(id) {
-    document.getElementById(`cat-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    const el = document.getElementById(`cat-${id}`)
+    if (!el) return
+    // U okviru mobitela (pregled u adminu / stranica s primjerima) skrolaj samo okvir, ne cijelu stranicu
+    const box = el.closest('[data-menu-scroll]')
+    if (box) {
+      const top = el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 60
+      box.scrollTo({ top, behavior: 'smooth' })
+    } else {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
   }
 
   return { c, cats, info, instagramHandle, instagramUrl, jump }

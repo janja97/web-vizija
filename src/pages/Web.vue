@@ -56,6 +56,15 @@
         </div>
         <router-link :to="{ path: '/kontakt', query: { usluga: 'webapp' } }" class="btn btn--primary">Zatraži individualnu ponudu <span class="arr">→</span></router-link>
       </div>
+
+      <div class="custom-app custom-app--qr" v-reveal>
+        <div>
+          <p class="eyebrow">Novo · za ugostitelje</p>
+          <h3 class="h3 custom-title">QR cjenici za kafiće i restorane</h3>
+          <p class="muted">Digitalni cjenik koji gosti otvaraju skeniranjem QR koda na stolu — bez aplikacije, s cijenama koje se mijenjaju odmah. Pogledajte četiri primjera uživo.</p>
+        </div>
+        <router-link to="/qr-cjenici" class="btn btn--ghost">Pogledaj primjere <span class="arr">→</span></router-link>
+      </div>
     </div>
   </section>
 
@@ -117,6 +126,7 @@ const featured = publicProjects.filter((p) => p.featured && p.slug !== showcase.
   margin-top: 3rem; padding: clamp(2rem, 4vw, 3rem); background: var(--sand-soft);
 }
 .custom-app > div { flex: 1 1 420px; }
+.custom-app--qr { margin-top: 1rem; background: var(--ivory); border: 1px solid var(--line); }
 .custom-title { margin: 0.9rem 0 0.7rem; }
 
 .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 3rem); }

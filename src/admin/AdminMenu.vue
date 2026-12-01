@@ -195,7 +195,7 @@
         <!-- Pregled uživo -->
         <aside class="me-preview" aria-label="Pregled cjenika">
           <div class="phone">
-            <div class="phone-screen">
+            <div class="phone-screen" data-menu-scroll>
               <component :is="themeOf(form.theme).component" :menu="{ name: form.name, content }" preview />
             </div>
           </div>

@@ -35,5 +35,6 @@ export const footerServices = [
   { to: '/fotografija/food', label: 'Fotografija hrane' },
   { to: '/fotografija/studio', label: 'Tematska studijska fotografiranja' },
   { to: '/web/web-aplikacije', label: 'Web aplikacije po mjeri' },
+  { to: '/qr-cjenici', label: 'QR cjenici za kafiće i restorane' },
   { to: '/upravljanje', label: 'Održavanje i vođenje web shopa' },
 ]

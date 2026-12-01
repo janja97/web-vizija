@@ -7,6 +7,7 @@ import { pricing } from './pricing'
 import { photoCategories, webServices } from './services'
 import { publicProjects } from './portfolio'
 import { imageUrl } from '../utils/image'
+import { images } from './images'
 
 export { SITE_URL }
 
@@ -178,6 +179,14 @@ const staticPages = {
     title: 'Kontakt i upit za ponudu | Web Vizija Mostar',
     description: 'Zatražite ponudu za fotografiju, web stranicu, web shop ili održavanje. Besplatan uvodni razgovor, odgovor u roku od jednog radnog dana. Mostar, BiH.',
     breadcrumb: [{ name: 'Kontakt', path: '/kontakt' }],
+  },
+  '/qr-cjenici': {
+    title: 'QR cjenik za kafiće i restorane — Mostar | Web Vizija',
+    description: 'Digitalni QR cjenik za kafiće, barove i restorane: gosti skeniraju i vide cjenik bez aplikacije, cijene se mijenjaju odmah. Pogledajte primjere uživo.',
+    breadcrumb: [{ name: 'QR cjenici', path: '/qr-cjenici' }],
+    faqKey: 'qr',
+    service: { name: 'Izrada QR cjenika za kafiće i restorane' },
+    ogImage: ogFrom(images.latteWood),
   },
   '/politika-privatnosti': {
     title: 'Politika privatnosti | Web Vizija',

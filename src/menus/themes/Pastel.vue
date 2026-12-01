@@ -3,7 +3,7 @@
     <header class="hero">
       <div v-if="c.cover" class="hero-blob"><img :src="publicImageUrl(c.cover)" alt="" /></div>
       <img v-else-if="c.logo" class="logo" :src="publicImageUrl(c.logo)" :alt="c.title || menu.name" />
-      <h1 class="title">{{ c.title || menu.name }}</h1>
+      <component :is="preview ? 'p' : 'h1'" class="title">{{ c.title || menu.name }}</component>
       <p v-if="c.subtitle" class="subtitle">{{ c.subtitle }}</p>
     </header>
 

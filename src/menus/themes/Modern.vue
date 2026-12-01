@@ -4,7 +4,7 @@
       <img v-if="c.cover" class="hero-cover" :src="publicImageUrl(c.cover)" alt="" />
       <div class="hero-inner">
         <img v-if="c.logo" class="logo" :src="publicImageUrl(c.logo)" :alt="c.title || menu.name" />
-        <h1 class="title">{{ c.title || menu.name }}</h1>
+        <component :is="preview ? 'p' : 'h1'" class="title">{{ c.title || menu.name }}</component>
         <p v-if="c.subtitle" class="subtitle">{{ c.subtitle }}</p>
       </div>
     </header>

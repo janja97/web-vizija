@@ -96,6 +96,30 @@ export const faq = {
     },
   ],
 
+  // QR cjenici (stranica /qr-cjenici)
+  qr: [
+    {
+      q: 'Što je QR cjenik i treba li gostima aplikacija?',
+      a: 'QR cjenik je digitalni cjenik vašeg lokala koji se otvara skeniranjem QR koda na stolu. Gostima ne treba nikakva aplikacija — dovoljna je kamera mobitela. Cjenik se otvara u pregledniku, brzo i pregledno.',
+    },
+    {
+      q: 'Kako se mijenjaju cijene i artikli?',
+      a: 'Javite nam izmjenu — nove cijene, nove artikle ili što trenutno nemate — i mi je brzo unosimo, a gosti je vide odmah. Isti QR kod ostaje vrijediti, pa ništa ne treba ponovno printati.',
+    },
+    {
+      q: 'Koliko košta izrada QR cjenika?',
+      a: 'Cijena ovisi o broju artikala, odabranom dizajnu i tome želite li i fotografije artikala. Pošaljite nam postojeći cjenik i dobit ćete besplatnu ponudu u roku od jednog radnog dana.',
+    },
+    {
+      q: 'Možete li fotografirati naša jela i pića za cjenik?',
+      a: 'Da — to nas izdvaja. Fotografiju hrane i pića radimo sami, pa vaš cjenik može imati profesionalne fotografije artikala koje gostima olakšavaju odabir.',
+    },
+    {
+      q: 'Dobijem li QR kod spreman za print?',
+      a: 'Da. Dobivate QR kod u visokoj rezoluciji (PNG i vektorski SVG), spreman za stolne naljepnice, stalke, jelovnike ili izlog.',
+    },
+  ],
+
   web: [
     {
       q: 'Koliko košta izrada web stranice?',

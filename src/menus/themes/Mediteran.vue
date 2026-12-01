@@ -4,7 +4,7 @@
       <div v-if="c.cover" class="arch"><img :src="publicImageUrl(c.cover)" alt="" /></div>
       <img v-if="c.logo" class="logo" :src="publicImageUrl(c.logo)" :alt="c.title || menu.name" />
       <p v-if="c.subtitle" class="subtitle">{{ c.subtitle }}</p>
-      <h1 class="title">{{ c.title || menu.name }}</h1>
+      <component :is="preview ? 'p' : 'h1'" class="title">{{ c.title || menu.name }}</component>
       <span class="wave" aria-hidden="true">〰〰〰</span>
     </header>
 

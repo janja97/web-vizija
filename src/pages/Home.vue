@@ -375,7 +375,7 @@ const photoTeaser =['perfumeGlass', 'fineDiningPlates', 'serumBottles', 'latteWo
   .hero-collage { max-width: 560px; width: 100%; margin: 0 auto; }
   .photo-blocks { grid-template-columns: 1fr; }
   .photo-block--0 { grid-row: auto; }
-  .photo-block--0 .photo-block-media { aspect-ratio: 4 / 4.4; }
+  .photo-block--0 .photo-block-media { aspect-ratio: 4 / 3; }
   .project-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {

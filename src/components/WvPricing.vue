@@ -77,5 +77,9 @@ defineProps({
 @media (max-width: 900px) {
   .pricing-grid.cols-3, .pricing-grid.cols-2 { grid-template-columns: 1fr; }
   .plan-summary { min-height: 0; }
+  /* preporučeni paket prvi — ne zakopan u sredini dugog popisa */
+  .plan--recommended { order: -1; }
+  .plan { padding: 1.6rem 1.25rem; }
+  .plan-badge { top: 1rem; right: 1rem; }
 }
 </style>

@@ -95,6 +95,11 @@ const year = new Date().getFullYear()
   .footer-top { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
 }
+@media (max-width: 760px) {
+  /* mjesto za traku s gumbima na dnu ekrana */
+  .wv-footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+  .footer-col a { padding: 0.2rem 0; } /* veća površina za dodir */
+}
 @media (max-width: 560px) {
   .footer-top { grid-template-columns: 1fr; gap: 2.5rem; }
 }

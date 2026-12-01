@@ -207,5 +207,11 @@ onUnmounted(() => clearTimeout(refreshTimer))
 .cg-foot a { color: var(--petrol); }
 
 @media (max-width: 900px) { .cg-grid { columns: 2; } }
-@media (max-width: 520px) { .cg-grid { columns: 1; } .cg-cover { height: 44vh; } }
+@media (max-width: 520px) {
+  .cg-grid { columns: 2; column-gap: 0.5rem; }
+  .cg-item { margin-bottom: 0.5rem; }
+  .cg-dl { width: 32px; height: 32px; right: 0.4rem; bottom: 0.4rem; }
+  .cg-cover { height: 44vh; }
+  .cg-actions .btn { width: 100%; }
+}
 </style>

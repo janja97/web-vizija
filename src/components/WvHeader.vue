@@ -26,8 +26,11 @@
         <span></span><span></span>
       </button>
     </div>
+  </header>
 
-    <div id="mobile-nav" class="nav-mobile" :class="{ 'is-open': open }" :aria-hidden="!open" :inert="!open || undefined">
+  <!-- Mobilni izbornik je IZVAN <header>: backdrop-filter na zaglavlju bi inače
+       ograničio position: fixed na visinu zaglavlja (izbornik bi bio visok 0 px). -->
+  <div id="mobile-nav" class="nav-mobile" :class="{ 'is-open': open }" :aria-hidden="!open" :inert="!open || undefined">
       <nav class="container nav-mobile-inner" aria-label="Mobilna navigacija">
         <router-link
           v-for="(item, i) in mainNav"
@@ -44,8 +47,7 @@
           <a :href="site.phoneHref" class="small muted">{{ site.phone }}</a>
         </div>
       </nav>
-    </div>
-  </header>
+  </div>
 </template>
 
 <script setup>

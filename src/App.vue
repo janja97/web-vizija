@@ -6,6 +6,7 @@
       <router-view />
     </main>
     <WvFooter />
+    <WvMobileBar />
   </template>
   <!-- Admin i galerija za klijente: bez javnog zaglavlja i podnožja -->
   <router-view v-else />
@@ -15,6 +16,7 @@
 import { useRoute } from 'vue-router'
 import WvHeader from './components/WvHeader.vue'
 import WvFooter from './components/WvFooter.vue'
+import WvMobileBar from './components/WvMobileBar.vue'
 import { useSeoMeta } from './composables/useSeoMeta'
 
 const route = useRoute()

@@ -37,5 +37,10 @@ const active = ref(null)
 .gallery-btn :deep(img) { height: auto; }
 
 @media (max-width: 1000px) { .gallery-grid--3, .gallery-grid--4 { columns: 2; } }
-@media (max-width: 560px) { .gallery-grid--3, .gallery-grid--4, .gallery-grid--2 { columns: 1; } }
+@media (max-width: 560px) {
+  /* 2 stupca i na mobitelu — upola kraće skrolanje, klik otvara punu veličinu */
+  .gallery-grid--3, .gallery-grid--4, .gallery-grid--2 { columns: 2; column-gap: 0.5rem; }
+  .gallery-item { margin-bottom: 0.5rem; }
+  .gallery-item :deep(.badge-stock) { left: 0.4rem; bottom: 0.4rem; font-size: 0.56rem; padding: 0.15rem 0.4rem; }
+}
 </style>

@@ -49,6 +49,14 @@
   --t-slow: 0.9s var(--ease);
 }
 
+/* Mobitel: niže zaglavlje i manji razmaci između sekcija (manje skrolanja) */
+@media (max-width: 760px) {
+  :root {
+    --header-h: 64px;
+    --section: clamp(3.5rem, 13vw, 5rem);
+  }
+}
+
 /* ── Reset ─────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); -webkit-text-size-adjust: 100%; }
@@ -132,6 +140,14 @@ h1 em, h2 em, h3 em, .display em, .h1 em, .h2 em, .h3 em { font-style: italic; f
 .btn--ghost-light { border-color: var(--line-dark); color: var(--ivory); }
 .btn--ghost-light:hover { border-color: var(--ivory); background: var(--ivory); color: var(--petrol); }
 .btn[disabled] { opacity: 0.6; cursor: not-allowed; }
+
+/* Mobitel: glavni gumbi preko cijele širine — lakše za dodir palcem */
+@media (max-width: 560px) {
+  .hero-actions, .page-hero-actions, .cta-actions { flex-direction: column; align-items: stretch !important; }
+  .hero-actions .btn, .page-hero-actions .btn, .cta-actions .btn { width: 100%; }
+  .btn { min-height: 54px; }
+}
+a, button { -webkit-tap-highlight-color: rgba(18, 61, 55, 0.12); }
 
 .link-arrow {
   display: inline-flex; align-items: center; gap: 0.6rem;

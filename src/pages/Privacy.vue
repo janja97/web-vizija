@@ -14,7 +14,7 @@
       <p>Voditelj obrade osobnih podataka je Web Vizija, {{ site.city }}, {{ site.country }}. Za sva pitanja o privatnosti možete nam se obratiti na <a :href="`mailto:${site.email}`">{{ site.email }}</a>.</p>
 
       <h2>2. Koje podatke prikupljamo</h2>
-      <p>Putem kontakt obrasca prikupljamo podatke koje nam sami pošaljete: ime i prezime, e-mail adresu, broj telefona (neobavezno), vrstu usluge, okvirni budžet (neobavezno) i opis projekta.</p>
+      <p>Putem kontakt obrasca prikupljamo podatke koje nam sami pošaljete: ime i prezime, e-mail adresu, broj telefona (neobavezno), vrstu usluge i opis projekta.</p>
       <p>Prilikom posjeta stranici Google Analytics prikuplja podatke o korištenju stranice (npr. posjećene stranice, vrsta uređaja, približna lokacija na razini države ili grada). Ti podaci nam ne otkrivaju vaš identitet.</p>
 
       <h2>3. Zašto koristimo podatke</h2>

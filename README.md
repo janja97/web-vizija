@@ -74,6 +74,6 @@ Kod: `src/admin/` (admin sučelje), `src/pages/ClientGallery.vue` (stranica za k
 
 ## Kontakt obrazac
 
-Koristi postojeću EmailJS integraciju (`WvContactForm.vue`). Polja usluga, paket i budžet
-šalju se i kao zasebne varijable (`service`, `budget`) i unutar `message`, tako da stižu
+Koristi postojeću EmailJS integraciju (`WvContactForm.vue`). Polja usluga i paket
+šalju se i kao zasebna varijabla (`service`) i unutar `message`, tako da stižu
 e-mailom i bez izmjene EmailJS predloška.

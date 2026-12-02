@@ -35,14 +35,6 @@
         </div>
       </div>
 
-      <div class="field">
-        <label for="cf-budget">Okvirni budžet <span class="opt">(neobavezno)</span></label>
-        <select id="cf-budget" v-model="form.budget">
-          <option value="">Odaberite raspon</option>
-          <option v-for="b in budgets" :key="b" :value="b">{{ b }}</option>
-        </select>
-      </div>
-
       <p v-if="form.plan" class="plan-note">Odabrani paket: <strong>{{ form.plan }}</strong> <button type="button" class="plan-clear" @click="form.plan = ''">ukloni</button></p>
 
       <div class="field" :class="{ 'has-error': errors.message }">
@@ -93,12 +85,10 @@ const EMAILJS_TEMPLATE_ID = 'template_ejh1imq'
 const EMAILJS_PUBLIC_KEY = '6cVhpM225sgMjs90Y'
 const EMAILJS_SDK = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js'
 
-const budgets = ['Do 300 €', '300 – 700 €', '700 – 1.500 €', '1.500 – 3.000 €', 'Više od 3.000 €', 'Još nisam siguran/sigurna']
-
 const route = useRoute()
 const status = ref('idle') // idle | sending | sent | error
 const successEl = ref(null)
-const form = reactive({ name: '', email: '', phone: '', service: '', budget: '', plan: '', message: '', consent: false, website: '' })
+const form = reactive({ name: '', email: '', phone: '', service: '', plan: '', message: '', consent: false, website: '' })
 const errors = reactive({})
 
 const firstName = computed(() => form.name.split(' ')[0])
@@ -146,13 +136,12 @@ async function submit() {
   status.value = 'sending'
 
   const time = new Date().toLocaleString('hr-HR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
-  // Budžet i paket ugrađeni su i u poruku, pa stižu e-mailom i bez izmjene EmailJS predloška
+  // Usluga i paket ugrađeni su i u poruku, pa stižu e-mailom i bez izmjene EmailJS predloška
   const details = [
     form.message,
     '',
     `Usluga: ${serviceLabel.value}`,
     ...(form.plan ? [`Paket: ${form.plan}`] : []),
-    `Okvirni budžet: ${form.budget || 'Nije navedeno'}`,
     `Privola za obradu podataka: DA (${time})`,
   ].join('\n')
 
@@ -166,7 +155,6 @@ async function submit() {
       email: form.email,
       phone: form.phone || 'Nije upisano',
       service: form.plan ? `${serviceLabel.value} — ${form.plan}` : serviceLabel.value,
-      budget: form.budget || 'Nije navedeno',
       message: details,
       title: 'Novi upit — Web Vizija',
       time,

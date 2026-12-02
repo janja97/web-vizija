@@ -46,7 +46,7 @@
         title="Vaš shop, <em>uvijek spreman za prodaju.</em>"
         lead="Mjesečno vođenje web shopa: novi proizvodi, cijene, zalihe, akcije, kategorije i izvještaji — prema opsegu koji odgovara vašem asortimanu."
       />
-      <WvPricing :plans="pricing.shopManagement.plans" service-key="shop-management" :extras="pricing.shopManagement.extras" :note="notes.management" />
+      <WvPricing :plans="pricing.shopManagement.plans" service-key="shop-management" :note="notes.management" />
     </div>
   </section>
 

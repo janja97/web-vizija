@@ -63,7 +63,7 @@
   <section id="paketi" class="section">
     <div class="container">
       <WvSectionHead eyebrow="Cjenik" :title="`Paketi — <em>${cat.name.toLowerCase()}</em>`" />
-      <WvPricing :plans="pricing[cat.slug].plans" :service-key="cat.serviceKey" :extras="pricing[cat.slug].extras" :note="notes.photo" />
+      <WvPricing :plans="pricing[cat.slug].plans" :service-key="cat.serviceKey" :note="notes.photo" />
     </div>
   </section>
 

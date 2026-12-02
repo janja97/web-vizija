@@ -30,7 +30,7 @@ export const faq = {
   photo: [
     {
       q: 'Koliko košta fotografija proizvoda?',
-      a: `Paket Mini košta ${eur(P('product', 'mini'))} za do 5 proizvoda, Start ${eur(P('product', 'start'))} za do 12 proizvoda, a Shop ${eur(P('product', 'shop'))} za do 25 proizvoda. Kreativni styling (Signature) počinje od ${eur(P('product', 'signature'))}, a katalog do 50 proizvoda od ${eur(P('product', 'katalog'))}. Za zahtjevnije proizvode (nakit, staklo, sjajne površine) šaljemo individualnu ponudu.`,
+      a: `Paket Mini košta ${eur(P('product', 'mini'))} za do 5 proizvoda, Start ${eur(P('product', 'start'))} za do 12 proizvoda, a Shop ${eur(P('product', 'shop'))} za do 25 proizvoda. Za veće količine, styling i zahtjevnije proizvode (nakit, staklo, sjajne površine) šaljemo individualnu ponudu.`,
     },
     {
       q: 'Gdje se održava fotografiranje?',
@@ -54,7 +54,7 @@ export const faq = {
   product: [
     {
       q: 'Koliko košta fotografiranje proizvoda u Mostaru?',
-      a: `Paket Mini košta ${eur(P('product', 'mini'))} (do 5 proizvoda, 10 fotografija), Start ${eur(P('product', 'start'))} (do 12 proizvoda, 24 fotografije) i Shop ${eur(P('product', 'shop'))} (do 25 proizvoda, 50 fotografija i PNG bez pozadine). Styling s rekvizitima (Signature) počinje od ${eur(P('product', 'signature'))}. Za veće količine vrijede količinski popusti i šaljemo individualnu ponudu.`,
+      a: `Paket Mini košta ${eur(P('product', 'mini'))} (do 5 proizvoda, 10 fotografija), Start ${eur(P('product', 'start'))} (do 12 proizvoda, 24 fotografije) i Shop ${eur(P('product', 'shop'))} (do 25 proizvoda, 50 fotografija i PNG bez pozadine). Za veće količine i kreativni styling šaljemo individualnu ponudu.`,
     },
     {
       q: 'Kako izgleda fotografiranje proizvoda u studiju?',

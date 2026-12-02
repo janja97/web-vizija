@@ -11,22 +11,10 @@
       </div>
     </header>
 
-    <!-- ── INTERNI (iz Supabase, vidi samo admin) ── -->
+    <!-- ── INTERNI (src/admin/cjenik-interni.json) ── -->
     <template v-if="tab === 'internal'">
-      <div v-if="loading" class="spinner"></div>
-      <div v-else-if="error" class="adm-card">
-        <p class="msg msg--error" role="alert">{{ error }}</p>
-      </div>
-      <div v-else-if="!internal" class="adm-card">
-        <h2>Interni cjenik još nije učitan</h2>
-        <ol class="steps">
-          <li>U terminalu pokrenite <code>npm run cjenik</code> (čita <code>interno/CJENIK-INTERNI.md</code>).</li>
-          <li>Otvorite <code>interno/cjenik-interni.sql</code>, kopirajte cijeli sadržaj u Supabase → SQL Editor → Run.</li>
-          <li>Osvježite ovu stranicu.</li>
-        </ol>
-      </div>
-      <template v-else>
-        <p class="muted small updated">Ažurirano: {{ internal.updated }} · Samo za internu upotrebu — ne slati klijentima.</p>
+      <template v-if="internal">
+        <p class="muted small updated">Ažurirano: {{ internal.updated }} · Izvor: <code>src/admin/cjenik-interni.json</code> · Samo za internu upotrebu — ne slati klijentima.</p>
         <nav class="toc" aria-label="Sekcije">
           <a v-for="(s, i) in internal.sections" :key="i" :href="`#sek-${i}`">{{ s.title }}</a>
         </nav>
@@ -81,15 +69,12 @@
 </template>
 
 <script setup>
-import { h, onMounted, ref } from 'vue'
-import { getSupabase, errorMessage } from '../lib/supabase'
+import { h, ref } from 'vue'
 import { pricing } from '../data/pricing'
 import { formatNumber, toBam } from '../utils/image'
+import internal from './cjenik-interni.json'
 
 const tab = ref('internal')
-const loading = ref(true)
-const error = ref('')
-const internal = ref(null)
 
 // **podebljano** → <strong>, bez v-html
 const RichText = (props) => String(props.text).split(/(\*\*[^*]+\*\*)/g).filter(Boolean)
@@ -100,7 +85,7 @@ function chip(c) {
   const s = c.trim().toLowerCase()
   if (s === 'javno') return 'chip chip--ok'
   if (s === 'interno' || s === 'po ponudi') return 'chip chip--warn'
-  if (s.startsWith('„od') || s.startsWith('"od') || s.startsWith('„po')) return 'chip chip--mid'
+  if (s === 'na upit' || s.startsWith('„od') || s.startsWith('„po')) return 'chip chip--mid'
   return ''
 }
 
@@ -112,21 +97,6 @@ function priceLabel(p) {
   return s
 }
 
-onMounted(async () => {
-  try {
-    const supabase = await getSupabase()
-    const { data, error: e } = await supabase.from('internal_pricing').select('content').eq('id', 'main').maybeSingle()
-    if (e) {
-      // Tablica još ne postoji → prikaži upute umjesto greške
-      if (e.code === '42P01' || /does not exist|schema cache/i.test(e.message)) internal.value = null
-      else throw e
-    } else internal.value = data?.content || null
-  } catch (e) {
-    error.value = errorMessage(e)
-  } finally {
-    loading.value = false
-  }
-})
 </script>
 
 <style scoped>

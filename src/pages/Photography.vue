@@ -7,7 +7,7 @@
     :crumbs="[{ name: 'Fotografija', path: '/fotografija' }]"
   >
     <template #actions>
-      <a href="#cjenik" class="btn btn--primary">Pogledaj pakete <span class="arr">→</span></a>
+      <router-link to="/fotografija/product#paketi" class="btn btn--primary">Pogledaj pakete <span class="arr">→</span></router-link>
       <router-link :to="{ path: '/kontakt', query: { usluga: 'product' } }" class="btn btn--ghost">Zatraži ponudu</router-link>
     </template>
   </WvPageHero>
@@ -60,48 +60,24 @@
     </div>
   </section>
 
-  <!-- Cjenik -->
-  <section id="cjenik" class="section">
-    <div class="container">
-      <WvSectionHead eyebrow="Cjenik" title="Paketi <em>fotografiranja</em>" lead="Odaberite vrstu fotografije i paket koji odgovara vašim potrebama. Svi paketi uključuju profesionalnu obradu i digitalnu isporuku." />
-      <div class="tabs" role="tablist" aria-label="Vrste fotografije">
-        <button
-          v-for="cat in photoCategories"
-          :key="cat.slug"
-          type="button"
-          role="tab"
-          class="tab"
-          :class="{ 'is-active': activePricing === cat.slug }"
-          :aria-selected="activePricing === cat.slug"
-          @click="activePricing = cat.slug"
-        >{{ cat.name }}</button>
-      </div>
-      <div v-for="cat in photoCategories" v-show="activePricing === cat.slug" :key="cat.slug" role="tabpanel">
-        <WvPricing :plans="pricing[cat.slug].plans" :service-key="cat.serviceKey" :extras="pricing[cat.slug].extras" :note="notes.photo" />
-      </div>
-    </div>
-  </section>
 
   <WvFaq :items="faq.photo" bg="bg-white" />
   <WvCtaBand title="Spremni za fotografiranje? <em>Dogovorimo termin.</em>" button="Zatraži termin" :to="{ path: '/kontakt', query: { usluga: 'product' } }" />
 </template>
 
 <script setup>
-import { ref } from 'vue'
 import WvPageHero from '../components/WvPageHero.vue'
 import WvSectionHead from '../components/WvSectionHead.vue'
 import WvImage from '../components/WvImage.vue'
 import WvGallery from '../components/WvGallery.vue'
-import WvPricing from '../components/WvPricing.vue'
 import WvFaq from '../components/WvFaq.vue'
 import WvCtaBand from '../components/WvCtaBand.vue'
 import { images } from '../data/images'
 import { photoCategories } from '../data/services'
-import { pricing, notes, fromEur } from '../data/pricing'
+import { fromEur } from '../data/pricing'
 import { inspiration } from '../data/portfolio'
 import { faq } from '../data/faq'
 
-const activePricing = ref('product')
 
 // Miješana galerija iz svih kategorija (svaka treća iz druge kategorije)
 const byCat = (c) => inspiration.filter((i) => i.category === c)

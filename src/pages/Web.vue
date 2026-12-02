@@ -46,13 +46,16 @@
   <section id="paketi" class="section bg-white">
     <div class="container">
       <WvSectionHead eyebrow="Paketi" title="Jasne cijene, <em>bez iznenađenja.</em>" lead="Odaberite polazni paket — konačnu ponudu prilagođavamo vašem sadržaju, funkcionalnostima i rokovima." />
-      <WvPricing :plans="pricing.web.plans" service-key="website" :note="notes.web" />
+      <h3 class="h3 pricing-sub" v-reveal>Web stranice</h3>
+      <WvPricing :plans="pricing.web.plans" service-key="website" />
+      <h3 class="h3 pricing-sub" v-reveal>Web shopovi</h3>
+      <WvPricing :plans="pricing.shop.plans" service-key="shop" :note="notes.web" />
 
       <div class="custom-app" v-reveal>
         <div>
           <p class="eyebrow">Individualna ponuda</p>
           <h3 class="h3 custom-title">Web aplikacije po mjeri</h3>
-          <p class="muted">Rezervacijski sustavi, programi vjernosti, korisnički portali i poslovne integracije nemaju fiksnu cijenu — opseg i ponudu definiramo zajedno, nakon besplatnog razgovora.</p>
+          <p class="muted">Booking sustavi za rezervacije počinju od {{ formatNumber(plan('custom', 'booking').price) }} €. Programi vjernosti, korisnički portali i poslovne integracije nemaju fiksnu cijenu — opseg i ponudu definiramo zajedno, nakon besplatnog razgovora.</p>
         </div>
         <router-link :to="{ path: '/kontakt', query: { usluga: 'webapp' } }" class="btn btn--primary">Zatraži individualnu ponudu <span class="arr">→</span></router-link>
       </div>
@@ -95,7 +98,8 @@ import WvProcess from '../components/WvProcess.vue'
 import WvFaq from '../components/WvFaq.vue'
 import WvCtaBand from '../components/WvCtaBand.vue'
 import { webServices } from '../data/services'
-import { pricing, notes } from '../data/pricing'
+import { pricing, notes, plan } from '../data/pricing'
+import { formatNumber } from '../utils/image'
 import { publicProjects, projectBySlug } from '../data/portfolio'
 import { faq } from '../data/faq'
 
@@ -104,6 +108,8 @@ const featured = publicProjects.filter((p) => p.featured && p.slug !== showcase.
 </script>
 
 <style scoped>
+.pricing-sub { margin: 2.6rem 0 1.2rem; }
+.pricing-sub:first-of-type { margin-top: 0; }
 .showcase { padding-bottom: var(--section); }
 .showcase-frame { background: var(--white); border: 1px solid var(--line); box-shadow: 0 50px 100px -60px rgba(18, 61, 55, 0.6); }
 .browser-bar { display: flex; align-items: center; gap: 6px; padding: 12px 14px; border-bottom: 1px solid var(--line); }

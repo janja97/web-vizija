@@ -118,7 +118,7 @@
         </p>
         <div class="mgmt-actions" v-reveal>
           <router-link to="/upravljanje" class="btn btn--light">Paketi održavanja <span class="arr">→</span></router-link>
-          <span class="mgmt-from">od 39 € mjesečno</span>
+          <span class="mgmt-from">od {{ fromEur('maintenance') }} mjesečno</span>
         </div>
       </div>
       <ul class="mgmt-list" role="list">
@@ -205,11 +205,11 @@
         <div class="local-links" v-reveal>
           <router-link to="/fotografija/product" class="local-card">
             <span class="local-card-title">Fotografiranje proizvoda u Mostaru</span>
-            <span class="local-card-meta">Paketi od 90 € · do 20 proizvoda</span>
+            <span class="local-card-meta">Paketi od {{ fromEur('product') }} · do 5 proizvoda</span>
           </router-link>
           <router-link to="/izrada-web-stranica-mostar" class="local-card">
             <span class="local-card-title">Izrada web stranica u Mostaru</span>
-            <span class="local-card-meta">Od 350 € · isporuka 7–14 dana</span>
+            <span class="local-card-meta">Od {{ fromEur('web') }} · isporuka 7–14 dana</span>
           </router-link>
         </div>
       </div>
@@ -248,6 +248,7 @@ import { images } from '../data/images'
 import { photoCategories, webServices, managementItems } from '../data/services'
 import { publicProjects, projectBySlug } from '../data/portfolio'
 import { faq } from '../data/faq'
+import { fromEur } from '../data/pricing'
 
 const photoBlockImages = [images.serumAmber, images.croissants, images.christmasBaubles]
 const tvornica = projectBySlug('tvornica-zabave')

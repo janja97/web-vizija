@@ -40,7 +40,7 @@
             <ul class="cat-ideal" role="list">
               <li v-for="item in cat.idealFor.slice(0, 4)" :key="item">{{ item }}</li>
             </ul>
-            <p class="cat-price">Paketi od <strong>{{ pricing[cat.slug].plans[0].price }} €</strong></p>
+            <p class="cat-price">Paketi od <strong>{{ fromEur(cat.slug) }}</strong></p>
             <router-link :to="`/fotografija/${cat.slug}`" class="link-arrow">Istražite {{ cat.name.toLowerCase() }} <span class="arr">→</span></router-link>
           </div>
         </article>
@@ -77,7 +77,7 @@
         >{{ cat.name }}</button>
       </div>
       <div v-for="cat in photoCategories" v-show="activePricing === cat.slug" :key="cat.slug" role="tabpanel">
-        <WvPricing :plans="pricing[cat.slug].plans" :service-key="cat.serviceKey" :note="notes.photo" />
+        <WvPricing :plans="pricing[cat.slug].plans" :service-key="cat.serviceKey" :extras="pricing[cat.slug].extras" :note="notes.photo" />
       </div>
     </div>
   </section>
@@ -97,7 +97,7 @@ import WvFaq from '../components/WvFaq.vue'
 import WvCtaBand from '../components/WvCtaBand.vue'
 import { images } from '../data/images'
 import { photoCategories } from '../data/services'
-import { pricing, notes } from '../data/pricing'
+import { pricing, notes, fromEur } from '../data/pricing'
 import { inspiration } from '../data/portfolio'
 import { faq } from '../data/faq'
 

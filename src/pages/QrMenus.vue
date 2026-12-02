@@ -111,6 +111,14 @@
     </div>
   </section>
 
+  <!-- Paketi -->
+  <section id="paketi" class="section">
+    <div class="container">
+      <WvSectionHead eyebrow="Paketi" title="Jasne cijene, <em>bez iznenađenja.</em>" lead="Jednokratno postavljanje i mala mjesečna naknada — izmjene cijena i artikala uključene." />
+      <WvPricing :plans="pricing.qr.plans" service-key="qr-menu" :note="notes.qr" />
+    </div>
+  </section>
+
   <WvFaq :items="faq.qr" bg="bg-white" />
   <WvCtaBand
     title="Želite QR cjenik <em>za svoj lokal?</em>"
@@ -125,6 +133,8 @@ import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import WvPageHero from '../components/WvPageHero.vue'
 import WvSectionHead from '../components/WvSectionHead.vue'
 import WvFaq from '../components/WvFaq.vue'
+import WvPricing from '../components/WvPricing.vue'
+import { pricing, notes } from '../data/pricing'
 import WvCtaBand from '../components/WvCtaBand.vue'
 import { demoMenus } from '../data/demoMenus'
 import { themeOf } from '../menus/themes'

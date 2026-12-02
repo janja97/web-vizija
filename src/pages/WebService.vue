@@ -62,8 +62,8 @@
         <p class="eyebrow">Nakon objave</p>
         <h2 class="h3 upsell-title">{{ service.slug === 'web-shopovi' ? 'Prepustite nam vođenje web shopa' : 'Održavanje i podrška nakon objave' }}</h2>
         <p class="muted">{{ service.slug === 'web-shopovi'
-          ? 'Unos proizvoda, cijene, zalihe, akcije i mjesečni izvještaji — paketi upravljanja web shopom od 99 € mjesečno.'
-          : 'Ažuriranja, sigurnosne kopije i manje izmjene — paketi tehničkog održavanja od 39 € mjesečno.' }}</p>
+          ? `Unos proizvoda, cijene, zalihe, akcije i mjesečni izvještaji — paketi upravljanja web shopom od ${fromEur('shopManagement')} mjesečno.`
+          : `Ažuriranja, sigurnosne kopije, hosting i manje izmjene — paketi tehničkog održavanja od ${fromEur('maintenance')} mjesečno.` }}</p>
       </div>
       <router-link to="/upravljanje" class="link-arrow">Paketi održavanja <span class="arr">→</span></router-link>
     </div>
@@ -81,12 +81,12 @@ import WvPricing from '../components/WvPricing.vue'
 import WvProjectCard from '../components/WvProjectCard.vue'
 import WvCtaBand from '../components/WvCtaBand.vue'
 import { webServices } from '../data/services'
-import { pricing, notes } from '../data/pricing'
+import { pricing, notes, fromEur } from '../data/pricing'
 import { publicProjects } from '../data/portfolio'
 
 const route = useRoute()
 const service = computed(() => webServices.find((s) => s.slug === route.meta.slug))
-const plans = computed(() => service.value.planIndexes.map((i) => pricing.web.plans[i]))
+const plans = computed(() => pricing[service.value.planGroup]?.plans || [])
 const related = computed(() => publicProjects.filter((p) => p.category === service.value.projectCategory).slice(0, 4))
 </script>
 

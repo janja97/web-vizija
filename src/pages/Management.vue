@@ -34,7 +34,7 @@
         title="Siguran i ažuran web, <em>bez brige.</em>"
         lead="Za web stranice i web shopove kojima trebaju redovita ažuriranja, sigurnosne kopije i povremene izmjene."
       />
-      <WvPricing :plans="pricing.maintenance.plans" service-key="maintenance" />
+      <WvPricing :plans="pricing.maintenance.plans" service-key="maintenance" :note="notes.maintenance" />
     </div>
   </section>
 
@@ -46,7 +46,7 @@
         title="Vaš shop, <em>uvijek spreman za prodaju.</em>"
         lead="Mjesečno vođenje web shopa: novi proizvodi, cijene, zalihe, akcije, kategorije i izvještaji — prema opsegu koji odgovara vašem asortimanu."
       />
-      <WvPricing :plans="pricing.shopManagement.plans" service-key="shop-management" />
+      <WvPricing :plans="pricing.shopManagement.plans" service-key="shop-management" :extras="pricing.shopManagement.extras" :note="notes.management" />
     </div>
   </section>
 
@@ -87,7 +87,7 @@ import WvFaq from '../components/WvFaq.vue'
 import WvCtaBand from '../components/WvCtaBand.vue'
 import { images } from '../data/images'
 import { managementItems } from '../data/services'
-import { pricing, EXTRA_HOURLY_RATE } from '../data/pricing'
+import { pricing, notes, EXTRA_HOURLY_RATE } from '../data/pricing'
 import { faq } from '../data/faq'
 import { toBam } from '../utils/image'
 </script>

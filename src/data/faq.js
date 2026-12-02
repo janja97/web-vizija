@@ -1,6 +1,8 @@
 // Česta pitanja po temama. Svaka stranica prikazuje svoju grupu,
 // a FAQPage JSON-LD (seo.js) generira se samo za pitanja koja su vidljiva na toj stranici.
 
+import { plan as P, eur, fromEur } from './pricing'
+
 export const faq = {
   general: [
     {
@@ -9,7 +11,7 @@ export const faq = {
     },
     {
       q: 'Koliko košta fotografiranje proizvoda i izrada web stranice u Mostaru?',
-      a: 'Fotografiranje proizvoda počinje od 90 € za do 5 proizvoda, a izrada web stranice od 350 € (Start Website) odnosno 650 € (Business Website). Za kombinaciju fotografiranja proizvoda i izrade web stranice pripremamo jednu, zajedničku ponudu.',
+      a: `Fotografiranje proizvoda počinje od ${fromEur('product')} za do 5 proizvoda, a izrada web stranice od ${eur(P('web', 'web-start'))} (Web Start) odnosno ${eur(P('web', 'web-business'))} (Web Business). Za kombinaciju fotografiranja proizvoda i izrade web stranice pripremamo jednu, zajedničku ponudu.`,
     },
     {
       q: 'Radite li za klijente izvan Mostara?',
@@ -28,7 +30,7 @@ export const faq = {
   photo: [
     {
       q: 'Koliko košta fotografija proizvoda?',
-      a: 'Paketi fotografije proizvoda počinju od 90 € za do 5 proizvoda (Essential), 180 € za do 12 proizvoda (Professional) i 320 € za do 20 proizvoda s kreativnim stylingom (Signature). Cijene su okvirne i ovise o složenosti projekta.',
+      a: `Paket Mini košta ${eur(P('product', 'mini'))} za do 5 proizvoda, Start ${eur(P('product', 'start'))} za do 12 proizvoda, a Shop ${eur(P('product', 'shop'))} za do 25 proizvoda. Kreativni styling (Signature) počinje od ${eur(P('product', 'signature'))}, a katalog do 50 proizvoda od ${eur(P('product', 'katalog'))}. Za zahtjevnije proizvode (nakit, staklo, sjajne površine) šaljemo individualnu ponudu.`,
     },
     {
       q: 'Gdje se održava fotografiranje?',
@@ -52,7 +54,7 @@ export const faq = {
   product: [
     {
       q: 'Koliko košta fotografiranje proizvoda u Mostaru?',
-      a: 'Paket Essential košta 90 € (do 5 proizvoda, 1 fotografija po proizvodu), Professional 180 € (do 12 proizvoda, do 2 fotografije po proizvodu) i Signature 320 € (do 20 proizvoda, do 3 fotografije, kreativni styling i rekviziti). Za veći broj proizvoda pripremamo individualnu ponudu.',
+      a: `Paket Mini košta ${eur(P('product', 'mini'))} (do 5 proizvoda, 10 fotografija), Start ${eur(P('product', 'start'))} (do 12 proizvoda, 24 fotografije) i Shop ${eur(P('product', 'shop'))} (do 25 proizvoda, 50 fotografija i PNG bez pozadine). Styling s rekvizitima (Signature) počinje od ${eur(P('product', 'signature'))}. Za veće količine vrijede količinski popusti i šaljemo individualnu ponudu.`,
     },
     {
       q: 'Kako izgleda fotografiranje proizvoda u studiju?',
@@ -76,7 +78,7 @@ export const faq = {
   mostar: [
     {
       q: 'Koliko košta izrada web stranice u Mostaru?',
-      a: 'Start Website s do 3–4 stranice košta 350 €, a Business Website s do 8 stranica, sustavom za samostalno uređivanje i naprednom SEO optimizacijom 650 €. Domena i hosting naplaćuju se zasebno.',
+      a: `Web Start s do 4 stranice košta ${eur(P('web', 'web-start'))} i uključuje hosting i domenu prvu godinu, a Web Business s do 8 stranica, sustavom za samostalno uređivanje i naprednom SEO optimizacijom ${eur(P('web', 'web-business'))}. Veći višejezični web (Web Premium) počinje od ${eur(P('web', 'web-premium'))}.`,
     },
     {
       q: 'Mogu li se sastati s vama uživo u Mostaru?',
@@ -108,7 +110,7 @@ export const faq = {
     },
     {
       q: 'Koliko košta izrada QR cjenika?',
-      a: 'Cijena ovisi o broju artikala, odabranom dizajnu i tome želite li i fotografije artikala. Pošaljite nam postojeći cjenik i dobit ćete besplatnu ponudu u roku od jednog radnog dana.',
+      a: `QR Start košta ${eur(P('qr', 'qr-start'))} jednokratno + ${P('qr', 'qr-start').monthly} € mjesečno (do 60 stavki), QR Pro ${eur(P('qr', 'qr-pro'))} + ${P('qr', 'qr-pro').monthly} € mjesečno (do 150 stavki, do 3 jezika), a QR + Foto ${eur(P('qr', 'qr-foto'))} + ${P('qr', 'qr-foto').monthly} € mjesečno uključuje i fotografiranje 5 jela. Pošaljite nam postojeći cjenik i ponudu dobivate u roku od jednog radnog dana.`,
     },
     {
       q: 'Možete li fotografirati naša jela i pića za cjenik?',
@@ -123,7 +125,7 @@ export const faq = {
   web: [
     {
       q: 'Koliko košta izrada web stranice?',
-      a: 'Start Website s do 3–4 stranice košta 350 €, a Business Website s do 8 stranica, CMS sustavom i naprednim SEO-om 650 €. Izrada web shopa počinje od 1.200 €. Web aplikacije po mjeri izrađujemo prema individualnoj ponudi.',
+      a: `Web Start s do 4 stranice košta ${eur(P('web', 'web-start'))}, a Web Business s do 8 stranica, CMS sustavom i naprednim SEO-om ${eur(P('web', 'web-business'))}. Web shop počinje od ${eur(P('shop', 'shop-start'))} (do 50 proizvoda), a Online Store bez ograničenja broja proizvoda košta ${eur(P('shop', 'online-store'))}. Web aplikacije po mjeri izrađujemo prema individualnoj ponudi.`,
     },
     {
       q: 'Koliko traje izrada web stranice?',
@@ -131,7 +133,7 @@ export const faq = {
     },
     {
       q: 'Jesu li domena i hosting uključeni u cijenu?',
-      a: 'Nisu. Domena, hosting, licence, napredne integracije i opsežan unos proizvoda nude se zasebno. Rado ćemo vam pomoći odabrati i postaviti sve što je potrebno.',
+      a: 'Uz paket Web Start hosting i domena za prvu godinu su uključeni, a uz bilo koji paket održavanja hosting i SSL uključeni su stalno. Napredne integracije (fiskalizacija, ERP, plaćanje karticama na manjim paketima) i opsežan unos proizvoda nude se zasebno.',
     },
     {
       q: 'Hoću li moći sam uređivati web stranicu?',
@@ -146,7 +148,7 @@ export const faq = {
   management: [
     {
       q: 'Što uključuje održavanje web stranice?',
-      a: 'Paket Care (39 €/mj.) uključuje redovita ažuriranja, sigurnosne kopije, sigurnosne provjere i osnovni nadzor. Care Plus (79 €/mj.) dodaje do 2 sata manjih izmjena, a Care Premium (149 €/mj.) do 5 sati rada i prioritetnu podršku.',
+      a: `Paket Care (${eur(P('maintenance', 'care'))}) uključuje hosting i SSL, ažuriranja, sigurnosne provjere i tjedni backup. Care Plus (${eur(P('maintenance', 'care-plus'))}) dodaje do 2 sata izmjena mjesečno i dnevni backup, a Care Premium (${eur(P('maintenance', 'care-premium'))}) do 5 sati rada i odziv isti radni dan.`,
     },
     {
       q: 'Što se smatra jednim ažuriranjem proizvoda?',

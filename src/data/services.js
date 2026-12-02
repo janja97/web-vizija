@@ -78,7 +78,7 @@ export const webServices = [
     teaser: 'Brze, elegantne i pregledne web stranice koje predstavljaju vaš brend i donose upite.',
     heroTitle: 'Izrada web stranica koje <em>donose upite</em>',
     intro: 'Web stranica je često prvi susret klijenta s vašim poslovanjem. U studiju u Mostaru izrađujemo brze, responzivne i SEO optimizirane web stranice po mjeri — od jednostavne prezentacije do poslovnog weba sa sustavom za samostalno uređivanje sadržaja i profesionalnim fotografijama proizvoda.',
-    planIndexes: [0, 1],
+    planGroup: 'web',
     projectCategory: 'web',
     features: [
       { title: 'Dizajn po mjeri', text: 'Bez generičkih predložaka — dizajn koji odgovara vašem brendu i publici.' },
@@ -94,7 +94,7 @@ export const webServices = [
     teaser: 'Web shopovi s kategorijama, filterima, narudžbama i zalihama — spremni za prodaju.',
     heroTitle: 'Izrada web shopa <em>spremnog za prodaju</em>',
     intro: 'Dobar web shop je spoj lijepih fotografija, jasne navigacije i pouzdanog sustava narudžbi. Budući da fotografiju i razvoj radimo pod istim krovom, vaš shop od prvog dana izgleda dosljedno i profesionalno — a po želji ga nastavljamo voditi umjesto vas.',
-    planIndexes: [2],
+    planGroup: 'shop',
     projectCategory: 'ecommerce',
     features: [
       { title: 'Kategorije i filteri', text: 'Pregledan katalog u kojem kupci brzo pronalaze ono što traže.' },
@@ -110,7 +110,7 @@ export const webServices = [
     teaser: 'Rezervacijski sustavi, portali, programi vjernosti i poslovna rješenja po mjeri.',
     heroTitle: 'Web aplikacije <em>po mjeri</em> vašeg poslovanja',
     intro: 'Kad standardna web stranica nije dovoljna, razvijamo web aplikacije i poslovna rješenja prilagođena vašim procesima — rezervacijske sustave, korisničke portale, programe vjernosti, nadzorne ploče i integracije s alatima koje već koristite.',
-    planIndexes: [],
+    planGroup: 'custom',
     projectCategory: 'webapp',
     features: [
       { title: 'Rezervacije i termini', text: 'Online rezervacije stolova, termina i usluga s pregledom za osoblje.' },

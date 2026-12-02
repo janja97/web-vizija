@@ -2,3 +2,6 @@ node_modules
 dist
 .env
 dist-ssr
+
+# Interni cjenik — nikad u git ni na javnu stranicu
+interno/

@@ -1,0 +1,485 @@
+{
+  "updated": "2026-12",
+  "product": {
+    "title": "Fotografija proizvoda",
+    "serviceKey": "product",
+    "plans": [
+      {
+        "id": "mini",
+        "name": "Mini",
+        "price": 49,
+        "summary": "Za prve proizvode i manje web shopove.",
+        "features": [
+          "Do 5 proizvoda",
+          "10 fotografija (2 kuta po proizvodu)",
+          "Jednobojna pozadina i osnovna obrada",
+          "Isporuka za 3 radna dana"
+        ]
+      },
+      {
+        "id": "start",
+        "name": "Start",
+        "price": 99,
+        "recommended": true,
+        "summary": "Ujednačene fotografije za web shop i društvene mreže.",
+        "features": [
+          "Do 12 proizvoda",
+          "24 fotografije",
+          "Jednobojna pozadina i osnovna obrada",
+          "Formati za web i društvene mreže",
+          "Isporuka za 5 radnih dana"
+        ]
+      },
+      {
+        "id": "shop",
+        "name": "Shop",
+        "price": 169,
+        "summary": "Kompletan asortiman manjeg web shopa.",
+        "features": [
+          "Do 25 proizvoda",
+          "50 fotografija",
+          "PNG bez pozadine za web shop",
+          "Isporuka za 7 radnih dana"
+        ]
+      },
+      {
+        "id": "signature",
+        "name": "Signature",
+        "price": 249,
+        "from": true,
+        "secondary": true,
+        "summary": "Kreativni styling i rekviziti za kampanje i premium brendove.",
+        "features": [
+          "Do 20 proizvoda",
+          "60 fotografija (3 po proizvodu)",
+          "Isporuka za 7 radnih dana"
+        ]
+      },
+      {
+        "id": "katalog",
+        "name": "Katalog",
+        "price": 299,
+        "from": true,
+        "secondary": true,
+        "summary": "Veći asortiman i priprema za tiskani katalog.",
+        "features": [
+          "Do 50 proizvoda",
+          "100 fotografija + PNG",
+          "Isporuka za 10 radnih dana"
+        ]
+      }
+    ],
+    "extras": [
+      {
+        "name": "Dodatni kut ili detalj",
+        "price": "2 € po fotografiji"
+      },
+      {
+        "name": "Ekspresna isporuka za 48 h",
+        "price": "+ 30 %"
+      },
+      {
+        "name": "Snimanje kod vas (Mostar i okolica do 30 km)",
+        "price": "20 €"
+      }
+    ]
+  },
+  "food": {
+    "title": "Fotografija hrane",
+    "serviceKey": "food",
+    "plans": [
+      {
+        "id": "taste",
+        "name": "Taste",
+        "price": 79,
+        "summary": "Za nova jela, sezonsku ponudu ili društvene mreže.",
+        "features": [
+          "Do 5 jela",
+          "10 obrađenih fotografija",
+          "Oko 1 sat snimanja",
+          "Formati za web, jelovnik i društvene mreže"
+        ]
+      },
+      {
+        "id": "menu",
+        "name": "Menu",
+        "price": 139,
+        "recommended": true,
+        "summary": "Kompletan vizualni jelovnik vašeg objekta.",
+        "features": [
+          "Do 10 jela",
+          "20 obrađenih fotografija",
+          "Oko 2 sata snimanja",
+          "Formati za web, jelovnik i društvene mreže"
+        ]
+      },
+      {
+        "id": "restaurant",
+        "name": "Restaurant",
+        "price": 229,
+        "summary": "Jela, ambijent i atmosfera — cijela priča vašeg objekta.",
+        "features": [
+          "Do 20 jela",
+          "35 fotografija jela + 10 fotografija interijera",
+          "3–4 sata snimanja",
+          "Formati za web, jelovnik i društvene mreže"
+        ]
+      }
+    ],
+    "extras": [
+      {
+        "name": "Dodatno jelo (2 fotografije)",
+        "price": "10 €"
+      },
+      {
+        "name": "Više od 20 jela",
+        "price": "po ponudi"
+      }
+    ]
+  },
+  "studio": {
+    "title": "Tematska studijska fotografiranja",
+    "serviceKey": "studio",
+    "plans": [
+      {
+        "id": "mini",
+        "name": "Mini",
+        "price": 35,
+        "summary": "Kratko tematsko fotografiranje za uspomenu ili čestitku.",
+        "features": [
+          "15 minuta fotografiranja",
+          "8 obrađenih fotografija",
+          "1 scenografija",
+          "Online galerija"
+        ]
+      },
+      {
+        "id": "classic",
+        "name": "Classic",
+        "price": 55,
+        "recommended": true,
+        "summary": "Najtraženiji termin za obitelji, djecu i parove.",
+        "features": [
+          "30 minuta fotografiranja",
+          "15 obrađenih fotografija",
+          "Sami birate fotografije iz galerije"
+        ]
+      },
+      {
+        "id": "premium",
+        "name": "Premium",
+        "price": 75,
+        "summary": "Više vremena, više kadrova i promjena scene.",
+        "features": [
+          "45 minuta fotografiranja",
+          "25 obrađenih fotografija",
+          "2 scenografije",
+          "1 print 20×30 cm"
+        ]
+      },
+      {
+        "id": "obiteljski-extra",
+        "name": "Obiteljski Extra",
+        "price": 99,
+        "summary": "Za cijelu obitelj — do 6 osoba.",
+        "features": [
+          "60 minuta fotografiranja",
+          "40 obrađenih fotografija",
+          "2 scenografije",
+          "2 printa 20×30 cm"
+        ]
+      }
+    ],
+    "extras": [
+      {
+        "name": "Dodatna obrađena fotografija",
+        "price": "3 €"
+      },
+      {
+        "name": "Print 10×15 / 20×30 cm",
+        "price": "0,50 € / 4 €"
+      },
+      {
+        "name": "Dodatna osoba (iznad 4)",
+        "price": "5 €"
+      },
+      {
+        "name": "Poklon bon",
+        "price": "vrijednost paketa"
+      }
+    ]
+  },
+  "web": {
+    "title": "Izrada web stranica",
+    "serviceKey": "website",
+    "plans": [
+      {
+        "id": "web-start",
+        "name": "Web Start",
+        "price": 299,
+        "summary": "Profesionalna prezentacija za obrte, male tvrtke i nove brendove.",
+        "features": [
+          "Do 4 stranice",
+          "Hosting i domena prva godina uključeni",
+          "Kontakt obrazac i Google Maps",
+          "Osnovna SEO optimizacija",
+          "Gotovo za 7–14 dana"
+        ]
+      },
+      {
+        "id": "web-business",
+        "name": "Web Business",
+        "price": 650,
+        "recommended": true,
+        "summary": "Web po mjeri koji sami uređujete i koji raste s vama.",
+        "features": [
+          "Do 8 stranica",
+          "CMS — samostalno uređivanje sadržaja",
+          "Blog ili sekcija novosti",
+          "Napredna SEO optimizacija i Analytics",
+          "Gotovo za 2–3 tjedna"
+        ]
+      },
+      {
+        "id": "web-premium",
+        "name": "Web Premium",
+        "price": 890,
+        "from": true,
+        "summary": "Veći višejezični web s rezervacijama ili upitima.",
+        "features": [
+          "Do 15 stranica",
+          "2–3 jezika",
+          "Forma za upit ili rezervaciju",
+          "Gotovo za 3–5 tjedana"
+        ]
+      }
+    ]
+  },
+  "shop": {
+    "title": "Izrada web shopova",
+    "serviceKey": "shop",
+    "plans": [
+      {
+        "id": "shop-start",
+        "name": "Shop Start",
+        "price": 649,
+        "summary": "Prvi web shop spreman za prodaju.",
+        "features": [
+          "Do 50 proizvoda",
+          "Plaćanje pouzećem ili uplatom",
+          "Kategorije, narudžbe i zalihe",
+          "Edukacija za administraciju",
+          "Gotovo za 2–3 tjedna"
+        ]
+      },
+      {
+        "id": "online-store",
+        "name": "Online Store",
+        "price": 1090,
+        "recommended": true,
+        "summary": "Web shop koji raste s vašim asortimanom.",
+        "features": [
+          "Neograničen broj proizvoda",
+          "Filteri, popusti i akcije",
+          "SEO proizvoda i analitika",
+          "Edukacija za administraciju",
+          "Gotovo za 3–4 tjedna"
+        ]
+      },
+      {
+        "id": "shop-pro",
+        "name": "Shop Pro",
+        "price": 1590,
+        "from": true,
+        "summary": "Za ozbiljnu online prodaju u regiji.",
+        "features": [
+          "Plaćanje karticama",
+          "Više jezika",
+          "Sve iz paketa Online Store",
+          "Gotovo za 4–6 tjedana"
+        ]
+      }
+    ]
+  },
+  "custom": {
+    "title": "Sustavi i aplikacije po mjeri",
+    "serviceKey": "webapp",
+    "plans": [
+      {
+        "id": "booking",
+        "name": "Booking sustav",
+        "price": 1500,
+        "from": true,
+        "summary": "Online rezervacije za apartmane, salone i usluge.",
+        "features": [
+          "Kalendar dostupnosti",
+          "Rezervacije i obavijesti e-mailom",
+          "Administracija termina"
+        ]
+      },
+      {
+        "id": "web-app",
+        "name": "Web aplikacija po mjeri",
+        "price": null,
+        "priceNote": "Ovisi o funkcijama, broju korisnika i integracijama.",
+        "summary": "Interni alati, portali i sustavi za vaše poslovanje.",
+        "features": [
+          "Analiza potreba i prijedlog rješenja",
+          "Dizajn i razvoj po mjeri",
+          "Podrška nakon isporuke"
+        ]
+      }
+    ]
+  },
+  "maintenance": {
+    "title": "Tehničko održavanje",
+    "serviceKey": "maintenance",
+    "plans": [
+      {
+        "id": "care",
+        "name": "Care",
+        "price": 29,
+        "period": "month",
+        "summary": "Sigurna i ažurna web stranica bez brige.",
+        "features": [
+          "Hosting i SSL uključeni",
+          "Ažuriranja i sigurnosne provjere",
+          "Tjedni backup",
+          "Odziv u 2 radna dana"
+        ]
+      },
+      {
+        "id": "care-plus",
+        "name": "Care Plus",
+        "price": 59,
+        "period": "month",
+        "recommended": true,
+        "summary": "Održavanje i sitne izmjene kad vam zatrebaju.",
+        "features": [
+          "Sve iz paketa Care",
+          "Do 2 sata izmjena mjesečno",
+          "Dnevni backup",
+          "Odziv u 1 radnom danu"
+        ]
+      },
+      {
+        "id": "care-premium",
+        "name": "Care Premium",
+        "price": 99,
+        "period": "month",
+        "summary": "Za web stranice koje se često mijenjaju i rastu.",
+        "features": [
+          "Sve iz paketa Care Plus",
+          "Do 5 sati rada mjesečno",
+          "Odziv isti radni dan"
+        ]
+      }
+    ]
+  },
+  "shopManagement": {
+    "title": "Upravljanje web shopom",
+    "serviceKey": "shop-management",
+    "plans": [
+      {
+        "id": "shop-basic",
+        "name": "Shop Basic",
+        "price": 69,
+        "period": "month",
+        "recommended": true,
+        "summary": "Redovito ažuriran asortiman i točne cijene.",
+        "features": [
+          "Do 20 ažuriranja proizvoda mjesečno",
+          "Ažuriranje cijena i zaliha"
+        ]
+      },
+      {
+        "id": "shop-growth",
+        "name": "Shop Growth",
+        "price": 119,
+        "period": "month",
+        "summary": "Za shopove koji redovito uvode novosti i akcije.",
+        "features": [
+          "Do 50 ažuriranja proizvoda mjesečno",
+          "Akcije i popusti",
+          "Uređivanje kategorija"
+        ]
+      },
+      {
+        "id": "shop-complete",
+        "name": "Shop Complete",
+        "price": 189,
+        "period": "month",
+        "summary": "Kompletno vođenje web shopa umjesto vas.",
+        "features": [
+          "Do 100 ažuriranja proizvoda mjesečno",
+          "Sve iz paketa Shop Growth",
+          "Kampanje",
+          "Mjesečni izvještaj"
+        ]
+      }
+    ],
+    "extras": [
+      {
+        "name": "Ažuriranje izvan paketa",
+        "price": "3 € po proizvodu"
+      }
+    ]
+  },
+  "qr": {
+    "title": "QR cjenik",
+    "serviceKey": "qr-menu",
+    "plans": [
+      {
+        "id": "qr-start",
+        "name": "QR Start",
+        "price": 69,
+        "monthly": 5,
+        "summary": "Digitalni cjenik za kafić ili manji lokal.",
+        "features": [
+          "Do 60 stavki",
+          "1 jezik",
+          "QR kod spreman za print",
+          "Izmjene cijena u sekundi"
+        ]
+      },
+      {
+        "id": "qr-pro",
+        "name": "QR Pro",
+        "price": 119,
+        "monthly": 8,
+        "recommended": true,
+        "summary": "Za restorane i lokale s većom ponudom.",
+        "features": [
+          "Do 150 stavki",
+          "Do 3 jezika",
+          "Fotografije jela i pića",
+          "Izbor dizajna"
+        ]
+      },
+      {
+        "id": "qr-foto",
+        "name": "QR + Foto",
+        "price": 179,
+        "monthly": 8,
+        "summary": "Cjenik i profesionalne fotografije jela u jednom.",
+        "features": [
+          "Sve iz paketa QR Pro",
+          "Foto paket Taste (5 jela, 10 fotografija)",
+          "Do 3 jezika"
+        ]
+      }
+    ]
+  },
+  "rates": {
+    "extraHour": 30,
+    "yearlyMonthsPaid": 10
+  },
+  "notes": {
+    "vat": "Sve cijene uključuju PDV.",
+    "photo": "Za zahtjevnije proizvode (nakit, staklo, sjajne površine) i veće količine šaljemo individualnu ponudu. Za veće narudžbe vrijede količinski popusti.",
+    "web": "Integracije poput plaćanja karticama na manjim paketima, fiskalizacije ili ERP sustava te opsežan unos proizvoda nude se zasebno. Za veće projekte šaljemo individualnu ponudu.",
+    "maintenance": "Hosting i SSL uključeni su u sve pakete. Uz godišnje plaćanje unaprijed plaćate 10 mjeseci. Rad izvan paketa obračunava se 30 € po satu, uz procjenu unaprijed.",
+    "management": "Jedno ažuriranje je unos novog proizvoda ili izmjena postojećeg (naziv, opis, cijena, zaliha, fotografije). Neiskorištena ažuriranja ne prenose se u sljedeći mjesec. Rad izvan opsega paketa obračunava se 30 € po satu, uz prethodni dogovor.",
+    "qr": "Uz godišnje plaćanje mjesečne naknade plaćate 10 mjeseci. Stalke i naljepnice za stolove nudimo po dogovoru."
+  }
+}

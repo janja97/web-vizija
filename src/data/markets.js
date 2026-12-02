@@ -1,12 +1,14 @@
 // Lokalizirani sadržaj za podstranice po tržištima (lokalno SEO targetiranje).
 // URL-ovi (slug) se NE mijenjaju — na njima je postojeći SEO.
 
+import { fromEur } from './pricing'
+
 export const markets = {
   bih: {
     slug: 'izrada-web-stranica-bih',
     country: 'Bosna i Hercegovina',
     title: 'Izrada web stranica i web shopova BiH | Web Vizija',
-    metaDescription: 'Izrada web stranica u BiH od 350 €, web shopova od 1.200 € i profesionalna fotografija proizvoda od 90 €. Kreativni digitalni studio iz Mostara.',
+    metaDescription: `Izrada web stranica u BiH od ${fromEur('web')}, web shopova od ${fromEur('shop')} i profesionalna fotografija proizvoda od ${fromEur('product')}. Kreativni digitalni studio iz Mostara.`,
     eyebrow: 'Creative Digital Studio · Bosna i Hercegovina',
     heroTitleHtml: 'Izrada web stranica i <em>fotografija</em> za brendove u BiH',
     heroDesc: 'Web stranice, web shopovi, web aplikacije i profesionalna fotografija proizvoda za tvrtke u Bosni i Hercegovini — od jednog studija, u jednom dosljednom stilu.',
@@ -24,7 +26,7 @@ export const markets = {
     slug: 'izrada-web-stranica-hrvatska',
     country: 'Hrvatska',
     title: 'Izrada web stranica i web trgovina Hrvatska | Web Vizija',
-    metaDescription: 'Izrada web stranica u Hrvatskoj od 350 €, web trgovina od 1.200 € i fotografija proizvoda od 90 €. Kreativni digitalni studio — Zagreb, Split, Rijeka, Osijek.',
+    metaDescription: `Izrada web stranica u Hrvatskoj od ${fromEur('web')}, web trgovina od ${fromEur('shop')} i fotografija proizvoda od ${fromEur('product')}. Kreativni digitalni studio — Zagreb, Split, Rijeka, Osijek.`,
     eyebrow: 'Creative Digital Studio · Hrvatska',
     heroTitleHtml: 'Izrada web stranica i <em>fotografija</em> za hrvatske brendove',
     heroDesc: 'Web stranice, web trgovine, web aplikacije i profesionalna fotografija proizvoda za tvrtke i obrte u Hrvatskoj — od jednog studija, u jednom dosljednom stilu.',
@@ -42,7 +44,7 @@ export const markets = {
     slug: 'izrada-sajtova-srbija',
     country: 'Srbija',
     title: 'Izrada sajtova i online prodavnica Srbija | Web Vizija',
-    metaDescription: 'Izrada sajtova u Srbiji od 350 €, online prodavnica od 1.200 € i fotografija proizvoda od 90 €. Kreativni digitalni studio — Beograd, Novi Sad, Niš.',
+    metaDescription: `Izrada sajtova u Srbiji od ${fromEur('web')}, online prodavnica od ${fromEur('shop')} i fotografija proizvoda od ${fromEur('product')}. Kreativni digitalni studio — Beograd, Novi Sad, Niš.`,
     eyebrow: 'Creative Digital Studio · Srbija',
     heroTitleHtml: 'Izrada sajtova i <em>fotografija</em> za brendove u Srbiji',
     heroDesc: 'Sajtovi, online prodavnice, web aplikacije i profesionalna fotografija proizvoda za firme u Srbiji — od jednog studija, u jednom doslednom stilu.',
@@ -60,7 +62,7 @@ export const markets = {
     slug: 'izrada-sajtova-crna-gora',
     country: 'Crna Gora',
     title: 'Izrada sajtova i online prodavnica Crna Gora | Web Vizija',
-    metaDescription: 'Izrada sajtova u Crnoj Gori od 350 €, online prodavnica od 1.200 € i fotografija proizvoda i hrane. Kreativni digitalni studio — Podgorica, Budva, Bar.',
+    metaDescription: `Izrada sajtova u Crnoj Gori od ${fromEur('web')}, online prodavnica od ${fromEur('shop')} i fotografija proizvoda i hrane. Kreativni digitalni studio — Podgorica, Budva, Bar.`,
     eyebrow: 'Creative Digital Studio · Crna Gora',
     heroTitleHtml: 'Izrada sajtova i <em>fotografija</em> za brendove u Crnoj Gori',
     heroDesc: 'Sajtovi, online prodavnice, web aplikacije i profesionalna fotografija za firme, restorane i turističke objekte u Crnoj Gori.',
@@ -79,8 +81,8 @@ export const markets = {
     type: 'city',
     slug: 'izrada-web-stranica-mostar',
     country: 'Mostar · Hercegovina',
-    title: 'Izrada web stranica Mostar — od 350 € | Web Vizija',
-    metaDescription: 'Izrada web stranica u Mostaru od 350 € uz profesionalno fotografiranje proizvoda od 90 €. Sastanak uživo, isporuka za 7–14 dana, SEO za lokalne klijente.',
+    title: `Izrada web stranica Mostar — od ${fromEur('web')} | Web Vizija`,
+    metaDescription: `Izrada web stranica u Mostaru od ${fromEur('web')} uz profesionalno fotografiranje proizvoda od ${fromEur('product')}. Sastanak uživo, isporuka za 7–14 dana, SEO za lokalne klijente.`,
     eyebrow: 'Web Vizija · Mostar',
     heroTitleHtml: 'Izrada web stranica <em>u Mostaru</em>',
     heroDesc: 'Brze, elegantne i SEO optimizirane web stranice za tvrtke, obrte i proizvođače iz Mostara i Hercegovine — s profesionalnim fotografijama proizvoda iz našeg studija. Uživo, bez posrednika.',

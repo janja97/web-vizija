@@ -3,7 +3,7 @@
 import { SITE_URL, site } from './site'
 import { markets, countryList } from './markets'
 import { faq } from './faq'
-import { pricing } from './pricing'
+import { pricing, plan as P, eur, fromEur } from './pricing'
 import { photoCategories, webServices } from './services'
 import { publicProjects } from './portfolio'
 import { imageUrl } from '../utils/image'
@@ -64,7 +64,7 @@ const business = {
 }
 
 function planOffer(plan) {
-  const spec = { '@type': plan.period ? 'UnitPriceSpecification' : 'PriceSpecification', priceCurrency: 'EUR' }
+  const spec = { '@type': plan.period ? 'UnitPriceSpecification' : 'PriceSpecification', priceCurrency: 'EUR', valueAddedTaxIncluded: true }
   if (plan.from) spec.minPrice = plan.price
   else spec.price = plan.price
   if (plan.period === 'month') spec.unitCode = 'MON'
@@ -72,7 +72,7 @@ function planOffer(plan) {
 }
 
 function serviceNode(canonical, name, description, groups = []) {
-  const plans = groups.flatMap((g) => pricing[g].plans)
+  const plans = groups.flatMap((g) => pricing[g].plans).filter((p) => p.price != null)
   return {
     '@type': 'Service',
     '@id': `${canonical}#service`,
@@ -139,13 +139,13 @@ const ogFrom = (img) => {
 const staticPages = {
   '/': {
     title: 'Fotografiranje proizvoda i izrada web stranica Mostar | Web Vizija',
-    description: 'Kreativni digitalni studio u Mostaru: profesionalno fotografiranje proizvoda od 90 € i izrada web stranica od 350 €. Sastanak uživo, isporuka za 7–14 dana.',
+    description: `Kreativni digitalni studio u Mostaru: profesionalno fotografiranje proizvoda od ${fromEur('product')} i izrada web stranica od ${fromEur('web')}. Sastanak uživo, isporuka za 7–14 dana.`,
     alternates: hreflangEntries,
     faqKey: 'general',
   },
   '/fotografija': {
     title: 'Fotograf u Mostaru — proizvodi, hrana i studio | Web Vizija',
-    description: 'Fotografski studio u Mostaru: fotografiranje proizvoda za web shopove od 90 €, fotografija hrane za restorane od 100 € i tematska fotografiranja od 35 €.',
+    description: `Fotografski studio u Mostaru: fotografiranje proizvoda za web shopove od ${fromEur('product')}, fotografija hrane za restorane od ${fromEur('food')} i tematska fotografiranja od ${fromEur('studio')}.`,
     breadcrumb: [{ name: 'Fotografija', path: '/fotografija' }],
     faqKey: 'photo',
     service: { name: 'Profesionalna fotografija', groups: ['product', 'food', 'studio'] },
@@ -153,14 +153,14 @@ const staticPages = {
   },
   '/web': {
     title: 'Izrada web stranica i web shopova | Web Vizija Mostar',
-    description: 'Izrada web stranica od 350 €, poslovnih webova od 650 € i web shopova od 1.200 €. Web aplikacije po mjeri, SEO i brzina. Kreativni digitalni studio iz Mostara.',
+    description: `Izrada web stranica od ${fromEur('web')}, poslovnih webova od ${eur(P('web', 'web-business'))} i web shopova od ${fromEur('shop')}. Web aplikacije po mjeri, SEO i brzina. Kreativni digitalni studio iz Mostara.`,
     breadcrumb: [{ name: 'Web & E-commerce', path: '/web' }],
     faqKey: 'web',
-    service: { name: 'Izrada web stranica i web shopova', groups: ['web'] },
+    service: { name: 'Izrada web stranica i web shopova', groups: ['web', 'shop'] },
   },
   '/upravljanje': {
     title: 'Održavanje web stranica i vođenje web shopa | Web Vizija',
-    description: 'Tehničko održavanje web stranica od 39 €/mj. i upravljanje web shopom od 99 €/mj. — proizvodi, cijene, zalihe, akcije, SEO i mjesečni izvještaji.',
+    description: `Tehničko održavanje web stranica od ${fromEur('maintenance')}/mj. uz hosting i SSL te upravljanje web shopom od ${fromEur('shopManagement')}/mj. — proizvodi, cijene, zalihe, akcije i izvještaji.`,
     breadcrumb: [{ name: 'Održavanje i upravljanje', path: '/upravljanje' }],
     faqKey: 'management',
     service: { name: 'Održavanje web stranica i upravljanje web shopom', groups: ['maintenance', 'shopManagement'] },
@@ -199,14 +199,14 @@ const photoPages = Object.fromEntries(photoCategories.map((c) => [
   `/fotografija/${c.slug}`,
   {
     title: {
-      product: 'Fotografiranje proizvoda Mostar — od 90 € | Web Vizija',
+      product: `Fotografiranje proizvoda Mostar — od ${fromEur('product')} | Web Vizija`,
       food: 'Fotografija hrane za restorane i kafiće | Web Vizija Mostar',
       studio: 'Tematska fotografiranja — Božić, Uskrs, rođendani | Web Vizija',
     }[c.slug],
     description: {
-      product: 'Profesionalno fotografiranje proizvoda u studiju u Mostaru za web shopove, kataloge i Instagram. Paketi od 90 € (do 5 proizvoda) do 320 € (do 20 proizvoda).',
-      food: 'Fotografija jela, pića i ambijenta za restorane, kafiće, pekare i hotele. Paketi od 100 € (5 jela) do 300 € (20 jela i atmosfera objekta).',
-      studio: 'Tematska studijska fotografiranja za Božić, Uskrs, rođendane i posebne prigode u Mostaru. Termini od 15 minuta i 35 €.',
+      product: `Profesionalno fotografiranje proizvoda u studiju u Mostaru za web shopove, kataloge i Instagram. Paketi od ${eur(P('product', 'mini'))} (do 5 proizvoda) do ${eur(P('product', 'shop'))} (do 25 proizvoda).`,
+      food: `Fotografija jela, pića i ambijenta za restorane, kafiće, pekare i hotele. Paketi od ${eur(P('food', 'taste'))} (5 jela) do ${eur(P('food', 'restaurant'))} (20 jela i interijer objekta).`,
+      studio: `Tematska studijska fotografiranja za Božić, Uskrs, rođendane i posebne prigode u Mostaru. Termini od 15 minuta i ${fromEur('studio')}.`,
     }[c.slug],
     breadcrumb: [{ name: 'Fotografija', path: '/fotografija' }, { name: c.name, path: `/fotografija/${c.slug}` }],
     service: { name: c.slug === 'product' ? 'Fotografiranje proizvoda u Mostaru' : c.name, description: c.teaser, groups: [c.slug] },
@@ -219,20 +219,20 @@ const webPages = Object.fromEntries(webServices.map((s) => [
   `/web/${s.slug}`,
   {
     title: {
-      'web-stranice': 'Izrada web stranica po mjeri — od 350 € | Web Vizija',
-      'web-shopovi': 'Izrada web shopa — od 1.200 € | Web Vizija Mostar',
+      'web-stranice': `Izrada web stranica po mjeri — od ${fromEur('web')} | Web Vizija`,
+      'web-shopovi': `Izrada web shopa — od ${fromEur('shop')} | Web Vizija Mostar`,
       'web-aplikacije': 'Izrada web aplikacija po mjeri | Web Vizija Mostar',
     }[s.slug],
     description: {
-      'web-stranice': 'Izrada brzih, responzivnih i SEO optimiziranih web stranica: Start Website 350 €, Business Website s CMS-om i naprednim SEO-om 650 €.',
-      'web-shopovi': 'Izrada web shopa s kategorijama, filterima, narudžbama, zalihama i akcijama od 1.200 €. Uz fotografiju proizvoda i mjesečno vođenje shopa.',
-      'web-aplikacije': 'Web aplikacije po mjeri: rezervacijski sustavi, programi vjernosti, korisnički portali, nadzorne ploče i integracije. Individualna ponuda.',
+      'web-stranice': `Izrada brzih, responzivnih i SEO optimiziranih web stranica: Web Start ${eur(P('web', 'web-start'))} uz hosting i domenu, Web Business s CMS-om i naprednim SEO-om ${eur(P('web', 'web-business'))}.`,
+      'web-shopovi': `Izrada web shopa s kategorijama, narudžbama, zalihama i akcijama: Shop Start ${eur(P('shop', 'shop-start'))}, Online Store ${eur(P('shop', 'online-store'))}. Uz fotografiju proizvoda i vođenje shopa.`,
+      'web-aplikacije': `Web aplikacije po mjeri: booking sustavi od ${eur(P('custom', 'booking'))}, programi vjernosti, korisnički portali, nadzorne ploče i integracije po ponudi.`,
     }[s.slug],
     breadcrumb: [{ name: 'Web & E-commerce', path: '/web' }, { name: s.name, path: `/web/${s.slug}` }],
     service: {
       name: s.name,
       description: s.teaser,
-      groups: s.planIndexes.length ? ['web'] : [],
+      groups: [s.planGroup],
     },
   },
 ]))

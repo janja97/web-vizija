@@ -88,7 +88,8 @@ onMounted(() => {
 
 <style scoped>
 .portfolio { padding-bottom: var(--section); }
-.filter { position: sticky; top: calc(var(--header-h) + 0.75rem); z-index: 5; padding: 0.6rem; margin: 0 -0.6rem 3rem; background: rgba(244, 241, 235, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+/* Filteri se lijepe točno ispod navigacije (bez praznine kroz koju se vidi sadržaj) */
+.filter { position: sticky; top: var(--header-h); z-index: 5; padding: 0.6rem; margin: 0 -0.6rem 3rem; background: rgba(244, 241, 235, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .count { margin-left: 0.25rem; font-size: 0.7rem; opacity: 0.6; }
 .block + .block { margin-top: clamp(4rem, 8vw, 6rem); }
 .block-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 2rem; padding-bottom: 1.2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--line-strong); }
@@ -99,7 +100,13 @@ onMounted(() => {
 .fade-leave-active { position: absolute; visibility: hidden; }
 @media (max-width: 760px) {
   .project-grid { grid-template-columns: 1fr; }
-  .filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  /* mobitel: traka preko cijele širine ekrana, da sa strane ne proviruje sadržaj */
+  .filter {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter));
+    padding: 0.55rem var(--gutter); margin-bottom: 2rem; border-bottom: 1px solid var(--line);
+  }
+  .filter::-webkit-scrollbar { display: none; }
   .filter .tab { white-space: nowrap; }
 }
 </style>

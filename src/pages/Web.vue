@@ -61,7 +61,7 @@
         <div>
           <p class="eyebrow">Novo · za ugostitelje</p>
           <h3 class="h3 custom-title">QR cjenici za kafiće i restorane</h3>
-          <p class="muted">Digitalni cjenik koji gosti otvaraju skeniranjem QR koda na stolu — bez aplikacije, s cijenama koje se mijenjaju odmah. Pogledajte četiri primjera uživo.</p>
+          <p class="muted">Digitalni cjenik koji gosti otvaraju skeniranjem QR koda na stolu — bez aplikacije, s cijenama koje se mijenjaju odmah. Pogledajte pet primjera uživo.</p>
         </div>
         <router-link to="/qr-cjenici" class="btn btn--ghost">Pogledaj primjere <span class="arr">→</span></router-link>
       </div>

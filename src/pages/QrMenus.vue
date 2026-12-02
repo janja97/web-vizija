@@ -17,7 +17,7 @@
       <WvSectionHead
         eyebrow="Primjeri"
         title="Isprobajte <em>uživo</em>"
-        lead="Četiri lokala, četiri različita dizajna. Skrolajte cjenik u mobitelu, kliknite kategorije — ili skenirajte QR kod i otvorite ga na svom telefonu."
+        lead="Pet lokala, pet različitih dizajna. Skrolajte cjenik u mobitelu, kliknite kategorije — ili skenirajte QR kod i otvorite ga na svom telefonu."
       />
 
       <div class="tabs demo-tabs" role="tablist" aria-label="Primjeri cjenika">

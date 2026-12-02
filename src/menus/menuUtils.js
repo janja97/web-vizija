@@ -5,7 +5,7 @@
 //   title, subtitle, note, currency: 'KM' | '€',
 //   logo:  { path } | null,   cover: { path } | null,
 //   categories: [{ id, name, description,
-//     items: [{ id, name, description, size, price, image: { path } | null, available }] }],
+//     items: [{ id, name, description, size, price, image: { path } | { url } | null, available, tags?: string[] }] }],
 //   info: { hours, address, phone, wifi_name, wifi_password, instagram }
 // }
 
@@ -72,6 +72,8 @@ export function normalizeContent(c = {}) {
       items: (cat.items || []).map((it) => ({
         id: it.id || uid(), name: it.name || '', description: it.description || '', size: it.size || '',
         price: it.price ?? null, image: it.image || null, available: it.available !== false,
+        // oznake npr. 'Vegan', 'Hit', 'Novo', 'Preporuka' — prikazuju ih dizajni koji to podržavaju
+        tags: Array.isArray(it.tags) ? it.tags : [],
       })),
     })),
     info: { ...base.info, ...(c.info || {}) },

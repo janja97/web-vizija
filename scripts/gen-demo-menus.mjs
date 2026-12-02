@@ -2,7 +2,7 @@
 // Pokretanje: npm run demo-menus  → zatim zalijepite supabase/demo-menus.sql u Supabase SQL Editor.
 
 import { writeFileSync } from 'node:fs'
-import { demoMenus } from '../src/data/demoMenus.js'
+import { demoMenus, removedDemoSlugs } from '../src/data/demoMenus.js'
 
 const q = (s) => `'${String(s).replace(/'/g, "''")}'`
 
@@ -15,6 +15,7 @@ const sql = [
   "-- Brisanje svih primjera:  delete from public.menus where slug like 'primjer-%';",
   '-- ═══════════════════════════════════════════════════════════',
   '',
+  ...(removedDemoSlugs.length ? [`-- Uklonjeni/preimenovani primjeri\ndelete from public.menus where slug in (${removedDemoSlugs.map(q).join(', ')});\n`] : []),
   ...demoMenus.map((m) => `insert into public.menus (slug, name, theme, content, is_published)
 values (${q(m.slug)}, ${q(m.name)}, ${q(m.theme)}, ${q(JSON.stringify(m.content))}::jsonb, true)
 on conflict (slug) do update set name = excluded.name, theme = excluded.theme, content = excluded.content,

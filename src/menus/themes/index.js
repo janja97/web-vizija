@@ -39,6 +39,20 @@ export const themes = [
     component: defineAsyncComponent(() => import('./Pastel.vue')),
   },
   {
+    key: 'brunch',
+    name: 'Brunch bar',
+    description: 'Topla krem pozadina, zaobljene kartice s fotografijama i oznakama (Vegan, Hit) — brunch barovi, kafići s hranom.',
+    swatch: ['#FFF4E6', '#E2542C', '#F7B538'],
+    component: defineAsyncComponent(() => import('./Brunch.vue')),
+  },
+  {
+    key: 'konoba',
+    name: 'Konoba',
+    description: 'Ploča s kredom, rukopisni naslovi, drvo i kamen, preporuke kuhara — rustikalne konobe i taverne.',
+    swatch: ['#1F2421', '#E3B04B', '#5A3D27'],
+    component: defineAsyncComponent(() => import('./Konoba.vue')),
+  },
+  {
     key: 'mediteran',
     name: 'Mediteran',
     description: 'Fotografija u luku, centrirani klasični jelovnik — konobe, restorani, primorje.',

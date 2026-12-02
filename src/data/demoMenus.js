@@ -17,51 +17,63 @@ const cat = (name, items, description = '') => ({ id: id(), name, description, i
 const DEMO_NOTE = 'Primjer QR cjenika — izradio Web Vizija. Lokal je izmišljen, cijene su okvirne.'
 
 export const demoMenus = [
-  // ── KAFIĆ · dizajn Moderni ───────────────────────────────
+  // ── BRUNCH BAR · dizajn Brunch ───────────────────────────
   {
-    slug: 'primjer-kafic',
-    name: 'Primjer — Kafić Kamen',
-    theme: 'modern',
-    label: 'Kafić',
+    slug: 'primjer-brunch',
+    name: 'Primjer — Zora Brunch & Coffee',
+    theme: 'brunch',
+    label: 'Brunch bar',
     content: {
-      title: 'Kafić Kamen', subtitle: 'Kava · doručak · slastice', currency: 'KM', note: DEMO_NOTE,
-      logo: null, cover: px(17075308),
+      title: 'Zora', subtitle: 'Brunch & specialty coffee', currency: 'KM', note: DEMO_NOTE,
+      logo: null, cover: px(3838633),
       categories: [
-        cat('Kava', [
-          it('Espresso', 2, { image: px(2101150, 400) }), it('Macchiato', 2.2), it('Produženi', 2), it('Bosanska kafa', 2, { description: 'Uz lokum i čašu vode', image: px(29056089, 400) }),
-          it('Kava s mlijekom', 2.5), it('Dupli espresso', 3),
-          it('Cappuccino', 2.5, { description: 'Espresso, toplo mlijeko i baršunasta pjena', image: px(10633964, 400) }),
-          it('Caffe latte', 3, { size: '0,3 l' }), it('Kava s biljnim mlijekom', 3.5, { description: 'Zobeno, bademovo ili sojino' }),
-          it('Ledena kava', 4, { description: 'S vanilijom i šlagom', image: px(214333, 400) }), it('Nescafé', 3, { description: 'Classic, vanilija ili čokolada' }),
-        ], 'Specialty kava, pržena u Hercegovini.'),
-        cat('Čaj i topla čokolada', [
-          it('Čaj (izbor)', 2, { description: 'Zeleni, crni, kamilica, voćni' }), it('Čaj od đumbira i limuna', 3), it('Topla čokolada', 3.5),
-          it('Bijela topla čokolada', 4), it('Kuhano vino', 4, { size: '0,2 l', available: false }),
+        cat('Brunch', [
+          it('Eggs Benedict', 14, { description: 'Poširana jaja, šunka, hollandaise, brioš', image: px(2297961, 400), tags: ['Hit'] }),
+          it('Benedict sa slaninom', 15, { description: 'Hrskava slanina, poširana jaja, hollandaise', image: px(36976093, 400) }),
+          it('Shakshuka', 13, { description: 'Jaja u umaku od rajčice i paprike, feta, kruh od kiselog tijesta', image: px(6275165, 400), tags: ['Vegetarijansko'] }),
+          it('Avokado tost', 12, { description: 'Kiselo tijesto, avokado, poširano jaje, chili', image: px(4062617, 400), tags: ['Vegetarijansko'] }),
+          it('Palačinke s javorovim sirupom', 11, { description: 'Američke palačinke, maslac, javorov sirup', image: px(5317627, 400) }),
+          it('Palačinke s bobicama', 12, { description: 'Mascarpone, šumsko voće, med', image: px(15128149, 400), tags: ['Novo'] }),
+          it('French toast', 11, { description: 'Brioš, cimet, karamelizirana banana' }),
+          it('Omlet po želji', 10, { description: 'Tri jaja, izbor: sir, šunka, povrće, gljive' }),
+          it('Brunch daska za dvoje', 32, { description: 'Jaja, pršut, sirevi, avokado, kroasani, voće, dva soka', image: px(38498195, 400), tags: ['Za dvoje'] }),
+        ], 'Svaki dan do 15 sati.'),
+        cat('Bowlovi', [
+          it('Açaí bowl', 12, { description: 'Açaí, banana, granola, svježe voće, kokos', image: px(6637835, 400), tags: ['Vegan'] }),
+          it('Granola bowl', 10, { description: 'Domaća granola, grčki jogurt, med, bobice', image: px(12273052, 400) }),
+          it('Chia puding', 8, { description: 'Kokosovo mlijeko, mango, pistacija', tags: ['Vegan'] }),
         ]),
-        cat('Doručak', [
-          it('Kroasan', 2, { image: px(30403209, 400) }), it('Kroasan s pršutom i sirom', 5), it('Tost šunka i sir', 4.5),
-          it('Jaja na oko sa slaninom', 7, { description: 'Uz domaći kruh' }), it('Omlet sa sirom i povrćem', 7), it('Avokado tost', 8, { description: 'Kiselo tijesto, avokado, jaje, chili', image: px(4062617, 400) }),
-          it('Granola s jogurtom', 6, { description: 'Sezonsko voće i med' }),
-        ], 'Svaki dan do 12 sati.'),
-        cat('Sendviči i palačinke', [
-          it('Sendvič s piletinom', 7, { description: 'Pečena piletina, rukola, pesto', image: px(5446516, 400) }), it('Sendvič s pršutom', 8, { description: 'Hercegovački pršut, sir, rajčica' }),
-          it('Vegetarijanski sendvič', 6.5, { description: 'Grilano povrće, humus' }), it('Palačinke s nutellom', 4.5, { image: px(3225506, 400) }), it('Palačinke s orasima i medom', 5, { image: px(4725646, 400) }),
+        cat('Sendviči i peciva', [
+          it('Sendvič s piletinom', 11, { description: 'Pečena piletina, rukola, pesto, ciabatta', image: px(5446516, 400) }),
+          it('Club sendvič', 12, { description: 'Piletina, slanina, jaje, salata, pomfrit' }),
+          it('Bagel s lososom', 14, { description: 'Dimljeni losos, krem sir, kapari, crveni luk' }),
+          it('Kroasan s pršutom i sirom', 9),
+          it('Kroasan', 3, { image: px(30403209, 400) }),
         ]),
         cat('Slatko', [
-          it('Cheesecake', 4, { image: px(1126359, 400) }), it('Tiramisu', 4), it('Brownie', 3.5), it('Kolač dana', 3.5, { description: 'Pitajte osoblje' }),
+          it('Cheesecake', 6, { description: 'S umakom od šumskog voća', image: px(1126359, 400) }),
+          it('Banana bread', 5, { description: 'S maslacem od kikirikija' }), it('Cinnamon roll', 5, { tags: ['Hit'] }), it('Kolač dana', 5, { description: 'Pitajte osoblje' }),
         ]),
-        cat('Bezalkoholna pića', [
-          it('Cijeđena naranča', 4.5, { size: '0,25 l' }), it('Domaća limunada', 3.5, { size: '0,3 l', image: px(4134388, 400) }), it('Ledeni čaj', 3.5, { size: '0,3 l' }),
-          it('Coca-Cola / Fanta / Sprite', 3, { size: '0,25 l' }), it('Sok (izbor)', 3, { size: '0,2 l', description: 'Jabuka, naranča, breskva, jagoda' }),
-          it('Energetsko piće', 5, { size: '0,25 l' }), it('Kisela voda', 2.5, { size: '0,25 l' }), it('Negazirana voda', 2.5, { size: '0,5 l' }),
+        cat('Specialty kava', [
+          it('Espresso', 2.5, { image: px(2101150, 400) }), it('Cortado', 3.5), it('Cappuccino', 3.5, { image: px(10633964, 400) }),
+          it('Flat white', 4.5, { tags: ['Hit'] }), it('Caffe latte', 4.5), it('V60 filter kava', 5, { description: 'Etiopija ili Kolumbija — pitajte baristu', tags: ['Novo'] }),
+          it('Cold brew', 5.5), it('Ledena kava', 5.5, { description: 'S vanilijom i šlagom', image: px(214333, 400) }),
+          it('Bosanska kafa', 3, { description: 'Uz lokum', image: px(29056089, 400) }), it('Biljno mlijeko', 0.5, { description: 'Zobeno, bademovo ili kokosovo' }),
+        ], 'Kava pržena u maloj pržionici.'),
+        cat('Matcha, chai i čaj', [
+          it('Matcha latte', 6, { description: 'Topla ili ledena', image: px(32599371, 400), tags: ['Hit'] }),
+          it('Chai latte', 5.5), it('Topla čokolada', 5), it('Čaj (izbor)', 3.5),
         ]),
-        cat('Pivo, vino i žestoko', [
-          it('Točeno pivo', 3.5, { size: '0,3 l' }), it('Točeno pivo', 4.5, { size: '0,5 l', image: px(13031243, 400) }), it('Pivo u boci', 4, { size: '0,33 l' }), it('Craft pivo', 6, { size: '0,33 l' }),
-          it('Žilavka', 4, { size: '0,1 l' }), it('Blatina', 4, { size: '0,1 l' }), it('Aperol Spritz', 8),
-          it('Loza', 3, { size: '0,03 l' }), it('Travarica', 3, { size: '0,03 l' }), it('Pelinkovac', 3, { size: '0,03 l' }),
+        cat('Sokovi i smoothie', [
+          it('Cijeđena naranča', 6, { size: '0,25 l' }), it('Domaća limunada', 5, { size: '0,3 l', image: px(4134388, 400) }),
+          it('Zeleni smoothie', 7, { description: 'Špinat, jabuka, banana, đumbir', tags: ['Vegan'] }), it('Smoothie od bobica', 7, { description: 'Šumsko voće, banana, jogurt' }),
+          it('Kombucha', 6, { size: '0,33 l' }),
+        ]),
+        cat('Brunch pića', [
+          it('Mimosa', 9, { description: 'Prosecco i cijeđena naranča', tags: ['Hit'] }), it('Aperol Spritz', 10), it('Prosecco', 7, { size: '0,1 l' }), it('Žilavka', 6, { size: '0,1 l' }),
         ]),
       ],
-      info: { hours: 'Pon–Sub 07–23 · Ned 08–22', address: 'Primjer ulica 1, Mostar', phone: '', wifi_name: 'Kamen_Guest', wifi_password: 'kava2026', instagram: '' },
+      info: { hours: 'Svaki dan 08–17 · brunch do 15h', address: 'Primjer ulica 1, Mostar', phone: '', wifi_name: 'Zora_Brunch', wifi_password: 'jutro2026', instagram: '' },
     },
   },
 
@@ -233,6 +245,71 @@ export const demoMenus = [
       info: { hours: 'Svaki dan 12–23', address: 'Primjer ulica 4, Split', phone: '', wifi_name: '', wifi_password: '', instagram: '' },
     },
   },
+
+  // ── DALMATINSKA KONOBA (€) · dizajn Konoba ──────────────
+  {
+    slug: 'primjer-dalmatinska-konoba',
+    name: 'Primjer — Konoba Škoj',
+    theme: 'konoba',
+    label: 'Dalmatinska konoba',
+    content: {
+      title: 'Konoba Škoj', subtitle: 'Dalmacija', currency: '€', note: DEMO_NOTE,
+      logo: null, cover: px(5690802),
+      categories: [
+        cat('Hladna predjela', [
+          it('Dalmatinski pršut i paški sir', 18, { description: 'Masline, domaći kruh', image: px(4873697, 400) }),
+          it('Slane srdele', 9, { description: 'S kapulom i maslinovim uljem' }),
+          it('Salata od hobotnice', 16, { description: 'Krumpir, kapula, kapari, peršin' }),
+          it('Carpaccio od tune', 15), it('Masline i domaći kruh', 5),
+        ]),
+        cat('Topla predjela', [
+          it('Dagnje na buzaru', 15, { description: 'Bijelo vino, češnjak, peršin, krušne mrvice', image: px(4445243, 400), tags: ['Preporuka kuhara'] }),
+          it('Kućice na buzaru', 17, { image: px(12173358, 400) }),
+          it('Škampi na buzaru', 28, { description: 'Crvena buzara s pomidorom' }),
+          it('Pržene lignje', 16, { description: 'S tartar umakom' }),
+          it('Rižot od sipe', 18, { description: 'Crni rižot sa crnilom' }),
+        ]),
+        cat('Riba', [
+          it('Gregada', 24, { description: 'Bijela riba, krumpir, maslinovo ulje, bijelo vino — hvarski recept', tags: ['Preporuka kuhara'] }),
+          it('Brodet s palentom', 23, { description: 'Miješana riba u gustom umaku od pomidora' }),
+          it('Orada s gradela', 22, { description: 'Blitva s krumpirom', image: px(19239119, 400) }),
+          it('Brancin s gradela', 23, { description: 'Blitva s krumpirom', image: px(19615775, 400) }),
+          it('Riba prve kategorije', 65, { size: 'kg', description: 'Zubatac, kirnja, škarpina — pitajte za ulov dana' }),
+        ], 'Riba iz jutarnjeg ulova lokalnih ribara.'),
+        cat('Meso i ispod peke', [
+          it('Pašticada s domaćim njokima', 22, { description: 'Govedina marinirana 24 sata u vinu i prošeku', tags: ['Preporuka kuhara'] }),
+          it('Janjetina ispod peke', 60, { size: 'za 2 osobe', description: 'Naručiti dan ranije', available: false }),
+          it('Teletina ispod peke', 58, { size: 'za 2 osobe', description: 'Naručiti dan ranije' }),
+          it('Hobotnica ispod peke', 62, { size: 'za 2 osobe', description: 'Naručiti dan ranije' }),
+          it('Ćevapi s ajvarom', 14),
+        ]),
+        cat('Iz krušne peći', [
+          it('Soparnik', 8, { description: 'Poljički, s blitvom i kapulom' }), it('Viška pogača', 9, { description: 'Slana srdela, pomidor, kapula' }),
+        ]),
+        cat('Prilozi', [
+          it('Blitva s krumpirom', 5), it('Pomfrit', 4), it('Sezonska salata', 5), it('Domaći kruh', 2),
+        ]),
+        cat('Deserti', [
+          it('Rožata', 7, { description: 'Dubrovačka krema s karamelom' }), it('Kroštule', 5), it('Fritule', 6, { description: 'S medom i narančinom korom' }),
+          it('Paprenjaci', 4), it('Torta od rogača', 7),
+        ]),
+        cat('Vina', [
+          it('Plavac mali', 6, { size: '0,1 l' }), it('Babić', 6, { size: '0,1 l' }), it('Pošip', 5, { size: '0,1 l' }),
+          it('Bogdanjuša', 5, { size: '0,1 l' }), it('Vugava', 6, { size: '0,1 l' }), it('Domaće vino', 18, { size: '1 l' }), it('Prošek', 6, { size: '0,1 l' }),
+        ], 'Vina s dalmatinskih otoka i Pelješca.'),
+        cat('Rakije', [
+          it('Travarica', 4, { size: '0,03 l' }), it('Rogačica', 4, { size: '0,03 l' }), it('Šljivovica', 4, { size: '0,03 l' }), it('Orahovica', 4, { size: '0,03 l' }),
+        ]),
+        cat('Bezalkoholna pića', [
+          it('Mineralna voda', 4, { size: '0,75 l' }), it('Sok (izbor)', 3.5, { size: '0,2 l' }), it('Domaća limunada', 4, { size: '0,3 l' }), it('Pivo', 4.5, { size: '0,5 l' }),
+        ]),
+      ],
+      info: { hours: 'Svaki dan 12–24', address: 'Primjer ulica 6, Dalmacija', phone: '', wifi_name: 'Konoba_Skoj', wifi_password: 'buzara24', instagram: '' },
+    },
+  },
 ]
+
+// Primjeri koji su uklonjeni/preimenovani — SQL ih briše iz baze
+export const removedDemoSlugs = ['primjer-kafic']
 
 export const demoMenuBySlug = (slug) => demoMenus.find((m) => m.slug === slug)

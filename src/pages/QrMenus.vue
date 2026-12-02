@@ -17,7 +17,7 @@
       <WvSectionHead
         eyebrow="Primjeri"
         title="Isprobajte <em>uživo</em>"
-        lead="Pet lokala, pet različitih dizajna. Skrolajte cjenik u mobitelu, kliknite kategorije — ili skenirajte QR kod i otvorite ga na svom telefonu."
+        lead="Šest lokala, šest različitih dizajna. Skrolajte cjenik u mobitelu, kliknite kategorije — ili skenirajte QR kod i otvorite ga na svom telefonu."
       />
 
       <div class="tabs demo-tabs" role="tablist" aria-label="Primjeri cjenika">
@@ -230,7 +230,7 @@ onUnmounted(() => {
 const benefits = [
   { title: 'Cijene mijenjate odmah', text: 'Nova cijena ili novi artikl vidljiv je gostima istog trena — bez ponovnog printanja cjenika i QR kodova.' },
   { title: 'Bez aplikacije', text: 'Gost skenira QR kod kamerom mobitela i cjenik se otvara u pregledniku. Radi na svakom telefonu.' },
-  { title: 'Dizajn za vaš lokal', text: 'Pet dizajna — od elegantnog za restorane do tamnog za barove — prilagođenih vašim bojama i logotipu.' },
+  { title: 'Dizajn za vaš lokal', text: 'Sedam dizajna — od elegantnog za restorane i veselog za brunch barove do konobe s pločom i kredom — prilagođenih vašim bojama i logotipu.' },
   { title: 'Fotografije artikala', text: 'Profesionalno fotografiramo vaša jela i pića. Gost lakše bira, a bolje fotografije prodaju više.' },
   { title: 'Wi-Fi i informacije', text: 'Wi-Fi lozinka, radno vrijeme, adresa i Instagram na jednom mjestu — manje pitanja za osoblje.' },
   { title: 'QR kod spreman za print', text: 'Dobivate QR kod u visokoj rezoluciji za naljepnice na stolu, stalke ili izlog.' },

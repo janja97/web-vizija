@@ -28,11 +28,11 @@ export const demoMenus = [
       logo: null, cover: px(17075308),
       categories: [
         cat('Kava', [
-          it('Espresso', 2, { image: px(2101150, 400) }), it('Macchiato', 2.2), it('Produženi', 2), it('Bosanska kafa', 2, { description: 'Uz lokum i čašu vode' }),
+          it('Espresso', 2, { image: px(2101150, 400) }), it('Macchiato', 2.2), it('Produženi', 2), it('Bosanska kafa', 2, { description: 'Uz lokum i čašu vode', image: px(29056089, 400) }),
           it('Kava s mlijekom', 2.5), it('Dupli espresso', 3),
           it('Cappuccino', 2.5, { description: 'Espresso, toplo mlijeko i baršunasta pjena', image: px(10633964, 400) }),
           it('Caffe latte', 3, { size: '0,3 l' }), it('Kava s biljnim mlijekom', 3.5, { description: 'Zobeno, bademovo ili sojino' }),
-          it('Ledena kava', 4, { description: 'S vanilijom i šlagom' }), it('Nescafé', 3, { description: 'Classic, vanilija ili čokolada' }),
+          it('Ledena kava', 4, { description: 'S vanilijom i šlagom', image: px(214333, 400) }), it('Nescafé', 3, { description: 'Classic, vanilija ili čokolada' }),
         ], 'Specialty kava, pržena u Hercegovini.'),
         cat('Čaj i topla čokolada', [
           it('Čaj (izbor)', 2, { description: 'Zeleni, crni, kamilica, voćni' }), it('Čaj od đumbira i limuna', 3), it('Topla čokolada', 3.5),
@@ -40,23 +40,23 @@ export const demoMenus = [
         ]),
         cat('Doručak', [
           it('Kroasan', 2, { image: px(30403209, 400) }), it('Kroasan s pršutom i sirom', 5), it('Tost šunka i sir', 4.5),
-          it('Jaja na oko sa slaninom', 7, { description: 'Uz domaći kruh' }), it('Omlet sa sirom i povrćem', 7), it('Avokado tost', 8, { description: 'Kiselo tijesto, avokado, jaje, chili' }),
+          it('Jaja na oko sa slaninom', 7, { description: 'Uz domaći kruh' }), it('Omlet sa sirom i povrćem', 7), it('Avokado tost', 8, { description: 'Kiselo tijesto, avokado, jaje, chili', image: px(4062617, 400) }),
           it('Granola s jogurtom', 6, { description: 'Sezonsko voće i med' }),
         ], 'Svaki dan do 12 sati.'),
         cat('Sendviči i palačinke', [
-          it('Sendvič s piletinom', 7, { description: 'Pečena piletina, rukola, pesto' }), it('Sendvič s pršutom', 8, { description: 'Hercegovački pršut, sir, rajčica' }),
-          it('Vegetarijanski sendvič', 6.5, { description: 'Grilano povrće, humus' }), it('Palačinke s nutellom', 4.5), it('Palačinke s orasima i medom', 5),
+          it('Sendvič s piletinom', 7, { description: 'Pečena piletina, rukola, pesto', image: px(5446516, 400) }), it('Sendvič s pršutom', 8, { description: 'Hercegovački pršut, sir, rajčica' }),
+          it('Vegetarijanski sendvič', 6.5, { description: 'Grilano povrće, humus' }), it('Palačinke s nutellom', 4.5, { image: px(3225506, 400) }), it('Palačinke s orasima i medom', 5, { image: px(4725646, 400) }),
         ]),
         cat('Slatko', [
-          it('Cheesecake', 4), it('Tiramisu', 4), it('Brownie', 3.5), it('Kolač dana', 3.5, { description: 'Pitajte osoblje' }),
+          it('Cheesecake', 4, { image: px(1126359, 400) }), it('Tiramisu', 4), it('Brownie', 3.5), it('Kolač dana', 3.5, { description: 'Pitajte osoblje' }),
         ]),
         cat('Bezalkoholna pića', [
-          it('Cijeđena naranča', 4.5, { size: '0,25 l' }), it('Domaća limunada', 3.5, { size: '0,3 l' }), it('Ledeni čaj', 3.5, { size: '0,3 l' }),
+          it('Cijeđena naranča', 4.5, { size: '0,25 l' }), it('Domaća limunada', 3.5, { size: '0,3 l', image: px(4134388, 400) }), it('Ledeni čaj', 3.5, { size: '0,3 l' }),
           it('Coca-Cola / Fanta / Sprite', 3, { size: '0,25 l' }), it('Sok (izbor)', 3, { size: '0,2 l', description: 'Jabuka, naranča, breskva, jagoda' }),
           it('Energetsko piće', 5, { size: '0,25 l' }), it('Kisela voda', 2.5, { size: '0,25 l' }), it('Negazirana voda', 2.5, { size: '0,5 l' }),
         ]),
         cat('Pivo, vino i žestoko', [
-          it('Točeno pivo', 3.5, { size: '0,3 l' }), it('Točeno pivo', 4.5, { size: '0,5 l' }), it('Pivo u boci', 4, { size: '0,33 l' }), it('Craft pivo', 6, { size: '0,33 l' }),
+          it('Točeno pivo', 3.5, { size: '0,3 l' }), it('Točeno pivo', 4.5, { size: '0,5 l', image: px(13031243, 400) }), it('Pivo u boci', 4, { size: '0,33 l' }), it('Craft pivo', 6, { size: '0,33 l' }),
           it('Žilavka', 4, { size: '0,1 l' }), it('Blatina', 4, { size: '0,1 l' }), it('Aperol Spritz', 8),
           it('Loza', 3, { size: '0,03 l' }), it('Travarica', 3, { size: '0,03 l' }), it('Pelinkovac', 3, { size: '0,03 l' }),
         ]),
@@ -73,20 +73,20 @@ export const demoMenus = [
     label: 'Restoran',
     content: {
       title: 'Ognjište', subtitle: 'Hercegovačka kuhinja', currency: 'KM', note: DEMO_NOTE,
-      logo: null, cover: px(37400027),
+      logo: null, cover: px(8963375),
       categories: [
         cat('Hladna predjela', [
           it('Hercegovački pršut', 15, { size: '150 g' }), it('Domaći sir iz mijeha', 10, { size: '150 g' }),
-          it('Plata pršuta i sira', 25, { description: 'Pršut, sir iz mijeha, masline, kajmak, domaći kruh', size: 'za 2 osobe' }),
+          it('Plata pršuta i sira', 25, { description: 'Pršut, sir iz mijeha, masline, kajmak, domaći kruh', size: 'za 2 osobe', image: px(4873697, 400) }),
           it('Kajmak', 5), it('Ajvar', 4),
         ]),
         cat('Čorbe', [
-          it('Begova čorba', 6, { description: 'Piletina, bamija, povrće' }), it('Teleća čorba', 6), it('Juha dana', 4.5),
+          it('Begova čorba', 6, { description: 'Piletina, bamija, povrće', image: px(10338451, 400) }), it('Teleća čorba', 6, { image: px(3559899, 400) }), it('Juha dana', 4.5),
         ]),
         cat('Tradicionalna jela', [
-          it('Ćevapi (5 kom)', 7, { description: 'U somunu, s lukom i kajmakom po želji' }), it('Ćevapi (10 kom)', 13, { description: 'U somunu, s lukom i kajmakom po želji' }),
-          it('Pljeskavica', 10, { description: 'Punjena kajmakom +2 KM' }), it('Sogan dolma', 13, { description: 'Luk punjen mljevenim mesom i rižom' }),
-          it('Japrak', 13, { description: 'Listovi blitve punjeni mesom i rižom' }), it('Mostarski sahan', 19, { description: 'Japrak, dolma, krumpir i janjetina' }),
+          it('Ćevapi (5 kom)', 7, { description: 'U somunu, s lukom i kajmakom po želji' }), it('Ćevapi (10 kom)', 13, { description: 'U somunu, s lukom i kajmakom po želji', image: px(7462776, 400) }),
+          it('Pljeskavica', 10, { description: 'Punjena kajmakom +2 KM' }), it('Sogan dolma', 13, { description: 'Luk punjen mljevenim mesom i rižom', image: px(23359719, 400) }),
+          it('Japrak', 13, { description: 'Listovi blitve punjeni mesom i rižom', image: px(8197788, 400) }), it('Mostarski sahan', 19, { description: 'Japrak, dolma, krumpir i janjetina' }),
           it('Teletina ispod sača', 25, { size: '400 g', description: 'Naručiti dan ranije', available: false }), it('Janjetina s ražnja', 24, { size: '300 g' }),
         ]),
         cat('S roštilja', [
@@ -94,13 +94,13 @@ export const demoMenus = [
           it('Ramstek na žaru', 26), it('Miješano meso za 2 osobe', 42, { description: 'S pomfritom i salatom' }),
         ]),
         cat('Riba', [
-          it('Pastrmka na žaru', 22, { size: '250 g', description: 'Blitva i krumpir', image: px(38431749, 400) }), it('Orada na žaru', 26), it('Lignje na žaru', 22),
+          it('Pastrmka na žaru', 22, { size: '250 g', description: 'Blitva i krumpir', image: px(19615775, 400) }), it('Orada na žaru', 26, { image: px(19239119, 400) }), it('Lignje na žaru', 22),
         ], 'Svježa riba iz Neretve i s jadranske obale.'),
         cat('Salate i prilozi', [
           it('Šopska salata', 6), it('Sezonska salata', 5), it('Pomfrit', 4), it('Pečeni krumpir', 4.5), it('Somun', 1.5),
         ]),
         cat('Deserti', [
-          it('Tufahija', 5, { description: 'Jabuka punjena orasima, sa šlagom' }), it('Baklava', 4), it('Hurmašice', 4), it('Palačinke', 5),
+          it('Tufahija', 5, { description: 'Jabuka punjena orasima, sa šlagom' }), it('Baklava', 4, { image: px(20183046, 400) }), it('Hurmašice', 4), it('Palačinke', 5),
         ]),
         cat('Pića', [
           it('Kisela voda', 3, { size: '0,25 l' }), it('Sok (izbor)', 3, { size: '0,2 l' }), it('Domaća limunada', 4, { size: '0,3 l' }),

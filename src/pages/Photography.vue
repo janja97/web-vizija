@@ -45,6 +45,7 @@
           </div>
         </article>
       </div>
+      <p class="price-note">Cijene su polazne („od“) i uključuju PDV — pakete i detalje pogledajte na stranici svake vrste fotografije.</p>
     </div>
   </section>
 
@@ -86,6 +87,7 @@ const galleryItems = Array.from({ length: 4 }).flatMap((_, i) => [p[i], f[i], s[
 </script>
 
 <style scoped>
+.price-note { margin-top: 2.5rem; font-size: 0.85rem; color: var(--text-soft); }
 .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
 .intro-quote { font-family: var(--font-serif); font-size: clamp(1.7rem, 2.8vw, 2.4rem); font-style: italic; line-height: 1.25; color: var(--petrol); }
 .intro-text { display: grid; gap: 1.2rem; color: var(--text-soft); font-size: 1.02rem; }

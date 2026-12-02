@@ -1,9 +1,9 @@
 <template>
   <WvPageHero
-    eyebrow="Web & E-commerce"
+    eyebrow="Web stranice i shopovi"
     :title="service.heroTitle"
     :lead="service.intro"
-    :crumbs="[{ name: 'Web & E-commerce', path: '/web' }, { name: service.name, path: `/web/${service.slug}` }]"
+    :crumbs="[{ name: 'Web', path: '/web' }, { name: service.name, path: `/web/${service.slug}` }]"
   >
     <template #actions>
       <a v-if="plans.length" href="#paketi" class="btn btn--primary">Paketi i cijene <span class="arr">→</span></a>

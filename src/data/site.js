@@ -20,8 +20,9 @@ export const site = {
 export const mainNav = [
   { to: '/', label: 'Početna' },
   { to: '/fotografija', label: 'Fotografija' },
-  { to: '/web', label: 'Web & E-commerce' },
-  { to: '/upravljanje', label: 'Održavanje i upravljanje' },
+  { to: '/web', label: 'Web' },
+  { to: '/upravljanje', label: 'Održavanje' },
+  { to: '/qr-cjenici', label: 'QR cjenici' },
   { to: '/portfolio', label: 'Portfolio' },
   { to: '/o-nama', label: 'O nama' },
   { to: '/kontakt', label: 'Kontakt' },

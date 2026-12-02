@@ -141,7 +141,6 @@ const staticPages = {
     title: 'Fotografiranje proizvoda i izrada web stranica Mostar | Web Vizija',
     description: `Kreativni digitalni studio u Mostaru: profesionalno fotografiranje proizvoda od ${fromEur('product')} i izrada web stranica od ${fromEur('web')}. Sastanak uživo, isporuka za 7–14 dana.`,
     alternates: hreflangEntries,
-    faqKey: 'general',
   },
   '/fotografija': {
     title: 'Fotograf u Mostaru — proizvodi, hrana i studio | Web Vizija',
@@ -154,7 +153,7 @@ const staticPages = {
   '/web': {
     title: 'Izrada web stranica i web shopova | Web Vizija Mostar',
     description: `Izrada web stranica od ${fromEur('web')}, poslovnih webova od ${eur(P('web', 'web-business'))} i web shopova od ${fromEur('shop')}. Web aplikacije po mjeri, SEO i brzina. Kreativni digitalni studio iz Mostara.`,
-    breadcrumb: [{ name: 'Web & E-commerce', path: '/web' }],
+    breadcrumb: [{ name: 'Web', path: '/web' }],
     faqKey: 'web',
     service: { name: 'Izrada web stranica i web shopova', groups: ['web', 'shop'] },
   },
@@ -228,7 +227,7 @@ const webPages = Object.fromEntries(webServices.map((s) => [
       'web-shopovi': `Izrada web shopa s kategorijama, narudžbama, zalihama i akcijama: Shop Start ${eur(P('shop', 'shop-start'))}, Online Store ${eur(P('shop', 'online-store'))}. Uz fotografiju proizvoda i vođenje shopa.`,
       'web-aplikacije': `Web aplikacije po mjeri: booking sustavi od ${eur(P('custom', 'booking'))}, programi vjernosti, korisnički portali, nadzorne ploče i integracije po ponudi.`,
     }[s.slug],
-    breadcrumb: [{ name: 'Web & E-commerce', path: '/web' }, { name: s.name, path: `/web/${s.slug}` }],
+    breadcrumb: [{ name: 'Web', path: '/web' }, { name: s.name, path: `/web/${s.slug}` }],
     service: {
       name: s.name,
       description: s.teaser,

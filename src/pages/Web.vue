@@ -11,23 +11,23 @@
     </template>
   </WvPageHero>
 
-  <!-- Usluge -->
+  <!-- Usluge: slika primjera, kratki opis, održavanje i link na detalje -->
   <section class="section">
     <div class="container">
-      <WvSectionHead eyebrow="Usluge" title="Što <em>trebate?</em>" lead="Odaberite vrstu weba — na njegovoj stranici su paketi, što dobivate i cijene." />
-      <div class="services">
-        <router-link v-for="(s, i) in webServices" :key="s.slug" :to="`/web/${s.slug}`" class="service" v-reveal="i * 100">
-          <span class="service-num">0{{ i + 1 }}</span>
-          <h2 class="service-title">{{ s.name }}</h2>
-          <p class="muted">{{ s.teaser }}</p>
-          <ul class="dash-list service-list" role="list">
-            <li v-for="f in s.features.slice(0, 3)" :key="f.title">{{ f.title }}</li>
-          </ul>
-          <p class="service-price">{{ priceOf(s) }}</p>
-          <span class="link-arrow">Paketi i detalji <span class="arr">→</span></span>
-        </router-link>
+      <WvSectionHead eyebrow="Usluge" title="Što <em>trebate?</em>" />
+      <div class="cards">
+        <article v-for="(c, i) in cards" :key="c.to" class="card" v-reveal="i * 100">
+          <router-link :to="c.to" class="card-media media hover-zoom" :aria-label="c.name" tabindex="-1">
+            <WvImage :image="c.image" sizes="(max-width: 900px) 100vw, 33vw" :position="c.position" />
+            <span v-if="c.stock" class="badge-stock">Ilustracija</span>
+          </router-link>
+          <p v-if="c.example" class="card-example">Primjer: {{ c.example }}</p>
+          <h2 class="card-title"><router-link :to="c.to">{{ c.name }}</router-link></h2>
+          <p class="card-teaser">{{ c.teaser }}</p>
+          <p class="card-care">{{ c.care }}</p>
+          <router-link :to="c.to" class="link-arrow card-link">Detalji <span class="arr">→</span></router-link>
+        </article>
       </div>
-      <p class="services-note">Cijene su polazne i uključuju PDV — konačna ponuda ovisi o opsegu projekta. Svi webovi su responzivni i SEO optimizirani.</p>
     </div>
   </section>
 
@@ -50,34 +50,53 @@
 <script setup>
 import WvPageHero from '../components/WvPageHero.vue'
 import WvSectionHead from '../components/WvSectionHead.vue'
+import WvImage from '../components/WvImage.vue'
 import WvProjectCard from '../components/WvProjectCard.vue'
 import WvFaq from '../components/WvFaq.vue'
 import WvCtaBand from '../components/WvCtaBand.vue'
 import { webServices } from '../data/services'
-import { pricing, fromEur } from '../data/pricing'
-import { publicProjects } from '../data/portfolio'
+import { fromEur } from '../data/pricing'
+import { images } from '../data/images'
+import { publicProjects, projectBySlug } from '../data/portfolio'
 import { faq } from '../data/faq'
 
-const priceOf = (s) => (pricing[s.planGroup]?.plans.some((p) => p.price != null) ? `od ${fromEur(s.planGroup)}` : 'po ponudi')
+const svc = (slug) => webServices.find((s) => s.slug === slug)
+const care = `Održavanje od ${fromEur('maintenance')}`
+
+// Slika primjera: vlastiti projekt iz portfolija, a za web shop ilustracija (još nema shopa u portfoliju)
+const cards = [
+  { slug: 'web-stranice', project: projectBySlug('branch-cafe'), care },
+  { slug: 'web-shopovi', image: images.skincareFlatlay, stock: true, care },
+  { slug: 'web-aplikacije', project: projectBySlug('kartica-vjernosti'), care },
+].map((c) => ({
+  to: `/web/${c.slug}`,
+  name: svc(c.slug).name,
+  teaser: svc(c.slug).teaser,
+  image: c.project ? c.project.cover : c.image,
+  position: c.project ? 'top center' : undefined,
+  example: c.project?.title,
+  stock: c.stock,
+  care: c.care,
+}))
+
 const featured = publicProjects.filter((p) => p.featured).slice(0, 2)
 </script>
 
 <style scoped>
-
-.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.service { display: flex; flex-direction: column; gap: 1rem; padding: clamp(2rem, 3vw, 2.75rem); background: var(--ivory); text-decoration: none; color: inherit; transition: background var(--t-fast); }
-.service:hover { background: var(--white); }
-.service-num { font-family: var(--font-serif); font-style: italic; font-size: 1.3rem; color: var(--petrol); }
-.service-title { font-size: 2rem; }
-.service-list { margin: 0.5rem 0 1rem; font-size: 0.9rem; }
-.service-price { font-family: var(--font-serif); font-style: italic; font-size: 1.4rem; color: var(--petrol); margin-top: auto; }
-.services-note { margin-top: 1.6rem; font-size: 0.85rem; color: var(--text-soft); }
-.service .link-arrow { align-self: flex-start; }
-
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem); }
+.card { display: flex; flex-direction: column; }
+.card-media { position: relative; display: block; aspect-ratio: 4 / 3; }
+.card-example { margin-top: 0.9rem; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); }
+.card-title { margin-top: 0.5rem; font-size: clamp(1.5rem, 2.2vw, 1.9rem); }
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { color: var(--petrol); }
+.card-teaser { margin-top: 0.6rem; color: var(--text-soft); }
+.card-care { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--text); }
+.card-link { margin-top: auto; padding-top: 1.2rem; align-self: flex-start; }
 
 .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 3rem); }
 
 @media (max-width: 900px) {
-  .services, .project-grid { grid-template-columns: 1fr; }
-  }
+  .cards, .project-grid { grid-template-columns: 1fr; }
+}
 </style>

@@ -64,7 +64,7 @@
       <WvSectionHead
         eyebrow="Cijene"
         title="Koliko košta izrada web stranice <em>u Mostaru?</em>"
-        :lead="`Jasne polazne cijene bez iznenađenja. Uz web stranicu možete dodati i profesionalno fotografiranje proizvoda — paketi od ${fromEur('product')}.`"
+        :lead="`Jasne polazne cijene bez iznenađenja. Uz web stranicu možete dodati i profesionalno fotografiranje proizvoda — ${productPhotoLine}.`"
       />
       <WvPricing :plans="pricing.web.plans.slice(0, 2)" service-key="website" :note="notes.web" />
       <p class="pricing-links">
@@ -90,7 +90,7 @@ import WvProcess from '../components/WvProcess.vue'
 import WvCtaBand from '../components/WvCtaBand.vue'
 import WvPricing from '../components/WvPricing.vue'
 import WvFaq from '../components/WvFaq.vue'
-import { pricing, notes, fromEur } from '../data/pricing'
+import { pricing, notes, fromEur, productPhotoLine } from '../data/pricing'
 import { faq } from '../data/faq'
 import { markets, countryList } from '../data/markets'
 import { images } from '../data/images'
@@ -104,8 +104,8 @@ const featured = publicProjects.filter((p) => p.featured).slice(0, 4)
 // Prioritet: izrada web stranica i fotografiranje proizvoda
 const areas = [
   { to: '/web/web-stranice', title: 'Izrada web stranica', text: 'Poslovne web stranice po mjeri — brze, responzivne, optimizirane za Google i jednostavne za samostalno uređivanje.', price: `Od ${fromEur('web')}`, image: images.laptopWhite },
-  { to: '/fotografija/product', title: 'Fotografiranje proizvoda', text: 'Produktna fotografija u studiju za web shopove, kataloge i društvene mreže — čista pozadina ili kreativni styling.', price: `Paketi od ${fromEur('product')}`, image: images.serumBottles },
-  { to: '/upravljanje', title: 'Održavanje i vođenje web shopa', text: 'Ažuriranja, sigurnost, unos proizvoda, cijene, akcije i mjesečni izvještaji — dok se vi bavite poslom.', price: `Od ${fromEur('maintenance')} mjesečno`, image: images.studioDriftwood },
+  { to: '/fotografija/product', title: 'Fotografiranje proizvoda', text: 'Produktna fotografija u studiju za web shopove, kataloge i društvene mreže — čista pozadina ili kreativni styling.', price: `Od ${fromEur('product')}`, image: images.serumBottles },
+  { to: '/upravljanje', title: 'Održavanje i vođenje web shopa', text: 'Ažuriranja, sigurnost, unos proizvoda, cijene, akcije i mjesečni izvještaji — dok se vi bavite poslom.', price: `Od ${fromEur('maintenance')}`, image: images.studioDriftwood },
 ]
 </script>
 

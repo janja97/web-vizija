@@ -40,12 +40,17 @@
             <ul class="cat-ideal" role="list">
               <li v-for="item in cat.idealFor.slice(0, 4)" :key="item">{{ item }}</li>
             </ul>
-            <p class="cat-price">Paketi od <strong>{{ fromEur(cat.slug) }}</strong></p>
+            <div class="cat-options">
+              <p class="cat-options-title">Opcije</p>
+              <ul class="cat-options-list" role="list">
+                <li v-for="o in optionsOf(cat)" :key="o">{{ o }}</li>
+              </ul>
+            </div>
             <router-link :to="`/fotografija/${cat.slug}`" class="link-arrow">Istražite {{ cat.name.toLowerCase() }} <span class="arr">→</span></router-link>
           </div>
         </article>
       </div>
-      <p class="price-note">Cijene su polazne („od“) i uključuju PDV — pakete i detalje pogledajte na stranici svake vrste fotografije.</p>
+      <p class="price-note">Pakete i cijene pogledajte na stranici svake vrste fotografije ili u <router-link to="/cjenik">cjeniku</router-link>.</p>
     </div>
   </section>
 
@@ -75,12 +80,15 @@ import WvFaq from '../components/WvFaq.vue'
 import WvCtaBand from '../components/WvCtaBand.vue'
 import { images } from '../data/images'
 import { photoCategories } from '../data/services'
-import { fromEur } from '../data/pricing'
+import { productOptions } from '../data/pricing'
 import { inspiration } from '../data/portfolio'
 import { faq } from '../data/faq'
 
 
 // Miješana galerija iz svih kategorija (svaka treća iz druge kategorije)
+// Opcije po vrsti fotografije: kod proizvoda iz paketa, inače glavne stavke usluge
+const optionsOf = (cat) => (cat.slug === 'product' ? productOptions : cat.includes.slice(0, 3).map((i) => i.title))
+
 const byCat = (c) => inspiration.filter((i) => i.category === c)
 const [p, f, s] = [byCat('product'), byCat('food'), byCat('studio')]
 const galleryItems = Array.from({ length: 4 }).flatMap((_, i) => [p[i], f[i], s[i]]).filter(Boolean).map((i) => ({ image: i.image }))
@@ -102,8 +110,10 @@ const galleryItems = Array.from({ length: 4 }).flatMap((_, i) => [p[i], f[i], s[
 .cat-ideal { list-style: none; margin: 1.8rem 0; display: grid; gap: 0.5rem; }
 .cat-ideal li { padding-left: 1.4rem; position: relative; font-size: 0.93rem; }
 .cat-ideal li::before { content: ''; position: absolute; left: 0; top: 0.75em; width: 0.8rem; height: 1px; background: var(--petrol); }
-.cat-price { margin-bottom: 1.4rem; font-size: 0.95rem; color: var(--text-soft); }
-.cat-price strong { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 400; color: var(--charcoal); }
+.cat-options { margin-bottom: 1.4rem; }
+.cat-options-title { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-soft); margin-bottom: 0.6rem; }
+.cat-options-list { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; padding: 0; margin: 0; }
+.cat-options-list li { padding: 0.3rem 0.8rem; border: 1px solid var(--line-strong); border-radius: 100px; font-size: 0.8rem; }
 
 @media (max-width: 900px) {
   .intro-grid, .cat-row { grid-template-columns: 1fr; }

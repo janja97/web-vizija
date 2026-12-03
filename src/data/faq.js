@@ -1,7 +1,7 @@
 // Česta pitanja po temama. Svaka stranica prikazuje svoju grupu,
 // a FAQPage JSON-LD (seo.js) generira se samo za pitanja koja su vidljiva na toj stranici.
 
-import { plan as P, eur, fromEur } from './pricing'
+import { plan as P, eur, eurKm, fromEur, productPhotoLine, productOptions } from './pricing'
 
 export const faq = {
   general: [
@@ -11,7 +11,7 @@ export const faq = {
     },
     {
       q: 'Koliko košta fotografiranje proizvoda i izrada web stranice u Mostaru?',
-      a: `Fotografiranje proizvoda počinje od ${fromEur('product')} za do 5 proizvoda, a izrada web stranice od ${eur(P('web', 'web-start'))} (Web Start) odnosno ${eur(P('web', 'web-business'))} (Web Business). Za kombinaciju fotografiranja proizvoda i izrade web stranice pripremamo jednu, zajedničku ponudu.`,
+      a: `Fotografija proizvoda: ${productPhotoLine}. Izrada web stranice košta ${eur(P('web', 'web-start'))} (Start Website) odnosno ${eur(P('web', 'web-business'))} (Business Website), a web shop od ${fromEur('shop')}. Za kombinaciju fotografije i weba imamo pakete foto + web — Paket Shop ${eur(P('bundles', 'paket-shop'))} i Paket Restoran ${eur(P('bundles', 'paket-restoran'))}.`,
     },
     {
       q: 'Radite li za klijente izvan Mostara?',
@@ -23,14 +23,14 @@ export const faq = {
     },
     {
       q: 'Mogu li dobiti fotografiju i web shop u jednom paketu?',
-      a: 'Možete — to je naša posebnost. Fotografiramo vaše proizvode, izrađujemo web shop i po želji ga nastavljamo voditi. Za kombinirane projekte pripremamo jednu, zajedničku ponudu.',
+      a: `Možete — to je naša posebnost. Paket Shop (web shop + fotografija 20 proizvoda) košta ${eur(P('bundles', 'paket-shop'))} umjesto ${eurKm(P('bundles', 'paket-shop').regular)}, a Paket Restoran (fotografija hrane + QR cjenik + Start Website) ${eur(P('bundles', 'paket-restoran'))} umjesto ${eurKm(P('bundles', 'paket-restoran').regular)}. Za druge kombinacije pripremamo jednu, zajedničku ponudu.`,
     },
   ],
 
   photo: [
     {
-      q: 'Koliko košta fotografija proizvoda?',
-      a: `Paket Mini košta ${eur(P('product', 'mini'))} za do 5 proizvoda, Start ${eur(P('product', 'start'))} za do 12 proizvoda, a Shop ${eur(P('product', 'shop'))} za do 25 proizvoda. Za veće količine, styling i zahtjevnije proizvode (nakit, staklo, sjajne površine) šaljemo individualnu ponudu.`,
+      q: 'Koje opcije fotografije proizvoda nudite?',
+      a: `Proizvode fotografiramo u tri varijante: ${productOptions.join(', ').toLowerCase()} — proizvod u kompoziciji s rekvizitima, cvijećem ili tkaninom. Za svaki proizvod dobivate 1 obrađenu fotografiju, a za veće količine vrijedi popust. Cijene su na stranici fotografije proizvoda i u cjeniku.`,
     },
     {
       q: 'Gdje se održava fotografiranje?',
@@ -38,11 +38,11 @@ export const faq = {
     },
     {
       q: 'Koliko traje isporuka fotografija?',
-      a: 'Obrađene fotografije u pravilu isporučujemo u roku od 5 do 10 radnih dana, ovisno o opsegu. Za tematska studijska fotografiranja isporuka je obično brža.',
+      a: 'Obrađene fotografije isporučujemo u roku od 5 radnih dana. Za tematska studijska fotografiranja isporuka je obično brža.',
     },
     {
       q: 'U kojem formatu dobivam fotografije?',
-      a: 'Fotografije dobivate digitalno, u visokoj rezoluciji za ispis i u formatima optimiziranima za web shop i društvene mreže.',
+      a: 'Fotografije dobivate digitalno (ne izrađujemo tiskane fotografije), u visokoj rezoluciji i u formatima optimiziranima za web shop i društvene mreže.',
     },
     {
       q: 'Mogu li fotografije koristiti u oglasima i na društvenim mrežama?',
@@ -54,7 +54,7 @@ export const faq = {
   product: [
     {
       q: 'Koliko košta fotografiranje proizvoda u Mostaru?',
-      a: `Paket Mini košta ${eur(P('product', 'mini'))} (do 5 proizvoda, 10 fotografija), Start ${eur(P('product', 'start'))} (do 12 proizvoda, 24 fotografije) i Shop ${eur(P('product', 'shop'))} (do 25 proizvoda, 50 fotografija i PNG bez pozadine). Za veće količine i kreativni styling šaljemo individualnu ponudu.`,
+      a: `Fotografija proizvoda: ${productPhotoLine}. Isporuka je za 5 radnih dana. Za zahtjevnije proizvode (nakit, staklo, sjajne površine) šaljemo individualnu ponudu.`,
     },
     {
       q: 'Kako izgleda fotografiranje proizvoda u studiju?',
@@ -70,7 +70,7 @@ export const faq = {
     },
     {
       q: 'Mogu li uz fotografije dobiti i web stranicu ili web shop?',
-      a: 'Možete. Fotografiranje proizvoda i izradu web stranice radimo pod istim krovom, pa fotografije od prvog dana savršeno pristaju vašem webu. Za kombinaciju pripremamo jednu ponudu.',
+      a: `Možete. Fotografiranje proizvoda i izradu web stranice radimo pod istim krovom, pa fotografije od prvog dana savršeno pristaju vašem webu. Paket Shop (web shop + fotografija 20 proizvoda) košta ${eur(P('bundles', 'paket-shop'))} umjesto ${eurKm(P('bundles', 'paket-shop').regular)}.`,
     },
   ],
 
@@ -78,7 +78,7 @@ export const faq = {
   mostar: [
     {
       q: 'Koliko košta izrada web stranice u Mostaru?',
-      a: `Web Start s do 4 stranice košta ${eur(P('web', 'web-start'))} i uključuje hosting i domenu prvu godinu, a Web Business s do 8 stranica, sustavom za samostalno uređivanje i naprednom SEO optimizacijom ${eur(P('web', 'web-business'))}. Veći višejezični web (Web Premium) počinje od ${eur(P('web', 'web-premium'))}.`,
+      a: `Start Website (do 5 stranica, kontakt forma, 2 kruga izmjena) košta ${eur(P('web', 'web-start'))}, a Business Website (do 10 stranica, blog, osnovni SEO, Google Business profil, 3 kruga izmjena) ${eur(P('web', 'web-business'))}. Veći višejezični web (Web Premium) počinje od ${eur(P('web', 'web-premium'))}.`,
     },
     {
       q: 'Mogu li se sastati s vama uživo u Mostaru?',
@@ -86,7 +86,7 @@ export const faq = {
     },
     {
       q: 'Koliko traje izrada web stranice?',
-      a: 'Izrada web stranice obično traje između 7 i 14 dana, ovisno o opsegu i tome koliko brzo pripremimo sadržaj i fotografije.',
+      a: 'Start Website isporučujemo za 7–14 dana, Business Website za 2–3 tjedna, a web shop za 3–5 tjedana — ovisno i o tome koliko brzo pripremimo sadržaj i fotografije.',
     },
     {
       q: 'Hoće li me klijenti iz Mostara pronaći na Googleu?',
@@ -110,7 +110,7 @@ export const faq = {
     },
     {
       q: 'Koliko košta izrada QR cjenika?',
-      a: `QR Start košta ${eur(P('qr', 'qr-start'))} jednokratno + ${P('qr', 'qr-start').monthly} € mjesečno (do 60 stavki), QR Pro ${eur(P('qr', 'qr-pro'))} + ${P('qr', 'qr-pro').monthly} € mjesečno (do 150 stavki, do 3 jezika), a QR + Foto ${eur(P('qr', 'qr-foto'))} + ${P('qr', 'qr-foto').monthly} € mjesečno uključuje i fotografiranje 5 jela. Pošaljite nam postojeći cjenik i ponudu dobivate u roku od jednog radnog dana.`,
+      a: `QR Start košta ${eur(P('qr', 'qr-start'))} jednokratno + ${eurKm(P('qr', 'qr-start').monthly)} mjesečno (do 60 stavki), QR Pro ${eur(P('qr', 'qr-pro'))} + ${eurKm(P('qr', 'qr-pro').monthly)} mjesečno (do 150 stavki, do 3 jezika), a QR + Foto ${eur(P('qr', 'qr-foto'))} + ${eurKm(P('qr', 'qr-foto').monthly)} mjesečno uključuje i fotografiranje 5 jela. Pošaljite nam postojeći cjenik i ponudu dobivate u roku od jednog radnog dana.`,
     },
     {
       q: 'Možete li fotografirati naša jela i pića za cjenik?',
@@ -125,34 +125,30 @@ export const faq = {
   web: [
     {
       q: 'Koliko košta izrada web stranice?',
-      a: `Web Start s do 4 stranice košta ${eur(P('web', 'web-start'))}, a Web Business s do 8 stranica, CMS sustavom i naprednim SEO-om ${eur(P('web', 'web-business'))}. Web shop počinje od ${eur(P('shop', 'shop-start'))} (do 50 proizvoda), a Online Store bez ograničenja broja proizvoda košta ${eur(P('shop', 'online-store'))}. Web aplikacije po mjeri izrađujemo prema individualnoj ponudi.`,
+      a: `Start Website (do 5 stranica, kontakt forma, 2 kruga izmjena) košta ${eur(P('web', 'web-start'))}, a Business Website (do 10 stranica, blog, osnovni SEO, Google Business profil, 3 kruga izmjena) ${eur(P('web', 'web-business'))}. Web shop počinje od ${eur(P('shop', 'web-shop'))} (do 30 proizvoda, plaćanje pouzećem i karticom, dostava, osnovni SEO). Web aplikacije po mjeri izrađujemo po ponudi.`,
     },
     {
       q: 'Koliko traje izrada web stranice?',
-      a: 'Izrada web stranice obično traje između 7 i 14 dana, ovisno o opsegu i tome koliko brzo pripremimo sadržaj. Rok za web shopove i web aplikacije dogovaramo prema opsegu projekta.',
+      a: 'Start Website isporučujemo za 7–14 dana, Business Website za 2–3 tjedna, a web shop za 3–5 tjedana. Rok za web aplikacije dogovaramo prema opsegu projekta.',
     },
     {
       q: 'Jesu li domena i hosting uključeni u cijenu?',
-      a: 'Uz paket Web Start hosting i domena za prvu godinu su uključeni, a uz bilo koji paket održavanja hosting i SSL uključeni su stalno. Napredne integracije (fiskalizacija, ERP, plaćanje karticama na manjim paketima) i opsežan unos proizvoda nude se zasebno.',
+      a: 'Uz bilo koji paket održavanja hosting i SSL uključeni su stalno. Napredne integracije (fiskalizacija, ERP, plaćanje karticama na manjim paketima) i opsežan unos proizvoda nude se zasebno.',
     },
     {
       q: 'Hoću li moći sam uređivati web stranicu?',
-      a: 'Da. Business Website i Online Store uključuju sustav za uređivanje sadržaja i edukaciju, tako da tekstove, fotografije i proizvode možete mijenjati samostalno.',
+      a: 'Da. Business Website i web shop uključuju sustav za uređivanje sadržaja i edukaciju, tako da tekstove, fotografije, objave na blogu i proizvode možete mijenjati samostalno.',
     },
     {
       q: 'Je li web stranica optimizirana za Google?',
-      a: 'Svaka web stranica dobiva osnovnu SEO optimizaciju — strukturu, naslove, opise i brzinu učitavanja. Business Website uključuje naprednu SEO optimizaciju te povezivanje s Google Analyticsom i Search Consoleom.',
+      a: 'Svaka web stranica dobiva osnovnu SEO optimizaciju — strukturu, naslove, opise i brzinu učitavanja. Business Website uključuje i postavljanje Google Business profila.',
     },
   ],
 
   management: [
     {
       q: 'Što uključuje održavanje web stranice?',
-      a: `Paket Care (${eur(P('maintenance', 'care'))}) uključuje hosting i SSL, ažuriranja, sigurnosne provjere i tjedni backup. Care Plus (${eur(P('maintenance', 'care-plus'))}) dodaje do 2 sata izmjena mjesečno i dnevni backup, a Care Premium (${eur(P('maintenance', 'care-premium'))}) do 5 sati rada i odziv isti radni dan.`,
-    },
-    {
-      q: 'Što se smatra jednim ažuriranjem proizvoda?',
-      a: 'Jedno ažuriranje je unos novog proizvoda ili izmjena postojećeg — naziva, opisa, cijene, zalihe ili fotografija.',
+      a: `Paket Osnovno (${eur(P('maintenance', 'osnovno'))}) uključuje tehničko održavanje, backup, sigurnost i do 1 h izmjena mjesečno. Standard (${eur(P('maintenance', 'standard'))}) uz sve iz Osnovnog uključuje unos proizvoda, cijena i akcija do 3 h mjesečno i mjesečni izvještaj, a Plus (${eur(P('maintenance', 'plus'))}) uz sve iz Standarda dodaje SEO i 4 nove fotografije ili objave mjesečno.`,
     },
     {
       q: 'Što ako mi u nekom mjesecu treba više od paketa?',

@@ -7,7 +7,7 @@
     :crumbs="[{ name: 'Fotografija', path: '/fotografija' }, { name: cat.name, path: `/fotografija/${cat.slug}` }]"
   >
     <template #actions>
-      <a href="#paketi" class="btn btn--primary">Paketi i cijene <span class="arr">→</span></a>
+      <router-link :to="`/cjenik#${cat.slug}`" class="btn btn--primary">Paketi i cijene <span class="arr">→</span></router-link>
       <router-link :to="{ path: '/kontakt', query: { usluga: cat.serviceKey } }" class="btn btn--ghost">Zatraži ponudu</router-link>
     </template>
   </WvPageHero>

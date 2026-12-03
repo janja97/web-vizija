@@ -7,8 +7,8 @@
     :crumbs="[{ name: 'Održavanje i upravljanje', path: '/upravljanje' }]"
   >
     <template #actions>
-      <a href="#odrzavanje" class="btn btn--primary">Tehničko održavanje</a>
-      <a href="#web-shop" class="btn btn--ghost">Upravljanje web shopom</a>
+      <a href="#odrzavanje" class="btn btn--primary">Paketi održavanja</a>
+      <router-link :to="{ path: '/kontakt', query: { usluga: 'maintenance' } }" class="btn btn--ghost">Zatraži ponudu</router-link>
     </template>
   </WvPageHero>
 
@@ -30,23 +30,11 @@
   <section id="odrzavanje" class="section">
     <div class="container">
       <WvSectionHead
-        eyebrow="01 — Tehničko održavanje"
+        eyebrow="Paketi održavanja"
         title="Siguran i ažuran web, <em>bez brige.</em>"
         lead="Za web stranice i web shopove kojima trebaju redovita ažuriranja, sigurnosne kopije i povremene izmjene."
       />
       <WvPricing :plans="pricing.maintenance.plans" service-key="maintenance" :note="notes.maintenance" />
-    </div>
-  </section>
-
-  <!-- Upravljanje web shopom -->
-  <section id="web-shop" class="section bg-white">
-    <div class="container">
-      <WvSectionHead
-        eyebrow="02 — Upravljanje web shopom"
-        title="Vaš shop, <em>uvijek spreman za prodaju.</em>"
-        lead="Mjesečno vođenje web shopa: novi proizvodi, cijene, zalihe, akcije, kategorije i izvještaji — prema opsegu koji odgovara vašem asortimanu."
-      />
-      <WvPricing :plans="pricing.shopManagement.plans" service-key="shop-management" :note="notes.management" />
     </div>
   </section>
 
@@ -56,12 +44,8 @@
       <h2 class="h3" v-reveal>Ograničenja paketa i dodatni rad</h2>
       <dl class="terms-list" v-reveal="100">
         <div>
-          <dt>Ažuriranje proizvoda</dt>
-          <dd>Unos novog proizvoda ili izmjena postojećeg — naziva, opisa, cijene, zalihe ili fotografija — računa se kao jedno ažuriranje.</dd>
-        </div>
-        <div>
           <dt>Sati rada</dt>
-          <dd>Sati uključeni u pakete Care Plus i Care Premium odnose se na manje izmjene sadržaja, dizajna i funkcionalnosti. Neiskorišteni sati i ažuriranja ne prenose se u sljedeći mjesec.</dd>
+          <dd>Sati uključeni u pakete (Osnovno do 1 h, Standard i Plus do 3 h mjesečno) odnose se na manje izmjene sadržaja, dizajna i funkcionalnosti. Neiskorišteni sati ne prenose se u sljedeći mjesec.</dd>
         </div>
         <div>
           <dt>Dodatni rad</dt>
@@ -76,7 +60,7 @@
   </section>
 
   <WvFaq :items="faq.management" bg="bg-white" />
-  <WvCtaBand title="Prepustite nam <em>brigu o webu.</em>" button="Zatraži ponudu" :to="{ path: '/kontakt', query: { usluga: 'shop-management' } }" />
+  <WvCtaBand title="Prepustite nam <em>brigu o webu.</em>" button="Zatraži ponudu" :to="{ path: '/kontakt', query: { usluga: 'maintenance' } }" />
 </template>
 
 <script setup>

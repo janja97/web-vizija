@@ -93,7 +93,9 @@ function priceLabel(p) {
   if (p.price == null) return 'Po ponudi'
   let s = `${p.from ? 'od ' : ''}${formatNumber(p.price)} €`
   if (p.period === 'month') s += '/mj.'
+  if (p.unit) s += ` ${p.unit}`
   if (p.monthly) s += ` + ${formatNumber(p.monthly)} €/mj.`
+  if (p.regular) s += ` (umjesto ${formatNumber(p.regular)} €)`
   return s
 }
 

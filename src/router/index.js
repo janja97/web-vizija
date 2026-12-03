@@ -5,6 +5,7 @@ import PhotographyCategory from '../pages/PhotographyCategory.vue'
 import Web from '../pages/Web.vue'
 import WebService from '../pages/WebService.vue'
 import Management from '../pages/Management.vue'
+import Pricing from '../pages/Pricing.vue'
 import Portfolio from '../pages/Portfolio.vue'
 import PortfolioProject from '../pages/PortfolioProject.vue'
 import About from '../pages/About.vue'
@@ -31,6 +32,7 @@ const routes = [
   })),
 
   { path: '/upravljanje', name: 'management', component: Management },
+  { path: '/cjenik', name: 'pricing', component: Pricing },
 
   { path: '/portfolio', name: 'portfolio', component: Portfolio },
   ...publicProjects.map((p) => ({

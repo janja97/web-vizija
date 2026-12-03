@@ -6,7 +6,7 @@
     :crumbs="[{ name: 'Web', path: '/web' }, { name: service.name, path: `/web/${service.slug}` }]"
   >
     <template #actions>
-      <a v-if="plans.length" href="#paketi" class="btn btn--primary">Paketi i cijene <span class="arr">→</span></a>
+      <router-link v-if="plans.length" :to="`/cjenik#${service.planGroup}`" class="btn btn--primary">Paketi i cijene <span class="arr">→</span></router-link>
       <router-link :to="{ path: '/kontakt', query: { usluga: service.serviceKey } }" class="btn" :class="plans.length ? 'btn--ghost' : 'btn--primary'">Zatraži ponudu</router-link>
     </template>
   </WvPageHero>
@@ -62,8 +62,8 @@
         <p class="eyebrow">Nakon objave</p>
         <h2 class="h3 upsell-title">{{ service.slug === 'web-shopovi' ? 'Prepustite nam vođenje web shopa' : 'Održavanje i podrška nakon objave' }}</h2>
         <p class="muted">{{ service.slug === 'web-shopovi'
-          ? `Unos proizvoda, cijene, zalihe, akcije i mjesečni izvještaji — paketi upravljanja web shopom od ${fromEur('shopManagement')} mjesečno.`
-          : `Ažuriranja, sigurnosne kopije, hosting i manje izmjene — paketi tehničkog održavanja od ${fromEur('maintenance')} mjesečno.` }}</p>
+          ? `Održavanje od ${fromEur('maintenance')} — a uz paket Standard unosimo i proizvode, cijene i akcije te šaljemo mjesečni izvještaj.`
+          : `Ažuriranja, sigurnosne kopije, hosting i manje izmjene — paketi tehničkog održavanja od ${fromEur('maintenance')}.` }}</p>
       </div>
       <router-link to="/upravljanje" class="link-arrow">Paketi održavanja <span class="arr">→</span></router-link>
     </div>

@@ -38,4 +38,5 @@ export const footerServices = [
   { to: '/web/web-aplikacije', label: 'Web aplikacije po mjeri' },
   { to: '/qr-cjenici', label: 'QR cjenici za kafiće i restorane' },
   { to: '/upravljanje', label: 'Održavanje i vođenje web shopa' },
+  { to: '/cjenik', label: 'Cjenik — svi paketi i cijene' },
 ]

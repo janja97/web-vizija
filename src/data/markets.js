@@ -1,7 +1,7 @@
 // Lokalizirani sadržaj za podstranice po tržištima (lokalno SEO targetiranje).
 // URL-ovi (slug) se NE mijenjaju — na njima je postojeći SEO.
 
-import { fromEur } from './pricing'
+import { fromEur, fromEurPlain } from './pricing'
 
 export const markets = {
   bih: {
@@ -81,7 +81,7 @@ export const markets = {
     type: 'city',
     slug: 'izrada-web-stranica-mostar',
     country: 'Mostar · Hercegovina',
-    title: `Izrada web stranica Mostar — od ${fromEur('web')} | Web Vizija`,
+    title: `Izrada web stranica Mostar — od ${fromEurPlain('web')} | Web Vizija`,
     metaDescription: `Izrada web stranica u Mostaru od ${fromEur('web')} uz profesionalno fotografiranje proizvoda od ${fromEur('product')}. Sastanak uživo, isporuka za 7–14 dana, SEO za lokalne klijente.`,
     eyebrow: 'Web Vizija · Mostar',
     heroTitleHtml: 'Izrada web stranica <em>u Mostaru</em>',

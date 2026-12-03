@@ -15,7 +15,7 @@
           ]
         },
         { "type": "sub", "text": "**S pozadinom / ambijentom** — dodatno **+3 €** po fotografiji" },
-        { "type": "p", "text": "Nakit, staklo i sjajni proizvodi: +30 do +50 %. Minimalna narudžba 49 €." }
+        { "type": "p", "text": "Nakit, staklo i sjajni proizvodi: +30 do +50 %. Minimalna narudžba 49 €. Javne cijene po proizvodu (1 fotografija): **bijela pozadina 5 € (≈ 10 KM)**, **pozadina u boji 5 € (≈ 10 KM)**, **styling s detaljima 12 € (≈ 23 KM)**. Popust za sve opcije: preko 50 proizvoda −10 %, preko 200 proizvoda −20 %." }
       ]
     },
     {
@@ -30,7 +30,8 @@
             ["20+ jela", "9 €"]
           ]
         },
-        { "type": "p", "text": "Fotografija interijera: +5 € po fotografiji." }
+        { "type": "p", "text": "Fotografija interijera: +5 € po fotografiji." },
+        { "type": "p", "text": "Javni paketi: **Menu 69 € (≈ 135 KM)** — do 5 jela · **Restoran 150 € (≈ 293 KM)** — do 15 jela + ambijent · **Premium 290 € (≈ 567 KM)** — do 30 jela + ambijent + styling s dekoracijom. Svi: 2 fotografije po jelu, isporuka 5 radnih dana." }
       ]
     },
     {
@@ -40,12 +41,21 @@
           "type": "table",
           "head": ["Usluga", "Cijena"],
           "rows": [
-            ["Studijsko fotografiranje", "35 / 55 / 75 € (javni paketi)"],
-            ["Web stranica", "od 299 €"],
-            ["Web shop", "od 499 €"],
-            ["Održavanje", "od 29 €/mj."],
-            ["QR cjenik", "od 69 € + 5 €/mj."],
-            ["Dodatni rad", "30 €/sat"],
+            ["Fotografija proizvoda", "bijela pozadina 5 € · pozadina u boji 5 € · styling s detaljima 12 € (≈ 10 / 10 / 23 KM) po proizvodu · preko 50 −10 % · preko 200 −20 %"],
+            ["Fotografija hrane", "Menu 69 € · Restoran 150 € · Premium 290 € (≈ 135 / 293 / 567 KM)"],
+            ["Studijsko fotografiranje", "35 / 55 / 75 € (≈ 68 / 108 / 147 KM) (javni paketi; mini-sesija 20 min, 8 fotografija)"],
+            ["Start Website", "350 € (≈ 685 KM)"],
+            ["Business Website", "650 € (≈ 1.271 KM)"],
+            ["Web Premium", "od 890 € (≈ 1.741 KM)"],
+            ["Web shop", "od 890 € (≈ 1.741 KM)"],
+            ["Shop Pro", "od 1.190 € (≈ 2.327 KM)"],
+            ["Web aplikacije po mjeri", "po ponudi"],
+            ["Održavanje — Osnovno / Standard / Plus", "39 / 79 / 149 €/mj. (≈ 76 / 155 / 291 KM)"],
+            ["QR cjenik", "od 69 € (≈ 135 KM) + 5 €/mj. (≈ 10 KM)"],
+            ["Paket Shop (web shop + foto 20 proizvoda)", "950 € (≈ 1.858 KM) umjesto 990 € (≈ 1.936 KM)"],
+            ["Paket Restoran (hrana + QR Start + Start Website)", "560 € (≈ 1.095 KM) umjesto 569 € (≈ 1.113 KM); + 5 €/mj. (≈ 10 KM) za QR"],
+            ["Rok isporuke fotografija", "5 radnih dana"],
+            ["Dodatni rad", "30 €/sat (≈ 59 KM)"],
             ["Dolazak izvan studija (Mostar)", "20 €"]
           ]
         }

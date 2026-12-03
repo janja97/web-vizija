@@ -56,7 +56,7 @@ export const photoCategories = [
     short: 'Studio Sessions',
     teaser: 'Tematska fotografiranja za Božić, Uskrs, rođendane i posebne prigode.',
     heroTitle: 'Tematska fotografiranja za <em>posebne prigode</em>',
-    intro: 'Božić, Uskrs, rođendani i sezonske priče — pripremamo tematsku scenografiju u studiju, a vi dolazite po uspomene koje ćete rado pokazati. Kratki termini, opuštena atmosfera i obrađene fotografije spremne za ispis ili čestitke.',
+    intro: 'Božić, Uskrs, rođendani i sezonske priče — pripremamo tematsku scenografiju u studiju, a vi dolazite po uspomene koje ćete rado pokazati. Kratki termini, opuštena atmosfera i obrađene digitalne fotografije spremne za čestitke i društvene mreže.',
     image: images.christmasTree,
     gallery: ['christmasBaubles', 'easterTable', 'birthdayStudio', 'christmasTree', 'easterNest', 'birthdayMoody', 'easterPastel'],
     idealFor: ['Obiteljska božićna fotografiranja', 'Uskrsna i proljetna fotografiranja djece', 'Rođendane i jubileje', 'Fotografije za čestitke i poklone', 'Sezonske kampanje brendova', 'Kreativne portretne sesije'],
@@ -64,7 +64,7 @@ export const photoCategories = [
       { title: 'Božićna scenografija', text: 'Topla zimska scena s lampicama, borom i dekoracijom — idealno za obiteljske fotografije i čestitke.' },
       { title: 'Uskrs i proljeće', text: 'Svijetle proljetne scene s cvijećem i pastelnim detaljima, posebno omiljene za djecu.' },
       { title: 'Rođendani i jubileji', text: 'Baloni, brojevi i elegantna scena za dječje rođendane i okrugle obljetnice.' },
-      { title: 'Brza isporuka', text: 'Obrađene fotografije dobivate digitalno, spremne za ispis, čestitke i društvene mreže.' },
+      { title: 'Brza isporuka', text: 'Obrađene fotografije dobivate digitalno, u online galeriji, spremne za čestitke i društvene mreže.' },
     ],
   },
 ]

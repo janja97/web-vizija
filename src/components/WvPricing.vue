@@ -16,8 +16,10 @@
             <span v-if="plan.from" class="plan-from">od</span>
             <span class="plan-amount">{{ formatNumber(plan.price) }} €</span>
             <span v-if="plan.period === 'month'" class="plan-period">/ mjesečno</span>
+            <span v-if="plan.unit" class="plan-period">{{ plan.unit }}</span>
           </p>
-          <p class="plan-bam">≈ {{ toBam(plan.price) }} KM{{ plan.period === 'month' ? ' mjesečno' : '' }}</p>
+          <p class="plan-bam">≈ {{ toBam(plan.price) }} KM{{ plan.period === 'month' ? ' mjesečno' : '' }}{{ plan.unit ? ` ${plan.unit}` : '' }}</p>
+          <p v-if="plan.regular" class="plan-regular">umjesto <s>{{ formatNumber(plan.regular) }} €</s> (≈ {{ toBam(plan.regular) }} KM)</p>
           <p v-if="plan.monthly" class="plan-monthly">+ {{ formatNumber(plan.monthly) }} € mjesečno <span>(≈ {{ toBam(plan.monthly) }} KM)</span></p>
         </template>
         <template v-else>
@@ -107,6 +109,8 @@ const contactLink = (plan) => ({ path: '/kontakt', query: { usluga: plan.service
 .plan--recommended .plan-period { color: var(--on-dark-soft); }
 .plan-bam { margin-top: 0.35rem; font-size: 0.78rem; color: var(--text-faint); }
 .plan--recommended .plan-bam { color: var(--on-dark-soft); }
+.plan-regular { margin-top: 0.35rem; font-size: 0.85rem; color: var(--text-soft); }
+.plan--recommended .plan-regular { color: var(--on-dark-soft); }
 .plan-monthly { margin-top: 0.5rem; font-size: 0.88rem; font-weight: 600; }
 .plan-monthly span { font-weight: 400; font-size: 0.78rem; color: var(--text-faint); }
 .plan--recommended .plan-monthly span { color: var(--on-dark-soft); }

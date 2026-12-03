@@ -17,13 +17,15 @@ export function imageSrcset(image, widths = DEFAULT_WIDTHS) {
   return undefined
 }
 
-/** Formatira iznos u eurima: 1200 → "1.200" */
+/** Formatira iznos u eurima: 1200 → "1.200", 4.5 → "4,50" (centi samo kad ih ima) */
 export function formatNumber(n) {
-  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+  const cents = Math.round(n * 100) % 100
+  const whole = String(cents ? Math.floor(n) : Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+  return cents ? `${whole},${String(cents).padStart(2, '0')}` : whole
 }
 
-/** Približni iznos u KM (fiksni tečaj 1 EUR = 1,95583 BAM) */
+/** Približni iznos u KM (fiksni tečaj 1 EUR = 1,95583 BAM), zaokružen na cijeli broj */
 export const EUR_TO_BAM = 1.95583
 export function toBam(eur) {
-  return formatNumber(eur * EUR_TO_BAM)
+  return formatNumber(Math.round(eur * EUR_TO_BAM))
 }

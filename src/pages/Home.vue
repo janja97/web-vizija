@@ -132,7 +132,7 @@ const services = [
     to: '/upravljanje',
     title: 'Mjesečno održavanje',
     text: 'Hosting, sigurnost, backup i izmjene — ili kompletno vođenje vašeg web shopa.',
-    price: `od ${fromEur('maintenance')}/mj.`,
+    price: `od ${fromEur('maintenance')}`,
     image: images.laptopWhite,
     subs: [],
   },

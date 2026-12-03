@@ -19,6 +19,15 @@ export const statuses = [
 ]
 export const statusOf = (key) => statuses.find((s) => s.key === key) || statuses[0]
 
+// Razlozi blokade u kalendaru (blocked_times.reason)
+export const blockReasons = [
+  { key: 'closed', label: 'Ne radimo', color: '#6b625a' },
+  { key: 'busy', label: 'Zauzeto', color: '#9a5b3c' },
+  { key: 'vacation', label: 'Godišnji odmor', color: '#4a7391' },
+  { key: 'other', label: 'Ostalo', color: '#7d7f7b' },
+]
+export const reasonOf = (key) => blockReasons.find((r) => r.key === key) || blockReasons[blockReasons.length - 1]
+
 export const weekdays = ['Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub', 'Ned']
 export const months = ['Siječanj', 'Veljača', 'Ožujak', 'Travanj', 'Svibanj', 'Lipanj', 'Srpanj', 'Kolovoz', 'Rujan', 'Listopad', 'Studeni', 'Prosinac']
 

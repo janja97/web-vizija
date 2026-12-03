@@ -3,14 +3,16 @@
     <header class="adm-page-head">
       <div>
         <h1>Kalendar slikanja</h1>
-        <p>Raspored fotografiranja s temom, klijentom i bilješkama.</p>
+        <p>Raspored fotografiranja s temom, klijentom i bilješkama. Neradne dane i zauzete sate blokirajte gumbom „Blokiraj“.</p>
       </div>
       <div class="adm-actions">
+        <button type="button" class="btn btn--ghost" @click="openNewBlock(selected)">⛔ Blokiraj</button>
         <button type="button" class="btn btn--primary" @click="openNew(selected)">+ Novo slikanje</button>
       </div>
     </header>
 
     <p v-if="error" class="msg msg--error">{{ error }}</p>
+    <p v-if="blocksError" class="msg msg--warn" role="status">Blokiranje dana još nije uključeno u bazi: u Supabase → SQL Editor pokrenite datoteku <code>supabase/blocked-times.sql</code>. ({{ blocksError }})</p>
 
     <!-- Upozorenje: preklapanja u prikazanom mjesecu -->
     <div v-if="monthConflictDays.length" class="msg msg--warn" role="status">
@@ -39,18 +41,29 @@
             v-for="day in days"
             :key="day.key"
             class="cal-day"
-            :class="{ 'is-out': !day.inMonth, 'is-today': day.key === todayKey, 'is-selected': day.key === selectedKey, 'has-conflict': day.conflicts.size }"
+            :class="{ 'is-out': !day.inMonth, 'is-today': day.key === todayKey, 'is-selected': day.key === selectedKey, 'has-conflict': day.conflicts.size, 'is-closed': day.closed }"
             role="gridcell"
             :aria-selected="day.key === selectedKey"
-            :aria-label="`${day.date.toLocaleDateString('hr-HR', { day: 'numeric', month: 'long' })}: ${plural(day.sessions.length, 'slikanje', 'slikanja', 'slikanja')}`"
+            :aria-label="`${day.date.toLocaleDateString('hr-HR', { day: 'numeric', month: 'long' })}: ${plural(day.sessions.length, 'slikanje', 'slikanja', 'slikanja')}${day.blocks.length ? ` · blokirano: ${day.blocks.map(blockLabel).join(', ')}` : ''}`"
             @click="selectDay(day.date, true)"
           >
             <div class="cal-day-top">
               <span class="cal-day-num">{{ day.date.getDate() }}</span>
               <span v-if="day.conflicts.size" class="cal-warn" title="Preklapanje termina">⚠</span>
             </div>
-            <!-- Mobitel: točkice u boji vrste slikanja -->
-            <div v-if="day.sessions.length" class="cal-dots" aria-hidden="true">
+            <!-- Blokade (neradno / zauzeto) -->
+            <button
+              v-for="b in day.blocks"
+              :key="b.id"
+              type="button"
+              class="cal-block"
+              :style="{ '--c': reasonOf(b.reason).color }"
+              :title="b.note || blockLabel(b)"
+              @click.stop="openEditBlock(b)"
+            >⛔ {{ blockLabel(b) }}</button>
+            <!-- Mobitel: točkice u boji vrste slikanja (kvadratić = blokada) -->
+            <div v-if="day.sessions.length || day.blocks.length" class="cal-dots" aria-hidden="true">
+              <i v-for="b in day.blocks.slice(0, 2)" :key="b.id" class="blk" :style="{ background: reasonOf(b.reason).color }"></i>
               <i v-for="s in day.sessions.slice(0, 4)" :key="s.id" :class="{ off: s.status === 'cancelled' }" :style="{ background: typeOf(s.session_type).color }"></i>
               <span v-if="day.sessions.length > 4" class="cal-more">+{{ day.sessions.length - 4 }}</span>
             </div>
@@ -69,6 +82,7 @@
         </div>
         <div class="legend">
           <span v-for="t in sessionTypes" :key="t.key"><i :style="{ background: t.color }"></i>{{ t.label }}</span>
+          <span><i class="legend-blk"></i>Blokirano</span>
         </div>
       </section>
 
@@ -93,7 +107,15 @@
           <p class="day-summary">
             {{ plural(dayActive.length, 'slikanje', 'slikanja', 'slikanja') }}<template v-if="dayActive.length"> · {{ hm(new Date(dayActive[0].starts_at)) }}–{{ hm(endOf(dayActive[dayActive.length - 1])) }}</template>
             <button v-if="selectedKey !== todayKey" type="button" class="linkish" @click="goToday">→ danas</button>
+            <button type="button" class="linkish" @click="openNewBlock(selected)">⛔ blokiraj</button>
           </p>
+
+          <ul v-if="dayBlocks.length" class="day-blocks" role="list">
+            <li v-for="b in dayBlocks" :key="b.id" :style="{ '--c': reasonOf(b.reason).color }">
+              <span><strong>⛔ {{ reasonOf(b.reason).label }}</strong> · {{ blockRange(b) }}<template v-if="dayCount(b) > 1"> · {{ blockDates(b) }}</template><template v-if="b.note"> · {{ b.note }}</template></span>
+              <button type="button" class="linkish" @click="openEditBlock(b)">uredi</button>
+            </li>
+          </ul>
 
           <div v-if="dayConflicts.length" class="msg msg--warn day-conflicts" role="alert">
             <strong>⚠ Termini se preklapaju</strong>
@@ -102,18 +124,41 @@
             </span>
           </div>
 
-          <div class="tl" :style="{ height: `${(hourTo - hourFrom) * HOUR_PX}px` }">
-            <button
-              v-for="h in hours"
-              :key="h"
-              type="button"
-              class="tl-hour"
-              :style="{ top: `${(h - hourFrom) * HOUR_PX}px`, height: `${HOUR_PX}px` }"
-              :aria-label="`Dodaj slikanje u ${String(h).padStart(2, '0')}:00`"
-              @click="openNew(selected, h)"
+          <div class="tl" :style="{ height: `${tlHeight}px` }">
+            <template v-for="r in tlRows" :key="r.type + r.start">
+              <button
+                v-if="r.type === 'hour'"
+                type="button"
+                class="tl-hour"
+                :style="{ top: `${r.top}px`, height: `${r.height}px` }"
+                :aria-label="`Dodaj slikanje u ${hh(r.h)}`"
+                @click="openNew(selected, r.h)"
+              >
+                <span class="tl-label">{{ hh(r.h) }}</span>
+              </button>
+              <!-- Sažeti sati (dugo blokirano / dugo slikanje) — klik prikaže sve sate -->
+              <button
+                v-else
+                type="button"
+                class="tl-hour tl-gap"
+                :style="{ top: `${r.top}px`, height: `${r.height}px` }"
+                :aria-label="`Prikaži sate ${hh(r.from)}–${hh(r.to)}`"
+                :title="`Prikaži sate ${hh(r.from)}–${hh(r.to)}`"
+                @click="showAllHours = true"
+              >
+                <span class="tl-label">⋮ {{ String(r.from).padStart(2, '0') }}–{{ String(r.to).padStart(2, '0') }} h</span>
+              </button>
+            </template>
+
+            <!-- Blokirani dio dana: šrafirano, satovi ispod ostaju klikabilni -->
+            <div
+              v-for="band in dayBlockBands"
+              :key="band.b.id"
+              class="tl-block"
+              :style="{ top: `${band.top}px`, height: `${band.height}px`, '--c': reasonOf(band.b.reason).color }"
             >
-              <span class="tl-label">{{ String(h).padStart(2, '0') }}:00</span>
-            </button>
+              <button type="button" class="tl-block-label" @click="openEditBlock(band.b)">⛔ {{ blockLabel(band.b) }}</button>
+            </div>
 
             <div v-if="selectedKey === todayKey && nowOffset !== null" class="tl-now" :style="{ top: `${nowOffset}px` }" aria-hidden="true"></div>
 
@@ -132,6 +177,8 @@
             </button>
           </div>
           <p class="small muted tl-hint">
+            <button v-if="hasGaps" type="button" class="linkish tl-toggle" @click="showAllHours = true">Prikaži sve sate</button>
+            <button v-else-if="showAllHours && canCompress" type="button" class="linkish tl-toggle" @click="showAllHours = false">Sažmi zauzete sate</button>
             <span class="hint-desktop">Kliknite prazan sat za novo slikanje.</span>
             <span class="hint-touch">Dodirnite prazan sat za novo slikanje · prijeđite prstom lijevo/desno za drugi dan.</span>
           </p>
@@ -150,6 +197,21 @@
                   <span class="up-title">{{ s.title }}</span>
                   <span class="up-meta">{{ typeOf(s.session_type).label }}<template v-if="s.theme"> · {{ s.theme }}</template><template v-if="s.client_name"> · {{ s.client_name }}</template></span>
                   <span class="pill" :class="statusOf(s.status).pill">{{ statusOf(s.status).label }}</span>
+                </span>
+              </button>
+            </li>
+          </ul>
+
+          <h2 class="up-blocks-title">Blokirani dani</h2>
+          <p v-if="!upcomingBlocks.length" class="muted small">Nema blokiranih dana.</p>
+          <ul class="up-list" role="list">
+            <li v-for="b in upcomingBlocks" :key="b.id">
+              <button type="button" class="up-item" @click="openEditBlock(b)">
+                <span class="up-bar" :style="{ background: reasonOf(b.reason).color }"></span>
+                <span class="up-body">
+                  <span class="up-when">{{ blockDates(b) }} · {{ plural(dayCount(b), 'dan', 'dana', 'dana') }}</span>
+                  <span class="up-title">{{ reasonOf(b.reason).label }} · {{ blockRange(b) }}</span>
+                  <span v-if="b.note" class="up-meta">{{ b.note }}</span>
                 </span>
               </button>
             </li>
@@ -193,6 +255,11 @@
               <label for="s-to">Do</label>
               <input id="s-to" v-model="editing.to" type="time" />
             </div>
+          </div>
+
+          <div v-if="modalBlockConflicts.length" class="msg msg--warn full" role="alert">
+            <strong>⛔ Ovaj termin je blokiran:</strong>
+            <span v-for="b in modalBlockConflicts" :key="b.id">{{ reasonOf(b.reason).label }} ({{ blockRange(b) }}<template v-if="b.note"> · {{ b.note }}</template>)</span>
           </div>
 
           <div v-if="modalConflicts.length" class="msg msg--warn full" role="alert">
@@ -246,6 +313,101 @@
         </div>
       </form>
     </div>
+
+    <!-- Modal: blokiraj dane / sate -->
+    <div v-if="editingBlock" class="modal-backdrop" @click.self="closeBlock" @keydown.esc="closeBlock">
+      <form class="modal" role="dialog" aria-modal="true" aria-labelledby="blk-title" @submit.prevent="saveBlock">
+        <h2 id="blk-title">{{ editingBlock.id ? 'Uredi blokadu' : 'Blokiraj dane ili sate' }}</h2>
+        <div class="f-grid">
+          <div v-if="!editingBlock.id" class="tabs-blk full" role="tablist" aria-label="Način odabira dana">
+            <button type="button" role="tab" :aria-selected="editingBlock.mode === 'range'" :class="{ on: editingBlock.mode === 'range' }" @click="editingBlock.mode = 'range'">Raspon datuma</button>
+            <button type="button" role="tab" :aria-selected="editingBlock.mode === 'days'" :class="{ on: editingBlock.mode === 'days' }" @click="editingBlock.mode = 'days'">Odabrani dani</button>
+          </div>
+
+          <template v-if="editingBlock.mode === 'range'">
+            <div class="f">
+              <label for="b-from">Od datuma *</label>
+              <input id="b-from" ref="blockFirstInput" v-model="editingBlock.date_from" type="date" required />
+            </div>
+            <div class="f">
+              <label for="b-to">Do datuma *</label>
+              <input id="b-to" v-model="editingBlock.date_to" type="date" :min="editingBlock.date_from" required />
+            </div>
+          </template>
+
+          <!-- Mini kalendar: klik označi / odznači dan (ne moraju biti uzastopni) -->
+          <div v-else class="mini full">
+            <div class="mini-head">
+              <button type="button" class="icon-btn" aria-label="Prethodni mjesec" @click="miniShift(-1)">←</button>
+              <strong>{{ months[miniCursor.getMonth()] }} {{ miniCursor.getFullYear() }}</strong>
+              <button type="button" class="icon-btn" aria-label="Sljedeći mjesec" @click="miniShift(1)">→</button>
+            </div>
+            <div class="mini-grid">
+              <span v-for="w in weekdays" :key="w" class="mini-wd">{{ w.charAt(0) }}</span>
+              <button
+                v-for="d in miniDays"
+                :key="d.key"
+                type="button"
+                class="mini-day"
+                :class="{ 'is-out': !d.inMonth, 'is-on': editingBlock.days.includes(d.key), 'is-today': d.key === todayKey, 'is-blocked': d.blocked }"
+                :aria-pressed="editingBlock.days.includes(d.key)"
+                :aria-label="d.date.toLocaleDateString('hr-HR', { day: 'numeric', month: 'long' })"
+                @click="toggleDay(d.key)"
+              >{{ d.date.getDate() }}</button>
+            </div>
+            <p class="small muted mini-hint">Kliknite dane koje želite blokirati — ne moraju biti uzastopni. Šrafirani su već blokirani.</p>
+            <div v-if="editingBlock.days.length" class="mini-chips">
+              <button v-for="k in sortedDays" :key="k" type="button" class="mini-chip" :aria-label="`Ukloni ${fmtKey(k)}`" @click="toggleDay(k)">{{ fmtKey(k) }} ×</button>
+            </div>
+          </div>
+
+          <p v-if="blockDayCount" class="small muted full blk-count">Blokira {{ plural(blockDayCount, 'dan', 'dana', 'dana') }}.</p>
+
+          <div class="f full">
+            <label class="check"><input v-model="editingBlock.all_day" type="checkbox" /> Cijeli dan</label>
+          </div>
+          <div v-if="!editingBlock.all_day" class="f-grid inner full">
+            <div class="f">
+              <label for="b-tfrom">Od sata *</label>
+              <input id="b-tfrom" v-model="editingBlock.time_from" type="time" required />
+            </div>
+            <div class="f">
+              <label for="b-tto">Do sata *</label>
+              <input id="b-tto" v-model="editingBlock.time_to" type="time" required />
+            </div>
+            <p class="small muted full">Sati vrijede za svaki dan u rasponu.</p>
+          </div>
+
+          <div class="f">
+            <label for="b-reason">Razlog *</label>
+            <select id="b-reason" v-model="editingBlock.reason">
+              <option v-for="r in blockReasons" :key="r.key" :value="r.key">{{ r.label }}</option>
+            </select>
+          </div>
+          <div class="f">
+            <label for="b-note">Napomena</label>
+            <input id="b-note" v-model.trim="editingBlock.note" maxlength="300" placeholder="npr. sajam u Zagrebu" />
+          </div>
+
+          <div v-if="blockSessionConflicts.length" class="msg msg--warn full" role="alert">
+            <strong>⚠ U ovom razdoblju već imate slikanja:</strong>
+            <span v-for="s in blockSessionConflicts" :key="s.id">„{{ s.title }}” — {{ fmtDateTime(s.starts_at) }}</span>
+          </div>
+        </div>
+
+        <p v-if="blockFormError" class="msg msg--error" style="margin-top: 1rem" role="alert">{{ blockFormError }}</p>
+
+        <div class="modal-foot">
+          <div class="adm-actions">
+            <button v-if="editingBlock.id" type="button" class="btn btn--danger" :disabled="busy" @click="removeBlock">Ukloni blokadu</button>
+          </div>
+          <div class="right">
+            <button type="button" class="btn btn--ghost" @click="closeBlock">Odustani</button>
+            <button type="submit" class="btn btn--primary" :disabled="busy">{{ busy ? 'Spremanje…' : 'Blokiraj' }}</button>
+          </div>
+        </div>
+      </form>
+    </div>
   </div>
 </template>
 
@@ -253,7 +415,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { getSupabase, errorMessage } from '../lib/supabase'
-import { sessionTypes, typeOf, statuses, statusOf, weekdays, months, ymd, hm, fmtDateTime, plural } from './constants'
+import { sessionTypes, typeOf, statuses, statusOf, blockReasons, reasonOf, weekdays, months, ymd, hm, fmtDateTime, plural } from './constants'
 
 const HOUR_PX = 56
 const DEFAULT_DURATION_MIN = 60 // slikanje bez "Do" računa se kao 1 sat
@@ -276,6 +438,16 @@ const busy = ref(false)
 const firstInput = ref(null)
 let clock = null
 
+// Blokade (tablica blocked_times)
+const blocked = ref([])
+const upcomingBlocks = ref([])
+const blocksError = ref('')
+const editingBlock = ref(null)
+const blockFormError = ref('')
+const blockFirstInput = ref(null)
+const blockRangeSessions = ref([])
+const modalDayBlocks = ref([])
+
 // ── Vrijeme i preklapanja ─────────────────────────────────
 const startOf = (s) => new Date(s.starts_at)
 const endOf = (s) => (s.ends_at ? new Date(s.ends_at) : new Date(startOf(s).getTime() + DEFAULT_DURATION_MIN * 60000))
@@ -296,6 +468,29 @@ function conflictPairs(list) {
   return pairs
 }
 
+// ── Blokade: pomoćne funkcije ─────────────────────────────
+const t5 = (t) => (t ? t.slice(0, 5) : '')
+const toMin = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5))
+const isAllDay = (b) => !b.time_from
+const coversDay = (b, key) => b.date_from <= key && key <= b.date_to
+const blockRange = (b) => (isAllDay(b) ? 'cijeli dan' : `${t5(b.time_from)}–${t5(b.time_to)}`)
+const blockLabel = (b) => `${reasonOf(b.reason).label}${isAllDay(b) ? '' : ` ${t5(b.time_from)}–${t5(b.time_to)}`}`
+const fmtKey = (k) => new Date(`${k}T00:00`).toLocaleDateString('hr-HR', { day: 'numeric', month: 'short' })
+const blockDates = (b) => (b.date_from === b.date_to ? fmtKey(b.date_from) : `${fmtKey(b.date_from)} – ${fmtKey(b.date_to)}`)
+const daysBetween = (a, b) => Math.round((new Date(`${b}T00:00`) - new Date(`${a}T00:00`)) / 86400000) + 1
+const dayCount = (b) => daysBetween(b.date_from, b.date_to)
+
+/** Preklapa li se slikanje s blokadom (na danu slikanja) */
+function sessionHitsBlock(s, b) {
+  const key = ymd(startOf(s))
+  if (!coversDay(b, key)) return false
+  if (isAllDay(b)) return true
+  const start = minutesInDay(startOf(s))
+  const e = endOf(s)
+  const end = ymd(e) !== key ? 24 * 60 : minutesInDay(e)
+  return start < toMin(b.time_to) && toMin(b.time_from) < end
+}
+
 // ── Mjesečni prikaz ───────────────────────────────────────
 const gridStart = computed(() => {
   const first = cursor.value
@@ -314,7 +509,8 @@ const days = computed(() => Array.from({ length: 42 }, (_, i) => {
   const key = ymd(date)
   const list = sessionsByDay.value[key] || []
   const conflicts = new Set(conflictPairs(list).flat().map((s) => s.id))
-  return { key, date, inMonth: date.getMonth() === cursor.value.getMonth(), sessions: list, conflicts }
+  const blocks = blocked.value.filter((b) => coversDay(b, key))
+  return { key, date, inMonth: date.getMonth() === cursor.value.getMonth(), sessions: list, conflicts, blocks, closed: blocks.some(isAllDay) }
 }))
 
 const monthConflictDays = computed(() => days.value.filter((d) => d.inMonth && d.conflicts.size))
@@ -323,16 +519,80 @@ const monthConflictDays = computed(() => days.value.filter((d) => d.inMonth && d
 const daySessions = computed(() => (sessionsByDay.value[selectedKey.value] || []).slice().sort((a, b) => startOf(a) - startOf(b)))
 const dayActive = computed(() => daySessions.value.filter(active))
 const dayConflicts = computed(() => conflictPairs(daySessions.value))
+const dayBlocks = computed(() => blocked.value.filter((b) => coversDay(b, selectedKey.value)))
 
 // Raspon sati: 07–21 ili šire ako slikanje počinje ranije / završava kasnije
-const hourFrom = computed(() => Math.min(7, ...daySessions.value.map((s) => startOf(s).getHours())))
+const partialBlocks = computed(() => dayBlocks.value.filter((b) => !isAllDay(b)))
+const hourFrom = computed(() => Math.min(7, ...daySessions.value.map((s) => startOf(s).getHours()), ...partialBlocks.value.map((b) => Math.floor(toMin(b.time_from) / 60))))
 const hourTo = computed(() => Math.max(21, ...daySessions.value.map((s) => {
   const e = endOf(s)
   return ymd(e) !== selectedKey.value ? 24 : e.getHours() + (e.getMinutes() ? 1 : 0)
-})))
-const hours = computed(() => Array.from({ length: hourTo.value - hourFrom.value }, (_, i) => hourFrom.value + i))
-
+}), ...partialBlocks.value.map((b) => Math.ceil(toMin(b.time_to) / 60))))
 const minutesInDay = (d) => d.getHours() * 60 + d.getMinutes()
+
+// ── Sažimanje dugih zauzetih dijelova dana ────────────────
+// Sat se sažima ako ga jedna blokada/slikanje pokriva i sat prije i sat poslije
+// (prvi i zadnji sat ostaju normalni, da se vidi početak i kraj), a u njemu ništa
+// drugo ne počinje ni završava. Dva+ takva sata zaredom → jedna uska traka.
+const GAP_PX = 34
+const showAllHours = ref(false)
+watch(selectedKey, () => { showAllHours.value = false })
+
+const dayItems = computed(() => [
+  ...daySessions.value.map((s) => {
+    const start = minutesInDay(startOf(s))
+    const e = endOf(s)
+    return { start, end: ymd(e) !== selectedKey.value ? 24 * 60 : Math.max(start + 15, minutesInDay(e)) }
+  }),
+  ...dayBlocks.value.map((b) => (isAllDay(b) ? { start: -Infinity, end: Infinity } : { start: toMin(b.time_from), end: toMin(b.time_to) })),
+])
+
+function compressible(h) {
+  const a = h * 60
+  const z = a + 60
+  const items = dayItems.value
+  if (items.some((i) => (i.start >= a && i.start < z) || (i.end > a && i.end <= z))) return false
+  return items.some((i) => i.start <= a - 60 && i.end >= z + 60)
+}
+
+/** Redovi rasporeda: { type: 'hour', h } ili { type: 'gap', from, to }, s pozicijom */
+const tlRows = computed(() => {
+  const rows = []
+  let h = hourFrom.value
+  while (h < hourTo.value) {
+    let k = h
+    if (!showAllHours.value) while (k < hourTo.value && compressible(k)) k++
+    if (k - h >= 2) { rows.push({ type: 'gap', from: h, to: k }); h = k }
+    else { rows.push({ type: 'hour', h }); h++ }
+  }
+  let top = 0
+  for (const r of rows) {
+    r.top = top
+    r.height = r.type === 'gap' ? GAP_PX : HOUR_PX
+    r.start = (r.type === 'gap' ? r.from : r.h) * 60
+    r.end = (r.type === 'gap' ? r.to : r.h + 1) * 60
+    top += r.height
+  }
+  return rows
+})
+const tlHeight = computed(() => tlRows.value.reduce((s, r) => s + r.height, 0))
+const hasGaps = computed(() => tlRows.value.some((r) => r.type === 'gap'))
+const canCompress = computed(() => {
+  for (let h = hourFrom.value; h < hourTo.value - 1; h++) if (compressible(h) && compressible(h + 1)) return true
+  return false
+})
+
+/** Minute u danu → piksel (sažeti dijelovi su uži) */
+function yOf(m) {
+  const rows = tlRows.value
+  if (!rows.length) return 0
+  if (m <= rows[0].start) return 0
+  for (const r of rows) {
+    if (m <= r.end) return r.top + ((m - r.start) / (r.end - r.start)) * r.height
+  }
+  return tlHeight.value
+}
+const hh = (h) => `${String(h).padStart(2, '0')}:00`
 
 /** Pozicije blokova; preklapajuća slikanja stoje jedno uz drugo */
 const blocks = computed(() => {
@@ -363,15 +623,22 @@ const blocks = computed(() => {
   if (cluster.length) flush()
   return out.map((b) => ({
     ...b,
-    top: ((b.start - hourFrom.value * 60) / 60) * HOUR_PX,
-    height: Math.max(26, ((b.end - b.start) / 60) * HOUR_PX - 2),
+    top: yOf(b.start),
+    height: Math.max(26, yOf(b.end) - yOf(b.start) - 2),
   }))
 })
+
+/** Šrafirane trake blokada u dnevnom rasporedu (cijeli dan = cijela visina) */
+const dayBlockBands = computed(() => dayBlocks.value.map((b) => {
+  const start = isAllDay(b) ? hourFrom.value * 60 : toMin(b.time_from)
+  const end = isAllDay(b) ? hourTo.value * 60 : toMin(b.time_to)
+  return { b, top: yOf(start), height: yOf(end) - yOf(start) }
+}))
 
 const nowOffset = computed(() => {
   const m = minutesInDay(now.value)
   if (m < hourFrom.value * 60 || m > hourTo.value * 60) return null
-  return ((m - hourFrom.value * 60) / 60) * HOUR_PX
+  return yOf(m)
 })
 
 // ── Učitavanje ────────────────────────────────────────────
@@ -408,7 +675,33 @@ async function loadUpcoming() {
   }
 }
 
-const reload = () => Promise.all([loadMonth(), loadUpcoming()])
+// Blokade se učitavaju zasebno: ako tablica još ne postoji, kalendar slikanja i dalje radi
+async function fetchBlocks(fromKey, toKey) {
+  const supabase = await getSupabase()
+  const { data, error: e } = await supabase.from('blocked_times').select('*')
+    .lte('date_from', toKey).gte('date_to', fromKey).order('date_from')
+  if (e) throw e
+  return data
+}
+
+const gridEndKey = () => { const g = gridStart.value; return ymd(new Date(g.getFullYear(), g.getMonth(), g.getDate() + 41)) }
+
+async function loadBlocks() {
+  try {
+    blocked.value = await fetchBlocks(ymd(gridStart.value), gridEndKey())
+    const supabase = await getSupabase()
+    const { data, error: e } = await supabase.from('blocked_times').select('*')
+      .gte('date_to', todayKey).order('date_from').limit(8)
+    if (e) throw e
+    upcomingBlocks.value = data
+    blocksError.value = ''
+  } catch (e) {
+    blocked.value = []; upcomingBlocks.value = []
+    blocksError.value = errorMessage(e)
+  }
+}
+
+const reload = () => Promise.all([loadMonth(), loadUpcoming(), loadBlocks()])
 
 // ── Navigacija ────────────────────────────────────────────
 function shift(step) { cursor.value = new Date(cursor.value.getFullYear(), cursor.value.getMonth() + step, 1) }
@@ -471,10 +764,13 @@ function openEdit(s) {
 
 function close() { if (!busy.value) editing.value = null }
 
-// Slikanja na datum iz obrasca (i izvan prikazanog mjeseca) — za upozorenje o preklapanju
+// Slikanja i blokade na datum iz obrasca (i izvan prikazanog mjeseca) — za upozorenja
 watch(() => editing.value?.date, async (date) => {
   modalDaySessions.value = []
+  modalDayBlocks.value = []
   if (!date) return
+  if (date >= ymd(gridStart.value) && date <= gridEndKey()) modalDayBlocks.value = blocked.value.filter((b) => coversDay(b, date))
+  else if (!blocksError.value) fetchBlocks(date, date).then((d) => { modalDayBlocks.value = d }).catch(() => {})
   const local = sessionsByDay.value[date]
   if (local) { modalDaySessions.value = local; return }
   try {
@@ -493,6 +789,16 @@ const modalConflicts = computed(() => {
   return modalDaySessions.value.filter((s) => s.id !== e.id && active(s) && overlaps(probe, s))
 })
 
+const modalBlockConflicts = computed(() => {
+  const e = editing.value
+  if (!e?.date || !e.from || e.status === 'cancelled') return []
+  const start = new Date(`${e.date}T${e.from}`)
+  const end = e.to ? new Date(`${e.date}T${e.to}`) : new Date(start.getTime() + DEFAULT_DURATION_MIN * 60000)
+  if (Number.isNaN(start.getTime()) || end <= start) return []
+  const probe = { starts_at: start.toISOString(), ends_at: end.toISOString() }
+  return modalDayBlocks.value.filter((b) => sessionHitsBlock(probe, b))
+})
+
 function toRow(e) {
   // Lokalno vrijeme (Mostar) → ISO
   const starts = new Date(`${e.date}T${e.from}`)
@@ -509,6 +815,10 @@ function toRow(e) {
 
 async function save() {
   formError.value = ''
+  if (modalBlockConflicts.value.length) {
+    const list = modalBlockConflicts.value.map((b) => `• ${reasonOf(b.reason).label} (${blockRange(b)})`).join('\n')
+    if (!confirm(`Ovaj termin je blokiran:\n${list}\n\nSvejedno spremiti slikanje?`)) return
+  }
   if (modalConflicts.value.length) {
     const list = modalConflicts.value.map((c) => `• ${c.title} (${range(c)})`).join('\n')
     if (!confirm(`Ovaj termin se preklapa s:\n${list}\n\nSvejedno spremiti?`)) return
@@ -556,7 +866,148 @@ function createGallery() {
   router.push({ path: '/admin/galerije', query: { izSlikanja: s.id } })
 }
 
-watch(cursor, loadMonth)
+// ── Blokade: obrazac ──────────────────────────────────────
+async function openBlockModal(data) {
+  blockFormError.value = ''
+  blockRangeSessions.value = []
+  editingBlock.value = data
+  await nextTick()
+  blockFirstInput.value?.focus()
+}
+
+function openNewBlock(date) {
+  const key = ymd(date)
+  miniCursor.value = new Date(date.getFullYear(), date.getMonth(), 1)
+  openBlockModal({ mode: 'range', days: [key], date_from: key, date_to: key, all_day: true, time_from: '09:00', time_to: '17:00', reason: 'closed', note: '' })
+}
+
+function openEditBlock(b) {
+  openBlockModal({ ...b, mode: 'range', days: [], all_day: isAllDay(b), time_from: t5(b.time_from) || '09:00', time_to: t5(b.time_to) || '17:00', note: b.note ?? '' })
+}
+
+// ── Mini kalendar za odabir pojedinačnih dana ─────────────
+const miniCursor = ref(new Date(today.getFullYear(), today.getMonth(), 1))
+const miniBlocks = ref([])
+function miniShift(step) { miniCursor.value = new Date(miniCursor.value.getFullYear(), miniCursor.value.getMonth() + step, 1) }
+const miniStart = computed(() => {
+  const first = miniCursor.value
+  return new Date(first.getFullYear(), first.getMonth(), 1 - ((first.getDay() + 6) % 7))
+})
+const miniDays = computed(() => Array.from({ length: 42 }, (_, i) => {
+  const s = miniStart.value
+  const date = new Date(s.getFullYear(), s.getMonth(), s.getDate() + i)
+  const key = ymd(date)
+  return { key, date, inMonth: date.getMonth() === miniCursor.value.getMonth(), blocked: miniBlocks.value.some((b) => coversDay(b, key)) }
+}))
+// Već blokirani dani u prikazanom mjesecu mini kalendara
+watch([miniCursor, () => editingBlock.value?.mode], async () => {
+  if (editingBlock.value?.mode !== 'days' || blocksError.value) return
+  const s = miniStart.value
+  try { miniBlocks.value = await fetchBlocks(ymd(s), ymd(new Date(s.getFullYear(), s.getMonth(), s.getDate() + 41))) } catch { miniBlocks.value = [] }
+})
+function toggleDay(key) {
+  const days = editingBlock.value.days
+  const i = days.indexOf(key)
+  if (i === -1) days.push(key)
+  else days.splice(i, 1)
+}
+const sortedDays = computed(() => (editingBlock.value?.days || []).slice().sort())
+
+/** ['2026-12-01','2026-12-02','2026-12-05'] → [['2026-12-01','2026-12-02'], ['2026-12-05','2026-12-05']] */
+function toRanges(keys) {
+  const out = []
+  for (const k of [...new Set(keys)].sort()) {
+    const last = out[out.length - 1]
+    if (last && daysBetween(last[1], k) === 2) last[1] = k
+    else out.push([k, k])
+  }
+  return out
+}
+
+function closeBlock() { if (!busy.value) editingBlock.value = null }
+
+const blockDayCount = computed(() => {
+  const b = editingBlock.value
+  if (b?.mode === 'days') return new Set(b.days).size
+  return b?.date_from && b?.date_to && b.date_to >= b.date_from ? daysBetween(b.date_from, b.date_to) : 0
+})
+
+// Slikanja u rasponu blokade — upozorenje prije spremanja
+watch(() => {
+  const b = editingBlock.value
+  if (!b) return null
+  if (b.mode === 'days') return b.days.length ? [sortedDays.value[0], sortedDays.value[sortedDays.value.length - 1]] : null
+  return [b.date_from, b.date_to]
+}, async (r) => {
+  blockRangeSessions.value = []
+  if (!r || !r[0] || !r[1] || r[1] < r[0]) return
+  try {
+    const from = new Date(`${r[0]}T00:00`)
+    const to = new Date(`${r[1]}T00:00`)
+    blockRangeSessions.value = await fetchRange(from, new Date(to.getFullYear(), to.getMonth(), to.getDate() + 1))
+  } catch { /* upozorenje nije kritično */ }
+}, { deep: true })
+
+/** Redovi za bazu: raspon = 1 red; odabrani dani = 1 red po nizu uzastopnih dana */
+function blockRows(b) {
+  if (!b.all_day && (!b.time_from || !b.time_to || b.time_to <= b.time_from)) throw new Error('Sat „do” mora biti nakon sata „od”.')
+  const fields = { time_from: b.all_day ? null : b.time_from, time_to: b.all_day ? null : b.time_to, reason: b.reason, note: b.note || null }
+  if (b.mode === 'days') {
+    if (!b.days.length) throw new Error('Odaberite barem jedan dan u kalendaru.')
+    return toRanges(b.days).map(([from, to]) => ({ date_from: from, date_to: to, ...fields }))
+  }
+  if (!b.date_from || !b.date_to) throw new Error('Upišite oba datuma.')
+  if (b.date_to < b.date_from) throw new Error('Datum „do” mora biti isti ili nakon datuma „od”.')
+  return [{ date_from: b.date_from, date_to: b.date_to, ...fields }]
+}
+
+const blockSessionConflicts = computed(() => {
+  const b = editingBlock.value
+  if (!b) return []
+  let rows
+  try { rows = blockRows(b) } catch { return [] }
+  return blockRangeSessions.value.filter((s) => active(s) && rows.some((row) => sessionHitsBlock(s, row)))
+})
+
+async function saveBlock() {
+  blockFormError.value = ''
+  busy.value = true
+  try {
+    const rows = blockRows(editingBlock.value)
+    const supabase = await getSupabase()
+    const q = editingBlock.value.id
+      ? supabase.from('blocked_times').update(rows[0]).eq('id', editingBlock.value.id)
+      : supabase.from('blocked_times').insert(rows)
+    const { error: e } = await q
+    if (e) throw e
+    const firstDay = new Date(`${rows[0].date_from}T00:00`)
+    editingBlock.value = null
+    selectDay(firstDay)
+    await loadBlocks()
+  } catch (e) {
+    blockFormError.value = errorMessage(e)
+  } finally {
+    busy.value = false
+  }
+}
+
+async function removeBlock() {
+  if (!confirm('Ukloniti ovu blokadu? Dani ponovno postaju slobodni.')) return
+  busy.value = true
+  try {
+    const supabase = await getSupabase()
+    const { error: e } = await supabase.from('blocked_times').delete().eq('id', editingBlock.value.id)
+    if (e) throw e
+    editingBlock.value = null
+    await loadBlocks()
+  } catch (e) {
+    blockFormError.value = errorMessage(e)
+  } finally {
+    busy.value = false
+  }
+}
+
+watch(cursor, () => { loadMonth(); loadBlocks() })
 onMounted(() => {
   reload()
   clock = setInterval(() => { now.value = new Date() }, 60000)
@@ -594,6 +1045,17 @@ onUnmounted(() => clearInterval(clock))
 .cal-ev.is-cancelled { opacity: 0.45; text-decoration: line-through; }
 .cal-ev.is-conflict { box-shadow: inset 0 0 0 2px #f2b544; }
 .cal-ev-time { font-weight: 700; }
+/* Blokade */
+.cal-day.is-closed { background: repeating-linear-gradient(135deg, #f4f1eb 0 6px, #ebe6dd 6px 12px); }
+.cal-day.is-closed.is-selected { background: repeating-linear-gradient(135deg, #e9f1ed 0 6px, #dde8e3 6px 12px); }
+.cal-block {
+  display: block; width: 100%; text-align: left; border: 0; cursor: pointer;
+  padding: 2px 6px; font-size: 0.68rem; line-height: 1.3; font-weight: 600; color: #fff; background: var(--c);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 2px;
+}
+.legend-blk { background: repeating-linear-gradient(135deg, #6b625a 0 2px, #cfc8bd 2px 4px) !important; }
+.cal-dots i.blk { border-radius: 1px; }
+
 .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin-top: 1rem; font-size: 0.75rem; color: var(--text-soft); }
 .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 0.35rem; border-radius: 2px; vertical-align: -1px; }
 
@@ -627,6 +1089,43 @@ onUnmounted(() => clearInterval(clock))
 .tl-ev-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tl-ev-meta { color: var(--text-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tl-hint { margin-top: 0.6rem; text-align: center; }
+.tl-toggle { display: block; margin: 0 auto 0.3rem; }
+.tl-gap { cursor: zoom-in; background: repeating-linear-gradient(0deg, transparent 0 5px, rgba(0, 0, 0, 0.03) 5px 6px); }
+.tl-gap .tl-label { top: 50%; transform: translateY(-50%); white-space: nowrap; }
+.tl-block {
+  position: absolute; left: var(--tl-g); right: 0; z-index: 1; pointer-events: none;
+  border-left: 4px solid var(--c);
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 18%, white) 0 6px, color-mix(in srgb, var(--c) 7%, white) 6px 12px);
+}
+.tl-block-label {
+  pointer-events: auto; position: absolute; top: 4px; right: 6px; max-width: calc(100% - 12px);
+  padding: 2px 7px; border: 0; border-radius: 2px; cursor: pointer;
+  background: var(--c); color: #fff; font-size: 0.7rem; font-weight: 600;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.day-blocks { list-style: none; display: grid; gap: 0.4rem; margin: 0 0 1rem; }
+.day-blocks li { display: flex; justify-content: space-between; gap: 0.6rem; align-items: baseline; padding: 0.5rem 0.7rem; border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 10%, white); font-size: 0.82rem; }
+.up-blocks-title { margin-top: 1.6rem !important; }
+.blk-count { margin: -0.4rem 0 0; }
+.tabs-blk { display: inline-flex; justify-self: start; border: 1px solid var(--line); background: var(--white); }
+.tabs-blk button { padding: 0.5rem 0.9rem; border: 0; background: none; font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; color: var(--text-soft); }
+.tabs-blk button.on { background: var(--petrol); color: var(--ivory); }
+.mini { max-width: 340px; }
+.mini-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+.mini-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.mini-wd { text-align: center; font-size: 0.68rem; font-weight: 600; color: var(--text-faint); padding: 0.2rem 0; }
+.mini-day { aspect-ratio: 1; border: 1px solid var(--line); background: var(--white); font: inherit; font-size: 0.82rem; cursor: pointer; border-radius: 3px; font-variant-numeric: tabular-nums; }
+.mini-day:hover { border-color: var(--petrol); }
+.mini-day.is-out { color: var(--text-faint); background: #faf9f6; }
+.mini-day.is-today { font-weight: 700; box-shadow: inset 0 0 0 1px var(--petrol); }
+.mini-day.is-blocked { background: repeating-linear-gradient(135deg, #f4f1eb 0 4px, #e6e0d6 4px 8px); }
+.mini-day.is-on { background: #6b625a; border-color: #6b625a; color: #fff; font-weight: 700; }
+.mini-hint { margin-top: 0.5rem; }
+.mini-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }
+.mini-chip { padding: 0.25rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 100px; background: var(--white); font: inherit; font-size: 0.78rem; cursor: pointer; }
+.mini-chip:hover { border-color: #b23b2a; color: #b23b2a; }
+.check { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; cursor: pointer; }
+.check input { width: 18px; height: 18px; }
 
 /* Nadolazeća */
 .up-list { list-style: none; display: grid; gap: 0.5rem; }
@@ -689,7 +1188,7 @@ onUnmounted(() => clearInterval(clock))
   .cal-day.is-selected .cal-day-num { box-shadow: inset 0 0 0 2px var(--petrol); }
   .cal-day.is-today.is-selected .cal-day-num { box-shadow: 0 0 0 2px var(--ivory), 0 0 0 4px var(--petrol); }
   .cal-warn { position: absolute; top: -2px; right: 1px; font-size: 0.65rem; }
-  .cal-ev { display: none; }
+  .cal-ev, .cal-block { display: none; }
   .cal-dots { display: flex; }
   .legend { gap: 0.3rem 0.8rem; font-size: 0.7rem; }
 

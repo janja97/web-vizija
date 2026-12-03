@@ -8,6 +8,8 @@ Jednokratno, ~15 minuta. Sve se radi u pregledniku na https://supabase.com/dashb
 ## 2. Baza i spremište
 1. **SQL Editor → New query** → zalijepite cijeli sadržaj [`schema.sql`](schema.sql) → **Run**.
    Kreira tablice, sigurnosna pravila (RLS) i privatni bucket `galleries`.
+2. **Postojeća baza** (ako je `schema.sql` već pokrenut ranije): za blokiranje dana u kalendaru
+   pokrenite još i [`blocked-times.sql`](blocked-times.sql) — dodaje tablicu `blocked_times`.
 
 ## 3. Admin račun
 1. **Authentication → Sign In / Providers** → isključite **Allow new users to sign up**

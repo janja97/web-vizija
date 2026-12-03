@@ -58,6 +58,7 @@ const { c, cats, info, instagramUrl, instagramHandle, jump } = useMenuTheme(prop
 
 <style scoped>
 .m-konoba {
+  container: menu / inline-size;
   --board: #1F2421; --chalk: #EDE8DD; --chalk-soft: rgba(237, 232, 221, 0.62); --ochre: #E3B04B; --terra: #D9774F; --wood: #5A3D27; --wood-dark: #3E2A1B;
   min-height: 100vh; min-height: 100dvh; color: var(--chalk); font-family: 'Lora', Georgia, serif;
   /* školska ploča: blage mrlje krede */
@@ -108,4 +109,21 @@ const { c, cats, info, instagramUrl, instagramHandle, jump } = useMenuTheme(prop
 .hours { font-family: 'Caveat', cursive; font-size: 1.5rem; font-weight: 700; color: var(--ochre); }
 .wood a { color: #F3E6D4; }
 .credit { margin-top: 1.2rem; font-family: 'Manrope', system-ui, sans-serif; font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 230, 212, 0.6) !important; text-decoration: none; }
+
+/* ── Laptop i veliki ekrani (raspored po širini cjenika, ne prozora) ── */
+@container menu (min-width: 900px) {
+  .hero { max-width: 1160px; margin: 0 auto; padding: 2rem 2.5rem 1.6rem; }
+  .frame { aspect-ratio: 21 / 8; padding: 12px; }
+  .title { font-size: 5.6rem; }
+  .squiggle { width: 180px; height: 16px; }
+  .cat-nav { justify-content: safe center; padding: 0.6rem 2rem; }
+  .cat-link { font-size: 1.5rem; }
+  .board { max-width: 1160px; padding: 0.8rem 2.5rem 1rem; }
+  .cat { padding-top: 2.8rem; scroll-margin-top: 4rem; }
+  .cat-title { font-size: 2.9rem; }
+  .items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4rem; margin-top: 0.8rem; }
+  .item-img { width: 72px; height: 72px; }
+  .wood { padding: 2.4rem 2rem 3rem; }
+}
+@media (hover: hover) { .cat-link:hover { color: var(--ochre); } }
 </style>

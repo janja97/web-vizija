@@ -56,6 +56,7 @@ const palette = ['#F6C9CF', '#CFE5DA', '#F8E1B8', '#D9D3F0', '#F7D0BE']
 
 <style scoped>
 .m-pastel {
+  container: menu / inline-size;
   --bg: #FFF7F2; --ink: #4A3B3F; --soft: #8C7A7E; --rose: #D9798A;
   min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--ink);
   font-family: 'Manrope', system-ui, sans-serif;
@@ -95,4 +96,27 @@ const palette = ['#F6C9CF', '#CFE5DA', '#F8E1B8', '#D9D3F0', '#F7D0BE']
 .info a { color: var(--rose); }
 .wifi { margin-bottom: 0.8rem; padding: 0.9rem 1rem; border-radius: 18px; background: #fff; color: var(--ink); }
 .credit { margin-top: 1.2rem; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft) !important; text-decoration: none; }
+
+/* ── Laptop i veliki ekrani (raspored po širini cjenika, ne prozora) ── */
+@container menu (min-width: 700px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+}
+@container menu (min-width: 900px) {
+  .hero { padding: 3.6rem 2rem 2.4rem; }
+  .hero-blob { width: 260px; height: 260px; }
+  .title { font-size: 4.6rem; }
+  .cat-nav { justify-content: safe center; padding: 0.8rem 2rem; }
+  .body { max-width: 1200px; padding: 1rem 2.5rem 1rem; }
+  .cat { padding-top: 2.8rem; scroll-margin-top: 4rem; }
+  .cat-title { font-size: 2.3rem; }
+  .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; margin-top: 1.4rem; }
+  .card-name { font-size: 1.02rem; }
+  .card-desc { font-size: 0.82rem; }
+  .info { max-width: 1200px; }
+  .wifi { max-width: 460px; justify-self: center; width: 100%; }
+}
+@container menu (min-width: 1300px) {
+  .cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (hover: hover) { .card { transition: transform 0.2s, box-shadow 0.2s; } .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(74, 59, 63, 0.55); } }
 </style>

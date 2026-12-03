@@ -57,6 +57,7 @@ const { c, cats, info, instagramUrl, instagramHandle, jump } = useMenuTheme(prop
 
 <style scoped>
 .m-dark {
+  container: menu / inline-size;
   --bg: #131514; --card: #1c1f1d; --ink: #F2EEE6; --soft: #a3a39b; --gold: #D4A85A; --line: rgba(242, 238, 230, 0.1);
   min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--ink); font-family: 'Manrope', system-ui, sans-serif;
 }
@@ -101,4 +102,20 @@ const { c, cats, info, instagramUrl, instagramHandle, jump } = useMenuTheme(prop
 .wifi { display: grid; gap: 0.15rem; padding: 1rem; margin-bottom: 0.8rem; border: 1px solid rgba(212, 168, 90, 0.35); border-radius: 12px; background: var(--card); color: var(--ink); }
 .wifi-label { font-size: 0.68rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
 .credit { margin-top: 1.4rem; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--soft) !important; text-decoration: none; }
+
+/* ── Laptop i veliki ekrani (raspored po širini cjenika, ne prozora) ── */
+@container menu (min-width: 900px) {
+  .hero { padding: 5rem 2rem 3.4rem; }
+  .hero.has-cover { padding: 9rem 2rem 5rem; }
+  .title { font-size: 3.6rem; }
+  .cat-nav { justify-content: safe center; padding: 0.8rem 2rem; }
+  .body { max-width: 1120px; padding: 1.5rem 2.5rem 1rem; }
+  .cat { padding-top: 3rem; scroll-margin-top: 4rem; }
+  .items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4rem; }
+  .item:last-child { border-bottom: 1px solid var(--line); }
+  .item-img { width: 68px; height: 68px; }
+  .info { max-width: 1120px; }
+  .wifi { max-width: 420px; justify-self: center; width: 100%; }
+}
+@media (hover: hover) { .cat-chip:hover { border-color: var(--gold); color: var(--gold); } }
 </style>

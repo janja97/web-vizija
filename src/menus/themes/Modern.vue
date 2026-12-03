@@ -66,6 +66,7 @@ const { c, cats, info, instagramUrl, instagramHandle, jump } = useMenuTheme(prop
 
 <style scoped>
 .m-modern {
+  container: menu / inline-size;
   --bg: #EDE8E1; --card: #F7F4EF; --ink: #1E1C1A; --soft: #6E6861; --accent: #C0532B; --line: rgba(30, 28, 26, 0.14);
   min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--ink);
   font-family: 'Space Grotesk', 'Manrope', system-ui, sans-serif;
@@ -117,4 +118,27 @@ const { c, cats, info, instagramUrl, instagramHandle, jump } = useMenuTheme(prop
 .info-grid span { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
 .info-grid a { color: #fff; }
 .credit { display: block; max-width: 680px; margin: 2rem auto 0; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); text-decoration: none; }
+
+/* ── Laptop i veliki ekrani (raspored po širini cjenika, ne prozora) ── */
+@container menu (min-width: 900px) {
+  .hero { padding: 4rem 3rem 2.6rem; max-width: 1240px; margin: 0 auto; }
+  .hero.has-cover { min-height: 480px; max-width: none; padding: 3rem; }
+  .hero.has-cover .hero-inner { width: 100%; max-width: 1180px; margin: 0 auto; }
+  .title { font-size: 5.4rem; }
+  .subtitle { font-size: 1.15rem; }
+  .cat-nav { justify-content: safe center; }
+  .cat-tab { padding: 1rem 1.3rem; font-size: 0.92rem; }
+  .body { max-width: 1240px; padding: 1rem 3rem 1rem; }
+  .cat { padding-top: 3.2rem; scroll-margin-top: 4rem; }
+  .cat-num { font-size: 3.4rem; }
+  .cat-title { font-size: 2.1rem; }
+  .items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3.5rem; }
+  .item.has-img { grid-template-columns: 88px minmax(0, 1fr) auto; }
+  .item-img { width: 88px; height: 88px; }
+  .info { padding: 3rem 3rem 3rem; }
+  .wifi, .info-grid, .credit { max-width: 1180px; }
+  .wifi { max-width: 520px; margin-left: auto; margin-right: auto; }
+  .info-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (hover: hover) { .cat-tab:hover { background: var(--accent); } .cat-tab:hover span { color: #fff; } }
 </style>

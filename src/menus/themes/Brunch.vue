@@ -71,6 +71,7 @@ function tagTone(t) {
 
 <style scoped>
 .m-brunch {
+  container: menu / inline-size;
   --bg: #FFF4E6; --ink: #2B2118; --soft: #7A6A5C; --tomato: #E2542C; --sun: #F7B538; --sage: #8FA67F; --card: #FFFFFF;
   min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--ink);
   font-family: 'Manrope', system-ui, sans-serif;
@@ -124,4 +125,26 @@ function tagTone(t) {
 .wifi { display: grid; gap: 0.15rem; margin-bottom: 0.8rem; padding: 1rem; border-radius: 20px; background: var(--sage); color: #fff; }
 .wifi-label { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.85; }
 .credit { margin-top: 1.2rem; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft) !important; font-weight: 600 !important; text-decoration: none; }
+
+/* ── Laptop i veliki ekrani (raspored po širini cjenika, ne prozora) ── */
+@container menu (min-width: 900px) {
+  .hero { max-width: 1240px; margin: 0 auto; padding: 1.6rem 2.5rem 2rem; }
+  .hero-img { aspect-ratio: 21 / 8; border-radius: 36px; }
+  .sticker { width: 120px; height: 120px; font-size: 1.05rem; right: 28px; bottom: 24px; }
+  .title { font-size: 5rem; margin-top: 1.6rem; }
+  .subtitle { font-size: 0.9rem; }
+  .cat-nav { justify-content: safe center; padding: 0.8rem 2rem; }
+  .body { max-width: 1240px; padding: 0.6rem 2.5rem 1rem; }
+  .cat { padding-top: 2.8rem; scroll-margin-top: 4rem; }
+  .cat-title { font-size: 2.4rem; }
+  .items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; margin-top: 1.2rem; }
+  .card { padding: 0.95rem; }
+  .card-img { width: 92px; height: 92px; }
+  .info { max-width: 1240px; }
+  .wifi { max-width: 460px; justify-self: center; width: 100%; }
+}
+@container menu (min-width: 1300px) {
+  .items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (hover: hover) { .cat-chip:hover { background: var(--tomato); border-color: var(--tomato); color: #fff; } }
 </style>

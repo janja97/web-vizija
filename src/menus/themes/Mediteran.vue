@@ -51,6 +51,7 @@ const { c, cats, info, instagramUrl, instagramHandle, jump } = useMenuTheme(prop
 
 <style scoped>
 .m-med {
+  container: menu / inline-size;
   --bg: #F3EEE4; --paper: #FFFDF8; --navy: #1F3A5F; --terra: #C2643A; --olive: #7A8450; --soft: #6E6A60; --line: rgba(31, 58, 95, 0.18);
   min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--navy);
   font-family: 'Lora', Georgia, serif;
@@ -94,4 +95,20 @@ const { c, cats, info, instagramUrl, instagramHandle, jump } = useMenuTheme(prop
 .info-hours { font-style: italic; color: var(--terra); font-size: 1rem; }
 .info a { color: var(--navy); }
 .credit { margin-top: 1.4rem; font-family: 'Manrope', system-ui, sans-serif; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--soft) !important; text-decoration: none; }
+
+/* ── Laptop i veliki ekrani (raspored po širini cjenika, ne prozora) ── */
+@container menu (min-width: 900px) {
+  .hero { padding: 3rem 2rem 2rem; }
+  .arch { width: 320px; }
+  .title { font-size: 3.8rem; }
+  .cat-link { font-size: 1rem; padding: 0.45rem 1rem; }
+  .paper { max-width: 1060px; margin-top: 2rem; padding: 1.4rem 3rem 2.4rem; outline-offset: -14px; }
+  .cat { padding-top: 2.4rem; scroll-margin-top: 4rem; }
+  .cat-title { font-size: 1.3rem; }
+  .items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; margin-top: 1rem; }
+  .item + .item { border-top: 0; }
+  .item { border-bottom: 1px dashed var(--line); }
+  .info { max-width: 1060px; }
+}
+@media (hover: hover) { .cat-link:hover { color: #F2B58E; } }
 </style>

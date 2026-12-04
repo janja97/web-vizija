@@ -5,6 +5,53 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# Demo web shopa Med & Maslina (zaseban Netlify projekt) — prikazuje se na webvizija.com/med-maslina/
+# Bez pravila "/med-maslina → /med-maslina/ 301": Netlify zanemaruje kosu crtu na kraju
+# pri usporedbi, pa bi takvo pravilo preusmjeravalo samo na sebe (beskonačna petlja).
+# Zato se obje adrese izravno proxyjaju (status 200).
+[[redirects]]
+  from = "/med-maslina"
+  to = "https://med-maslina-demo.netlify.app/med-maslina/"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/med-maslina/*"
+  to = "https://med-maslina-demo.netlify.app/med-maslina/:splat"
+  status = 200
+  force = true
+
+# Projekti maknuti iz portfolija — stare adrese vode na popis projekata
+[[redirects]]
+  from = "/portfolio/lounge-bar"
+  to = "/portfolio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/portfolio/premium-photography"
+  to = "/portfolio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/portfolio/branch-cafe"
+  to = "/portfolio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/portfolio/flesh-studio"
+  to = "/portfolio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/portfolio/pulsecollection"
+  to = "/portfolio"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/assets/*"
   [headers.values]
@@ -25,6 +72,12 @@
     X-Robots-Tag = "noindex, nofollow"
     X-Frame-Options = "DENY"
     Cache-Control = "no-store"
+
+# Demo trgovina: izmišljeni proizvodi ne smiju u tražilice pod webvizija.com
+[[headers]]
+  for = "/med-maslina/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
 
 [[headers]]
   for = "/galerija/*"

@@ -7,8 +7,7 @@
       :crumbs="[{ name: 'Portfolio', path: '/portfolio' }, { name: project.title, path: `/portfolio/${project.slug}` }]"
     >
       <template #actions>
-        <a v-if="project.url" :href="project.url" target="_blank" rel="noopener" class="btn btn--primary">Posjeti web stranicu <span class="arr">↗</span></a>
-        <span v-else class="demo-note">Projekt nije javno dostupan — demo na zahtjev.</span>
+        <a v-if="project.url" :href="project.url" target="_blank" rel="noopener" class="btn btn--primary">{{ project.urlLabel || 'Posjeti web stranicu' }} <span class="arr">↗</span></a>
         <router-link :to="{ path: '/kontakt', query: { usluga: serviceKey } }" class="btn btn--ghost">Želim sličan projekt</router-link>
       </template>
     </WvPageHero>
@@ -36,8 +35,43 @@
         <dl class="details-meta">
           <div><dt>Kategorija</dt><dd>{{ categoryLabel }}</dd></div>
           <div><dt>Usluge</dt><dd>{{ project.services.join(' · ') }}</dd></div>
-          <div v-if="project.url"><dt>Web</dt><dd><a :href="project.url" target="_blank" rel="noopener">{{ host }} ↗</a></dd></div>
+          <div v-if="project.url && !project.demo"><dt>Web</dt><dd><a :href="project.url" target="_blank" rel="noopener">{{ host }} ↗</a></dd></div>
         </dl>
+      </div>
+    </section>
+
+    <!-- Što sve može (opcionalno) -->
+    <section v-if="project.features" class="section--tight">
+      <div class="container">
+        <h2 class="h3 block-title" v-html="project.featuresTitle || 'Što sve <em>može</em>'"></h2>
+        <div class="features">
+          <div v-for="(g, i) in project.features" :key="g.title" class="feature-card" v-reveal="i * 100">
+            <h3 class="feature-title">{{ g.title }}</h3>
+            <ul>
+              <li v-for="it in g.items" :key="it">{{ it }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galerija ekrana (opcionalno): laptop + mobitel po cjelinama -->
+    <section v-for="g in project.gallery || []" :key="g.title" class="section--tight gallery">
+      <div class="container">
+        <h2 class="h3 block-title">{{ g.title }}</h2>
+        <div class="gallery-grid">
+          <div v-for="(s, i) in g.shots" :key="s.src" class="frame" v-reveal="(i % 2) * 100">
+            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="media frame-screen">
+              <WvImage :image="s" sizes="(max-width: 800px) 100vw, 50vw" position="top center" />
+            </div>
+          </div>
+        </div>
+        <div v-if="g.mobile?.length" class="gallery-phones">
+          <div v-for="(s, i) in g.mobile" :key="s.src" class="phone phone--gallery media" v-reveal="i * 100">
+            <WvImage :image="s" sizes="220px" position="top center" />
+          </div>
+        </div>
       </div>
     </section>
 
@@ -67,13 +101,12 @@ const route = useRoute()
 const index = computed(() => publicProjects.findIndex((p) => p.slug === route.meta.slug))
 const project = computed(() => publicProjects[index.value])
 const next = computed(() => publicProjects[(index.value + 1) % publicProjects.length])
-const host = computed(() => project.value.url?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))
+const host = computed(() => (project.value.url?.startsWith('/') ? 'webvizija.com' + project.value.url : project.value.url)?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))
 const categoryLabel = computed(() => categories.find((c) => c.key === project.value.category)?.label)
 const serviceKey = computed(() => ({ ecommerce: 'shop', webapp: 'webapp' }[project.value.category] || 'website'))
 </script>
 
 <style scoped>
-.demo-note { align-self: center; font-size: 0.85rem; color: var(--text-soft); }
 .shots { padding-bottom: clamp(3rem, 6vw, 5rem); }
 .shots-grid { display: grid; gap: 2rem; align-items: end; }
 .shots-grid.has-mobile { grid-template-columns: 1fr 220px; }
@@ -92,6 +125,20 @@ const serviceKey = computed(() => ({ ecommerce: 'shop', webapp: 'webapp' }[proje
 .details-meta dd { margin-top: 0.3rem; }
 .details-meta a { color: var(--petrol); }
 
+
+.block-title { margin-bottom: 1.6rem; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.feature-card { padding: clamp(1.4rem, 3vw, 2rem); background: var(--white); border: 1px solid var(--line); }
+.feature-title { font-size: 1.05rem; margin-bottom: 1rem; }
+.feature-card ul { display: grid; gap: 0.7rem; padding: 0; list-style: none; }
+.feature-card li { position: relative; padding-left: 1.4rem; color: var(--text-soft); line-height: 1.55; }
+.feature-card li::before { content: '✓'; position: absolute; left: 0; color: var(--petrol); font-weight: 600; }
+
+.gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(1rem, 2.5vw, 2rem); }
+.gallery-grid > .frame:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.gallery-phones { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1rem, 3vw, 2.5rem); margin-top: clamp(1.5rem, 4vw, 3rem); }
+.phone--gallery { width: 200px; aspect-ratio: 390 / 844; }
+
 .next { border-top: 1px solid var(--line); }
 .next-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 2rem; }
 .next-link { display: grid; gap: 0.7rem; justify-items: end; text-decoration: none; text-align: right; }
@@ -100,7 +147,9 @@ const serviceKey = computed(() => ({ ecommerce: 'shop', webapp: 'webapp' }[proje
 
 @media (max-width: 800px) {
   .shots-grid.has-mobile { grid-template-columns: 1fr; }
-  .phone { display: none; }
+  .shots .phone { display: none; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .phone--gallery { width: calc(50% - 0.75rem); max-width: 200px; }
   .details { grid-template-columns: 1fr; }
   .next-link { justify-items: start; text-align: left; }
 }

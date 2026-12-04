@@ -28,7 +28,7 @@
   <!-- Projekti -->
   <section v-if="related.length" class="section">
     <div class="container">
-      <WvSectionHead eyebrow="Iz portfolija" title="Projekti za <em>stvarne klijente</em>">
+      <WvSectionHead eyebrow="Iz portfolija" :title="related.some((p) => p.demo) ? 'Primjer <em>našeg rada</em>' : 'Projekti za <em>stvarne klijente</em>'">
         <template #aside><router-link to="/portfolio" class="link-arrow">Cijeli portfolio <span class="arr">→</span></router-link></template>
       </WvSectionHead>
       <div class="project-grid">

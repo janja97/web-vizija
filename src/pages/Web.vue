@@ -56,17 +56,16 @@ import WvFaq from '../components/WvFaq.vue'
 import WvCtaBand from '../components/WvCtaBand.vue'
 import { webServices } from '../data/services'
 import { fromEur } from '../data/pricing'
-import { images } from '../data/images'
 import { publicProjects, projectBySlug } from '../data/portfolio'
 import { faq } from '../data/faq'
 
 const svc = (slug) => webServices.find((s) => s.slug === slug)
 const care = `Održavanje od ${fromEur('maintenance')}`
 
-// Slika primjera: vlastiti projekt iz portfolija, a za web shop ilustracija (još nema shopa u portfoliju)
+// Slika primjera: vlastiti projekt iz portfolija (za web shop naš demo Med & Maslina)
 const cards = [
-  { slug: 'web-stranice', project: projectBySlug('branch-cafe'), care },
-  { slug: 'web-shopovi', image: images.skincareFlatlay, stock: true, care },
+  { slug: 'web-stranice', project: projectBySlug('tvornica-zabave'), care },
+  { slug: 'web-shopovi', project: projectBySlug('med-maslina'), care },
   { slug: 'web-aplikacije', project: projectBySlug('kartica-vjernosti'), care },
 ].map((c) => ({
   to: `/web/${c.slug}`,

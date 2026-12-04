@@ -1,7 +1,8 @@
 // ═══════════════════════════════════════════════════════════
 // PORTFOLIO
 //
-// projects     → STVARNI radovi za klijente (svaki dobiva vlastitu stranicu /portfolio/<slug>)
+// projects     → STVARNI radovi za klijente (svaki dobiva vlastitu stranicu /portfolio/<slug>);
+//                vlastiti demo projekti imaju demo: true i nikad featured
 // inspiration  → PRIVREMENE ilustrativne fotografije (Pexels) — jasno označene kao "Inspiracija",
 //                nikad kao radovi za klijente. Kad budu gotove vlastite fotografije,
 //                dodajte ih u `projects` (type: 'photo') i obrišite odgovarajuće stavke odavde.
@@ -30,15 +31,61 @@ export const projects = [
     category: 'web',
     title: 'Tvornica Zabave',
     label: 'Web stranica — igraonica i proslave',
-    summary: 'Vesela web stranica igraonice s ponudom, cjenikom proslava i rezervacijom termina.',
+    summary: 'Brza web stranica u Vue 3, prilagođena prvo mobitelu, s QR cjenikom, SEO osnovama i kontaktom jednim dodirom.',
     body: [
-      'Tvornica Zabave je igraonica za dječje rođendane i proslave. Web stranica roditeljima na jednom mjestu predstavlja prostor, ponudu i cjenik proslava.',
-      'Posebna pažnja posvećena je mobilnom prikazu i jednostavnoj rezervaciji termina, jer većina roditelja stranicu otvara na mobitelu.',
+      'Za Tvornicu Zabave napravili smo web stranicu od nule: dizajn u veselim bojama brenda i razvoj u modernom Vue 3 frameworku. Stranica se otvara brzo, jer se svaka podstranica učitava tek kad je posjetitelj otvori, a fotografije tek kad dođu na ekran.',
+      'Stranica je građena prvo za mobitel, jer je roditelji najčešće otvaraju na telefonu. Poziv, WhatsApp poruka i e-mail dostupni su jednim dodirom, a lokacija je prikazana na Google karti.',
+      'Uz glavnu stranicu izradili smo i zaseban cjenik te posebnu QR verziju cjenika, koju gosti otvaraju skeniranjem koda u samom lokalu.',
     ],
-    services: ['Dizajn', 'Razvoj', 'Rezervacija termina'],
+    services: ['Dizajn', 'Razvoj (Vue 3)', 'SEO', 'Responzivnost', 'QR cjenik'],
     url: 'https://tvornica-zabave.com/',
     cover: shot('/img/tvornica-zabave.jpg', 'Tvornica Zabave — naslovnica web stranice igraonice'),
     mobile: shot('/img/mobile/tvornica-zabave.jpg', 'Tvornica Zabave — prikaz web stranice na mobitelu', 189 / 439),
+    featuresTitle: 'Što je stranica <em>dobila</em>',
+    features: [
+      {
+        title: 'Tehnologija i brzina',
+        items: [
+          'Vue 3 + Vite, moderan i lagan kod',
+          'Podstranice se učitavaju tek kad zatrebaju',
+          'Odgođeno učitavanje fotografija (lazy loading)',
+          'Prvi prikaz sadržaja za manje od 1 sekunde',
+        ],
+      },
+      {
+        title: 'SEO',
+        items: [
+          'Meta opis i zaseban naslov za svaku podstranicu',
+          'Opisni alternativni tekst na svim fotografijama',
+          'Jasna struktura naslova (H1, H2)',
+          'Vlastita stranica za nepostojeće adrese (404)',
+        ],
+      },
+      {
+        title: 'Responzivnost i kontakt',
+        items: [
+          'Dizajn prilagođen prvo mobitelu, zatim računalu',
+          'Poziv, WhatsApp i e-mail jednim dodirom',
+          'Google karta i radno vrijeme',
+          'Zaseban cjenik i QR cjenik za lokal',
+        ],
+      },
+    ],
+    gallery: [
+      {
+        title: 'Pogled na stranicu',
+        shots: [
+          shot('/img/portfolio/tvornica-zabave/d-01.jpg', 'Tvornica Zabave — igraonica i čuvanje djece'),
+          shot('/img/portfolio/tvornica-zabave/d-02.jpg', 'Tvornica Zabave — rođendanski paketi s cijenama'),
+          shot('/img/portfolio/tvornica-zabave/d-04.jpg', 'Tvornica Zabave — galerija fotografija prostora'),
+          shot('/img/portfolio/tvornica-zabave/p0.jpg', 'Tvornica Zabave — stranica s cjenikom igraonice'),
+        ],
+        mobile: [
+          shot('/img/portfolio/tvornica-zabave/m-01.jpg', 'Tvornica Zabave — igraonica na mobitelu', 390 / 844),
+          shot('/img/portfolio/tvornica-zabave/m-03.jpg', 'Tvornica Zabave — rođendanski paketi na mobitelu', 390 / 844),
+        ],
+      },
+    ],
     featured: true,
   },
   {
@@ -47,23 +94,138 @@ export const projects = [
     category: 'web',
     title: 'Apartmani Sentić',
     label: 'Web stranica — smještaj u Neumu',
-    summary: 'Web stranica smještaja u Neumu s detaljnim informacijama o kompleksu i svakom apartmanu.',
+    summary: 'Višejezična web stranica smještaja (EN, B/H/S, DE) sa strukturiranim podacima za Google, sitemapom i brzim učitavanjem 60+ fotografija.',
     body: [
-      'Apartmani Sentić nude smještaj u Neumu. Web stranica gostima daje sve informacije o kompleksu i svakom apartmanu posebno, kako bi se lakše odlučili i izravno poslali upit.',
+      'Za Apartmane Sentić izradili smo višejezičnu web stranicu u Vue frameworku, na engleskom, bosanskom/hrvatskom/srpskom i njemačkom jeziku, jer većina gostiju dolazi iz inozemstva. Jezik se mijenja jednim klikom, bez ponovnog učitavanja stranice.',
+      'Najviše smo radili na SEO-u za smještaj: strukturirani podaci tipa LodgingBusiness pomažu Googleu prepoznati da se radi o smještaju, a sitemap.xml i robots.txt olakšavaju indeksiranje. Kad se link podijeli na društvenim mrežama ili u porukama, prikazuje se s naslovom, opisom i fotografijom.',
+      'Stranica ima preko 60 fotografija, a i dalje se brzo otvara, jer se fotografije učitavaju tek kad dođu na ekran. Raspored je stabilan i ne skače dok se stranica učitava.',
     ],
-    services: ['Dizajn', 'Razvoj', 'SEO'],
+    services: ['Dizajn', 'Razvoj (Vue)', 'SEO', 'Višejezičnost', 'Responzivnost'],
     url: 'https://www.apartmani-sentic.com/',
     cover: shot('/img/sentic.webp', 'Apartmani Sentić — naslovnica web stranice smještaja u Neumu'),
     mobile: shot('/img/mobile/sentic.jpg', 'Apartmani Sentić — prikaz web stranice na mobitelu', 189 / 439),
+    featuresTitle: 'Što je stranica <em>dobila</em>',
+    features: [
+      {
+        title: 'SEO',
+        items: [
+          'Strukturirani podaci za smještaj (LodgingBusiness)',
+          'sitemap.xml i robots.txt',
+          'Meta opis, kanonski URL i Open Graph za lijep prikaz pri dijeljenju',
+          'Alternativni tekst na fotografijama',
+        ],
+      },
+      {
+        title: 'Višejezičnost',
+        items: [
+          'Engleski, B/H/S i njemački',
+          'Promjena jezika jednim klikom',
+        ],
+      },
+      {
+        title: 'Brzina i responzivnost',
+        items: [
+          'Odgođeno učitavanje 60+ fotografija',
+          'Stabilan raspored bez skakanja sadržaja',
+          'Mobilni izbornik i prikaz prilagođen svim ekranima',
+          'Zasebne stranice za galeriju i kontakt, Google karta',
+        ],
+      },
+    ],
+    gallery: [
+      {
+        title: 'Pogled na stranicu',
+        shots: [
+          shot('/img/portfolio/apartmani-sentic/d-01.jpg', 'Apartmani Sentić — pogodnosti smještaja'),
+          shot('/img/portfolio/apartmani-sentic/d-03.jpg', 'Apartmani Sentić — pregled apartmana'),
+          shot('/img/portfolio/apartmani-sentic/d-04.jpg', 'Apartmani Sentić — ocjene i recenzije gostiju'),
+          shot('/img/portfolio/apartmani-sentic/d-06.jpg', 'Apartmani Sentić — česta pitanja'),
+        ],
+        mobile: [
+          shot('/img/portfolio/apartmani-sentic/m-01.jpg', 'Apartmani Sentić — pogodnosti na mobitelu', 390 / 844),
+          shot('/img/portfolio/apartmani-sentic/m-04.jpg', 'Apartmani Sentić — apartman na mobitelu', 390 / 844),
+        ],
+      },
+    ],
     featured: true,
   },
+  {
+    slug: 'med-maslina',
+    type: 'web',
+    category: 'ecommerce',
+    title: 'Med & Maslina',
+    label: 'Web shop — demo verzija',
+    summary: 'Cjeloviti web shop s pretragom, košaricom i narudžbom te admin panelom za prihode, narudžbe, proizvode i zalihe.',
+    body: [
+      'Med & Maslina je demo web shop obiteljske proizvodnje meda i maslinovog ulja iz Hercegovine. Napravili smo ga da pokažemo kako izgleda cijela trgovina, od prvog klika kupca do obrade narudžbe u administraciji.',
+      'Kupac pretražuje i filtrira proizvode, dodaje ih u košaricu i naručuje u nekoliko koraka, s plaćanjem pouzećem, karticom ili uplatnicom. Vlasnik u admin panelu vidi prihod, dobit i najprodavanije proizvode, obrađuje narudžbe i vodi zalihe — bez programera.',
+      'Trgovina je prilagođena svim ekranima, od mobitela do velikog monitora, a admin panel je napravljen tako da ga vlasnik koristi sam, bez tehničkog znanja.',
+    ],
+    services: ['Dizajn', 'Razvoj web shopa', 'Košarica i narudžbe', 'Admin panel', 'Zalihe'],
+    url: null,
+    cover: shot('/img/med-maslina/pocetna.jpg', 'Med & Maslina — naslovnica demo web shopa za med i maslinovo ulje'),
+    mobile: shot('/img/med-maslina/m-pocetna.jpg', 'Med & Maslina — naslovnica web shopa na mobitelu', 390 / 844),
+    features: [
+      {
+        title: 'Za kupce',
+        items: [
+          'Pretraga i filteri po kategoriji, cijeni, oznakama, podrijetlu i zalihi',
+          'Sortiranje po cijeni, ocjeni, novosti i nazivu',
+          'Stranica proizvoda s ocjenama, stanjem zalihe i preporukama',
+          'Košarica koja prikazuje koliko još nedostaje do besplatne dostave',
+          'Narudžba u nekoliko koraka: pouzeće, kartica ili uplatnica',
+          'Akcijske cijene, poklon setovi i oznake (Bio, Novo, Najprodavanije)',
+        ],
+      },
+      {
+        title: 'Za vlasnika (admin panel)',
+        items: [
+          'Pregled poslovanja: prihod, bruto dobit, marža i prosječna narudžba uz usporedbu s prethodnim razdobljem',
+          'Grafikon prihoda po mjesecima i udio svake kategorije',
+          'Narudžbe po statusu (nova, u obradi, poslana, isporučena), pretraga, filter po datumu i izvoz u CSV',
+          'Dodavanje i uređivanje proizvoda: cijena, akcija, nabavna cijena, marža, šifra i vidljivost',
+          'Zalihe s upozorenjem na nisko stanje i procjenom koliko će zaliha još trajati',
+          'Brza nabava i povijest kretanja zaliha',
+        ],
+      },
+    ],
+    gallery: [
+      {
+        title: 'Trgovina',
+        shots: [
+          shot('/img/med-maslina/proizvodi.jpg', 'Med & Maslina — popis proizvoda s filterima'),
+          shot('/img/med-maslina/proizvod.jpg', 'Med & Maslina — stranica proizvoda s ocjenama i stanjem zalihe'),
+          shot('/img/med-maslina/kosarica.jpg', 'Med & Maslina — košarica s pragom za besplatnu dostavu'),
+          shot('/img/med-maslina/blagajna.jpg', 'Med & Maslina — blagajna s podacima za dostavu i načinom plaćanja'),
+        ],
+        mobile: [
+          shot('/img/med-maslina/m-proizvodi.jpg', 'Med & Maslina — popis proizvoda na mobitelu', 390 / 844),
+          shot('/img/med-maslina/m-proizvod.jpg', 'Med & Maslina — stranica proizvoda na mobitelu', 390 / 844),
+        ],
+      },
+      {
+        title: 'Administracija',
+        shots: [
+          shot('/img/med-maslina/admin-pregled.jpg', 'Med & Maslina admin — pregled poslovanja s prihodom i grafikonima'),
+          shot('/img/med-maslina/admin-narudzbe.jpg', 'Med & Maslina admin — popis narudžbi po statusu'),
+          shot('/img/med-maslina/admin-proizvodi.jpg', 'Med & Maslina admin — upravljanje proizvodima, cijenama i maržom'),
+          shot('/img/med-maslina/admin-zalihe.jpg', 'Med & Maslina admin — zalihe s procjenom trajanja'),
+        ],
+        mobile: [
+          shot('/img/med-maslina/m-admin-pregled.jpg', 'Med & Maslina admin — pregled poslovanja na mobitelu', 390 / 844),
+        ],
+      },
+    ],
+    demo: true, // vlastiti demo, nije rad za klijenta — ne ide u sekcije 'Projekti za stvarne klijente'
+  },
+
   {
     slug: 'kartica-vjernosti',
     type: 'web',
     category: 'webapp',
     title: 'Kartica vjernosti',
     label: 'Web aplikacija — program vjernosti',
-    summary: 'Web aplikacija u kojoj korisnici preuzimaju digitalnu karticu tvrtke i skupljaju bodove.',
+    summary: 'Web aplikacija s korisničkim računima, digitalnim karticama vjernosti i administracijom više programa.',
     body: [
       'Web aplikacija za programe vjernosti: korisnici se prijavljuju, preuzimaju digitalnu karticu tvrtke i skupljaju bodove pri kupnji.',
       'Tvrtka kroz administraciju može voditi više različitih programa vjernosti i pratiti aktivnost korisnika.',
@@ -79,7 +241,7 @@ export const projects = [
     category: 'webapp',
     title: 'Primavera',
     label: 'Web aplikacija — nekretnine',
-    summary: 'Web aplikacija agencije za nekretnine s ponudom prodaje, najma i novogradnje.',
+    summary: 'Web aplikacija za nekretnine s pretragom i filterima ponude, profilima agenata i obrascem za procjenu.',
     body: [
       'Web aplikacija agencije za nekretnine s preglednom ponudom prodaje, najma i novogradnje, profilima agenata i obrascem za besplatnu procjenu vrijednosti nekretnine.',
     ],
@@ -88,83 +250,71 @@ export const projects = [
     cover: shot('/img/Primavera.webp', 'Primavera — sučelje web aplikacije agencije za nekretnine'),
     coverPosition: 'top left',
   },
-  {
-    slug: 'lounge-bar',
-    type: 'web',
-    category: 'web',
-    title: 'Lounge Bar',
-    label: 'Web stranica — bar',
-    summary: 'Web stranica bara koja predstavlja priču lokala, ponudu i cjenik pića.',
-    body: ['Web stranica bara koja gostima predstavlja priču lokala, ponudu sadržaja i cjenik pića.'],
-    services: ['Dizajn', 'Razvoj'],
-    url: 'https://lounges.netlify.app/',
-    cover: shot('/img/lounge-bar.webp', 'Lounge Bar — naslovnica web stranice bara'),
-    mobile: shot('/img/mobile/lounge-bar.jpg', 'Lounge Bar — prikaz web stranice na mobitelu', 189 / 439),
-  },
-  {
-    slug: 'premium-photography',
-    type: 'web',
-    category: 'web',
-    title: 'Premium Photography',
-    label: 'Web stranica — fotograf',
-    summary: 'Portfolio web stranica fotografa s mogućnošću izravnog kontakta.',
-    body: ['Web stranica na kojoj fotograf predstavlja svoje radove, uz mogućnost izravnog kontakta.'],
-    services: ['Dizajn', 'Razvoj'],
-    url: 'https://premiumphotography.netlify.app/',
-    cover: shot('/img/premium.webp', 'Premium Photography — naslovnica portfolio web stranice fotografa'),
-    mobile: shot('/img/mobile/premium.jpg', 'Premium Photography — prikaz web stranice na mobitelu', 189 / 439),
-  },
-  {
-    slug: 'branch-cafe',
-    type: 'web',
-    category: 'web',
-    title: 'Branch Café',
-    label: 'Web stranica — kafić',
-    summary: 'Web stranica kafića s rezervacijom stolova putem web aplikacije.',
-    body: ['Web stranica kafića s mogućnošću rezervacije stolova putem web aplikacije.'],
-    services: ['Dizajn', 'Razvoj', 'Rezervacije'],
-    url: 'https://branch-cafe.netlify.app/',
-    cover: shot('/img/branch.webp', 'Branch Café — naslovnica web stranice kafića'),
-    mobile: shot('/img/mobile/branch.jpg', 'Branch Café — prikaz web stranice na mobitelu', 189 / 439),
-    featured: true,
-  },
-  {
-    slug: 'pulsecollection',
-    type: 'web',
-    category: 'web',
-    title: 'PulseCollection',
-    label: 'Web stranica — teretana',
-    summary: 'Web stranica teretane s rasporedom treninga te predstavljanjem prostora i trenera.',
-    body: ['Web stranica teretane s pregledom rasporeda treninga te predstavljanjem prostora i trenera kluba.'],
-    services: ['Dizajn', 'Razvoj'],
-    url: null,
-    cover: shot('/img/Plusecollection.webp', 'PulseCollection — naslovnica web stranice teretane'),
-  },
-  {
-    slug: 'flesh-studio',
-    type: 'web',
-    category: 'web',
-    title: 'Flesh Studio',
-    label: 'Web stranica — foto studio',
-    summary: 'Web stranica hrvatskog fotografa za predstavljanje radova.',
-    body: ['Web stranica hrvatskog fotografa za predstavljanje njegovih radova.'],
-    services: ['Dizajn', 'Razvoj'],
-    url: 'https://flesh-studio.netlify.app/',
-    cover: shot('/img/flash.webp', 'Flesh Studio — naslovnica web stranice foto studija'),
-    mobile: shot('/img/mobile/flash.jpg', 'Flesh Studio — prikaz web stranice na mobitelu', 189 / 439),
-  },
+
+
+
+
+
   {
     slug: 'blistav-dom',
     type: 'web',
     category: 'web',
     title: 'Blistav Dom',
     label: 'Web stranica — usluge čišćenja',
-    summary: 'Web stranica usluge čišćenja doma i ureda s upitom za ponudu.',
-    body: ['Web stranica usluge čišćenja doma i ureda, s mogućnošću slanja upita za ponudu izravno preko stranice.'],
-    services: ['Dizajn', 'Razvoj'],
+    summary: 'Lagana web stranica koja se prikazuje za manje od sekunde, s cjelovitim osnovnim SEO-om i obrascem za upit.',
+    body: [
+      'Za servis čišćenja napravili smo laganu i vrlo brzu web stranicu. Cijela naslovnica ima manje od 1 MB i samo jedanaest zahtjeva prema serveru, pa se glavni sadržaj prikazuje za manje od sekunde.',
+      'Stranica ima osnovni SEO na mjestu: naslov i meta opis s ključnim riječima, kanonski URL, Open Graph za prikaz pri dijeljenju, oznaku jezika i alternativni tekst na svim fotografijama.',
+      'Obrazac za rezervaciju termina vodi posjetitelja korak po korak: odabir usluge, vrsta čišćenja pa kontakt podaci. Poziv na besplatnu ponudu ponavlja se kroz cijelu stranicu.',
+    ],
+    services: ['Dizajn', 'Razvoj', 'SEO', 'Obrazac za upit', 'Responzivnost'],
     url: 'https://blistav.netlify.app/',
     cover: shot('/img/dom.webp', 'Blistav Dom — naslovnica web stranice usluge čišćenja'),
     mobile: shot('/img/mobile/dom.jpg', 'Blistav Dom — prikaz web stranice na mobitelu', 189 / 439),
+    featuresTitle: 'Što je stranica <em>dobila</em>',
+    features: [
+      {
+        title: 'Brzina',
+        items: [
+          'Glavni sadržaj prikazan za manje od 1 sekunde',
+          'Manje od 1 MB i samo 11 zahtjeva',
+          'Odgođeno učitavanje svih fotografija',
+          'Stabilan raspored bez skakanja sadržaja',
+        ],
+      },
+      {
+        title: 'SEO',
+        items: [
+          'Naslov i meta opis s ključnim riječima',
+          'Kanonski URL i oznaka jezika',
+          'Open Graph i Twitter kartica za dijeljenje',
+          'Alternativni tekst na svim fotografijama',
+        ],
+      },
+      {
+        title: 'Obrazac i responzivnost',
+        items: [
+          'Obrazac za upit: usluga, vrsta čišćenja, ime, telefon, poruka',
+          'Poziv na besplatnu ponudu kroz cijelu stranicu',
+          'Prikaz prilagođen mobitelu',
+        ],
+      },
+    ],
+    gallery: [
+      {
+        title: 'Pogled na stranicu',
+        shots: [
+          shot('/img/portfolio/blistav-dom/d-01.jpg', 'Blistav Dom — usluge po vrsti prostora'),
+          shot('/img/portfolio/blistav-dom/d-02.jpg', 'Blistav Dom — vrste čišćenja'),
+          shot('/img/portfolio/blistav-dom/d-03.jpg', 'Blistav Dom — zašto odabrati nas'),
+          shot('/img/portfolio/blistav-dom/d-04.jpg', 'Blistav Dom — obrazac za rezervaciju termina'),
+        ],
+        mobile: [
+          shot('/img/portfolio/blistav-dom/m-02.jpg', 'Blistav Dom — usluge na mobitelu', 390 / 844),
+          shot('/img/portfolio/blistav-dom/m-03.jpg', 'Blistav Dom — usluge na mobitelu', 390 / 844),
+        ],
+      },
+    ],
   },
 ]
 

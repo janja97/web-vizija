@@ -22,6 +22,30 @@ export const categories = [
   { key: 'webapp', label: 'Web aplikacije', group: 'web' },
 ]
 
+// Djelatnosti — portfolio grupira projekte po njima, da posjetitelj odmah nađe nešto slično svom poslu
+export const industries = [
+  { key: 'ugostiteljstvo', label: 'Ugostiteljstvo i zabava' },
+  { key: 'smjestaj', label: 'Smještaj i turizam' },
+  { key: 'usluge', label: 'Usluge' },
+  { key: 'trgovina', label: 'Trgovina i web shopovi' },
+  { key: 'aplikacije', label: 'Aplikacije i alati' },
+]
+
+// ── PRIČA PROJEKTA ─────────────────────────────────────────
+// Stranica projekta slaže se ovim redom; dio bez podataka se jednostavno ne prikazuje.
+// Upisujte SAMO stvarne, provjerljive podatke — ništa ne izmišljati.
+//
+//   story:       { client: 'Tko je klijent', problem: 'Što nije radilo prije nas' }
+//   body/services/features: što smo napravili (već postoji)
+//   beforeAfter: { before: shot('/img/portfolio/<slug>/prije.jpg', 'alt'), after: shot('/img/portfolio/<slug>/poslije.jpg', 'alt') }
+//                (obje snimke iste veličine, npr. 1600×1000)
+//   mobile + gallery[].mobile: snimke s mobitela (već postoje)
+//   stats:       [{ value: '97', label: 'PageSpeed ocjena (mobitel)' }, { value: '14 dana', label: 'od dogovora do objave' }]
+//   plan:        { group: 'web', id: 'web-business' } — paket iz src/data/paketi.json, s linkom na cjenik
+//   quote:       { text: '…', name: 'Ime Prezime', role: 'vlasnica, Tvornica Zabave' } — samo uz dopuštenje klijenta
+//   video:       { src: '/video/<slug>.mp4', poster: '/img/…jpg' } — kratki snimak (20–30 s) aplikacije u radu
+// ═══════════════════════════════════════════════════════════
+
 const shot = (src, alt, ratio = 16 / 10) => ({ provider: 'local', src, alt, ratio, stock: false })
 
 export const projects = [
@@ -38,6 +62,13 @@ export const projects = [
       'Uz glavnu stranicu izradili smo i zaseban cjenik te posebnu QR verziju cjenika, koju gosti otvaraju skeniranjem koda u samom lokalu.',
     ],
     services: ['Dizajn', 'Razvoj (Vue 3)', 'SEO', 'Responzivnost', 'QR cjenik'],
+    industry: 'ugostiteljstvo',
+    story: null,
+    beforeAfter: null,
+    stats: [],
+    plan: null,
+    quote: null,
+    video: null,
     url: 'https://tvornica-zabave.com/',
     cover: shot('/img/tvornica-zabave.jpg', 'Tvornica Zabave — naslovnica web stranice igraonice'),
     mobile: shot('/img/mobile/tvornica-zabave.jpg', 'Tvornica Zabave — prikaz web stranice na mobitelu', 189 / 439),
@@ -101,6 +132,13 @@ export const projects = [
       'Stranica ima preko 60 fotografija, a i dalje se brzo otvara, jer se fotografije učitavaju tek kad dođu na ekran. Raspored je stabilan i ne skače dok se stranica učitava.',
     ],
     services: ['Dizajn', 'Razvoj (Vue)', 'SEO', 'Višejezičnost', 'Responzivnost'],
+    industry: 'smjestaj',
+    story: null,
+    beforeAfter: null,
+    stats: [],
+    plan: null,
+    quote: null,
+    video: null,
     url: 'https://www.apartmani-sentic.com/',
     cover: shot('/img/sentic.webp', 'Apartmani Sentić — naslovnica web stranice smještaja u Neumu'),
     mobile: shot('/img/mobile/sentic.jpg', 'Apartmani Sentić — prikaz web stranice na mobitelu', 189 / 439),
@@ -162,6 +200,13 @@ export const projects = [
       'Trgovina je prilagođena svim ekranima, od mobitela do velikog monitora, a admin panel je napravljen tako da ga vlasnik koristi sam, bez tehničkog znanja.',
     ],
     services: ['Dizajn', 'Razvoj web shopa', 'Košarica i narudžbe', 'Admin panel', 'Zalihe'],
+    industry: 'trgovina',
+    story: null,
+    beforeAfter: null,
+    stats: [],
+    plan: null,
+    quote: null,
+    video: null,
     url: null,
     cover: shot('/img/med-maslina/pocetna.jpg', 'Med & Maslina — naslovnica demo web shopa za med i maslinovo ulje'),
     mobile: shot('/img/med-maslina/m-pocetna.jpg', 'Med & Maslina — naslovnica web shopa na mobitelu', 390 / 844),
@@ -231,8 +276,31 @@ export const projects = [
       'Tvrtka kroz administraciju može voditi više različitih programa vjernosti i pratiti aktivnost korisnika.',
     ],
     services: ['UX dizajn', 'Razvoj web aplikacije', 'Korisnički računi'],
+    industry: 'aplikacije',
+    story: null,
+    beforeAfter: null,
+    stats: [],
+    plan: null,
+    quote: null,
+    video: null,
+    interactiveDemo: 'loyalty', // interaktivni demo (skupljanje pečata) na stranici projekta
     url: null,
     cover: shot('/img/kartica-vijernosti.webp', 'Kartica vjernosti — sučelje web aplikacije za program vjernosti'),
+    gallery: [
+      {
+        title: 'Pogled na aplikaciju',
+        shots: [
+          shot('/img/portfolio/kartica-vjernosti/d-01.jpg', 'LoyalFlow — naslovnica s digitalnom karticom vjernosti'),
+          shot('/img/portfolio/kartica-vjernosti/d-02.jpg', 'LoyalFlow — kako radi, od registracije do prve nagrade u četiri koraka'),
+          shot('/img/portfolio/kartica-vjernosti/d-03.jpg', 'LoyalFlow — nadzorna ploča s kupcima, karticama, posjetama i nagradama'),
+          shot('/img/portfolio/kartica-vjernosti/d-04.jpg', 'LoyalFlow — značajke: pravila bodovanja, QR skeniranje, rođendanske nagrade, promo kodovi'),
+        ],
+        mobile: [
+          shot('/img/portfolio/kartica-vjernosti/m-01.jpg', 'LoyalFlow — naslovnica na mobitelu', 390 / 844),
+          shot('/img/portfolio/kartica-vjernosti/m-02.jpg', 'LoyalFlow — kako radi, na mobitelu', 390 / 844),
+        ],
+      },
+    ],
     featured: true,
   },
   {
@@ -246,6 +314,13 @@ export const projects = [
       'Web aplikacija agencije za nekretnine s preglednom ponudom prodaje, najma i novogradnje, profilima agenata i obrascem za besplatnu procjenu vrijednosti nekretnine.',
     ],
     services: ['Dizajn', 'Razvoj web aplikacije', 'Pretraga i filteri'],
+    industry: 'usluge',
+    story: null,
+    beforeAfter: null,
+    stats: [],
+    plan: null,
+    quote: null,
+    video: null,
     url: null,
     cover: shot('/img/Primavera.webp', 'Primavera — sučelje web aplikacije agencije za nekretnine'),
     coverPosition: 'top left',
@@ -268,6 +343,13 @@ export const projects = [
       'Obrazac za rezervaciju termina vodi posjetitelja korak po korak: odabir usluge, vrsta čišćenja pa kontakt podaci. Poziv na besplatnu ponudu ponavlja se kroz cijelu stranicu.',
     ],
     services: ['Dizajn', 'Razvoj', 'SEO', 'Obrazac za upit', 'Responzivnost'],
+    industry: 'usluge',
+    story: null,
+    beforeAfter: null,
+    stats: [],
+    plan: null,
+    quote: null,
+    video: null,
     url: 'https://blistav.netlify.app/',
     cover: shot('/img/dom.webp', 'Blistav Dom — naslovnica web stranice usluge čišćenja'),
     mobile: shot('/img/mobile/dom.jpg', 'Blistav Dom — prikaz web stranice na mobitelu', 189 / 439),

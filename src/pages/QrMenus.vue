@@ -83,6 +83,51 @@
     </div>
   </section>
 
+  <!-- Svi primjeri kao QR kodovi: skenirajte i isprobajte na svom mobitelu -->
+  <section class="section scan" aria-labelledby="qr-scan">
+    <div class="container">
+      <WvSectionHead
+        eyebrow="Skenirajte"
+        title="Isprobajte na <em>svom mobitelu</em>"
+        lead="Uperite kameru mobitela u bilo koji kod — cjenik se otvara kao što bi se otvorio gostu za stolom."
+      />
+      <p class="scan-touch small muted">Već ste na mobitelu? Samo dodirnite primjer.</p>
+      <ul class="scan-grid" role="list">
+        <li v-for="m in demoMenus" :key="m.slug">
+          <a :href="`/meni/${m.slug}`" target="_blank" rel="noopener" class="scan-card">
+            <img v-if="qr[m.slug]" :src="qr[m.slug]" :alt="`QR kod — ${m.content.title}`" width="140" height="140" loading="lazy" />
+            <span v-else class="scan-ph" aria-hidden="true"></span>
+            <span class="scan-name">{{ m.content.title }}</span>
+            <span class="scan-theme small muted">{{ themeOf(m.theme).name }} · otvori ↗</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Video: promjena cijene u adminu → odmah na mobitelu gosta (prikazuje se kad se doda u src/data/qrShowcase.js) -->
+  <section v-if="qrVideo" class="section bg-white">
+    <div class="container">
+      <WvSectionHead eyebrow="Uživo" title="Promijenite cijenu — gost je vidi <em>odmah.</em>" />
+      <video class="qr-video" :src="qrVideo.src" :poster="qrVideo.poster" muted loop playsinline controls preload="none"></video>
+    </div>
+  </section>
+
+  <!-- Fotografije pravih stalaka i naljepnica (prikazuje se kad se dodaju u src/data/qrShowcase.js) -->
+  <section v-if="qrPhotos.length" class="section">
+    <div class="container">
+      <WvSectionHead eyebrow="Kod naših klijenata" title="QR cjenici <em>na stolovima</em>" />
+      <div class="qr-photos">
+        <figure v-for="p in qrPhotos" :key="p.src" class="qr-photo" v-reveal>
+          <div class="media" :style="{ aspectRatio: p.ratio || 4 / 5 }">
+            <WvImage :image="{ provider: 'local', ...p }" sizes="(max-width: 700px) 100vw, 33vw" />
+          </div>
+          <figcaption v-if="p.caption" class="small muted">{{ p.caption }}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- Prednosti -->
   <section class="section">
     <div class="container">
@@ -136,7 +181,9 @@ import WvFaq from '../components/WvFaq.vue'
 import WvPricing from '../components/WvPricing.vue'
 import { pricing, notes } from '../data/pricing'
 import WvCtaBand from '../components/WvCtaBand.vue'
+import WvImage from '../components/WvImage.vue'
 import { demoMenus } from '../data/demoMenus'
+import { qrPhotos, qrVideo } from '../data/qrShowcase'
 import { themeOf } from '../menus/themes'
 import { menuUrl } from '../menus/menuUtils'
 import { faq } from '../data/faq'
@@ -153,7 +200,11 @@ async function makeQr(slug) {
   const QRCode = (await import('qrcode')).default
   qr[slug] = await QRCode.toDataURL(menuUrl(slug), { margin: 1, width: 280, color: { dark: '#123D37', light: '#ffffff' } })
 }
-onMounted(() => makeQr(active.value))
+// prvo aktivni primjer, zatim kodovi za mrežu svih primjera
+onMounted(async () => {
+  await makeQr(active.value)
+  for (const m of demoMenus) await makeQr(m.slug)
+})
 watch(active, makeQr)
 
 // ── Automatsko polagano skrolanje cjenika u okviru mobitela ──
@@ -308,4 +359,26 @@ const steps = [
   .demo-open { display: flex; width: 100%; }
   .benefits, .steps { grid-template-columns: 1fr; }
 }
+/* Mreža QR kodova svih primjera */
+.scan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 0; list-style: none; }
+.scan-card {
+  display: grid; justify-items: center; gap: 0.5rem; height: 100%; padding: 1.4rem 1rem; text-align: center;
+  text-decoration: none; color: var(--text); background: var(--white); border: 1px solid var(--line);
+  transition: border-color var(--t-fast), transform var(--t-fast);
+}
+.scan-card:hover { border-color: var(--petrol); transform: translateY(-2px); }
+.scan-card img, .scan-ph { width: 140px; height: 140px; }
+.scan-ph { background: var(--sand-soft); }
+.scan-name { font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.2; }
+.scan-touch { display: none; margin: -1rem 0 1.5rem; }
+.qr-video { display: block; width: 100%; max-height: 80vh; background: var(--charcoal); }
+.qr-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.qr-photo figcaption { margin-top: 0.6rem; }
+@media (max-width: 900px) { .scan-grid, .qr-photos { grid-template-columns: repeat(2, 1fr); } }
+/* Na dodirnim ekranima skeniranje vlastitog ekrana nema smisla: manji kodovi, poruka da se dodirne */
+@media (hover: none) and (max-width: 700px) {
+  .scan-touch { display: block; }
+  .scan-card img, .scan-ph { width: 88px; height: 88px; }
+}
+@media (max-width: 480px) { .qr-photos { grid-template-columns: 1fr; } }
 </style>

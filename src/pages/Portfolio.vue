@@ -26,9 +26,13 @@
           <h2 id="pf-projects" class="h3">Klijentski projekti</h2>
           <p class="muted small">Stvarni radovi za naše klijente — kliknite za detalje projekta.</p>
         </div>
-        <TransitionGroup name="fade" tag="div" class="project-grid">
-          <WvProjectCard v-for="p in visibleProjects" :key="p.slug" :project="p" />
-        </TransitionGroup>
+        <!-- Grupirano po djelatnosti, da posjetitelj odmah nađe nešto slično svom poslu -->
+        <div v-for="g in groupedProjects" :key="g.key" class="industry">
+          <h3 class="industry-title">{{ g.label }} <span class="count">{{ g.items.length }}</span></h3>
+          <div class="project-grid">
+            <WvProjectCard v-for="p in g.items" :key="p.slug" :project="p" />
+          </div>
+        </div>
       </section>
 
       <!-- Inspiracija (privremene fotografije) -->
@@ -55,7 +59,7 @@ import WvPageHero from '../components/WvPageHero.vue'
 import WvProjectCard from '../components/WvProjectCard.vue'
 import WvGallery from '../components/WvGallery.vue'
 import WvCtaBand from '../components/WvCtaBand.vue'
-import { categories, publicProjects, inspiration } from '../data/portfolio'
+import { categories, industries, publicProjects, inspiration } from '../data/portfolio'
 
 const route = useRoute()
 const router = useRouter()
@@ -71,6 +75,10 @@ const filters = [
 
 const visibleProjects = computed(() =>
   active.value === 'all' ? publicProjects : publicProjects.filter((p) => p.category === active.value))
+const groupedProjects = computed(() =>
+  industries
+    .map((ind) => ({ ...ind, items: visibleProjects.value.filter((p) => p.industry === ind.key) }))
+    .filter((g) => g.items.length))
 const visibleInspiration = computed(() =>
   (active.value === 'all' ? inspiration : inspiration.filter((i) => i.category === active.value)).map((i) => ({ image: i.image })))
 
@@ -95,9 +103,8 @@ onMounted(() => {
 .block-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 2rem; padding-bottom: 1.2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--line-strong); }
 .block-head p { max-width: 36rem; }
 .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 3rem); }
-.fade-enter-active, .fade-leave-active { transition: opacity 0.35s var(--ease); }
-.fade-enter-from, .fade-leave-to { opacity: 0; }
-.fade-leave-active { position: absolute; visibility: hidden; }
+.industry + .industry { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.industry-title { margin-bottom: 1.4rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--petrol); }
 @media (max-width: 760px) {
   .project-grid { grid-template-columns: 1fr; }
   /* mobitel: traka preko cijele širine ekrana, da sa strane ne proviruje sadržaj */

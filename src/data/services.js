@@ -118,6 +118,13 @@ export const webServices = [
       { title: 'Nadzorne ploče', text: 'Pregled prodaje, statistike i poslovnih podataka na jednom ekranu.' },
       { title: 'Integracije', text: 'Povezivanje s postojećim sustavima, plaćanjima i vanjskim servisima.' },
     ],
+    // Shema „problem → rješenje” i interaktivni demoi (kartica vjernosti, rezervacije)
+    problemSolution: [
+      { problem: 'Papirnate kartice vjernosti se gube i zaboravljaju kod kuće', solution: 'Digitalna kartica u mobitelu — gost je uvijek ima uz sebe' },
+      { problem: 'Termini se dogovaraju samo telefonom, i to dok radite', solution: 'Online kalendar: gost sam bira slobodan termin, 0–24' },
+      { problem: 'Podaci o prodaji razbacani po bilježnicama i Excel tablicama', solution: 'Nadzorna ploča s brojkama na jednom ekranu' },
+    ],
+    demos: true,
   },
 ]
 

@@ -29,14 +29,47 @@ function renderHead(seo) {
   ].filter(Boolean).join('\n  ')
 }
 
-const template = readFileSync('dist/index.html', 'utf-8')
+// Glavni CSS ugrađuje se izravno u HTML (<style>) — bez zahtjeva koji blokira renderiranje (bolji FCP/LCP).
+const template = readFileSync('dist/index.html', 'utf-8').replace(
+  /<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/,
+  (_, href) => `<style>${readFileSync(`dist${href}`, 'utf-8').replace(/<\/style/gi, '<\\/style')}</style>`,
+)
+
+// Preload za LCP sliku (prva slika s fetchpriority="high"), da preglednik krene po nju odmah iz <head>
+function lcpPreload(appHtml) {
+  const img = appHtml.match(/<img\b[^>]*\bfetchpriority="high"[^>]*>/)?.[0]
+  if (!img) return ''
+  const attr = (name) => img.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1]
+  const srcset = attr('srcset')
+  return srcset
+    ? `<link rel="preload" as="image" imagesrcset="${srcset}" imagesizes="${attr('sizes') || '100vw'}" fetchpriority="high" />`
+    : `<link rel="preload" as="image" href="${attr('src')}" fetchpriority="high" />`
+}
+
+// Lijeno učitane stranice: iz SSR manifesta (vite build --ssrManifest) za svaku stranicu
+// dodajemo modulepreload za njen JS i ugrađujemo njen CSS (inače bi se pojavio tek nakon učitavanja JS-a).
+const ssrManifest = JSON.parse(readFileSync('dist/.vite/ssr-manifest.json', 'utf-8'))
+const inTemplate = (f) => template.includes(`"${f}"`)
+const cssCache = new Map()
+const readCss = (f) => cssCache.get(f) ?? cssCache.set(f, readFileSync(`dist${f}`, 'utf-8')).get(f)
+
+function pageAssets(modules) {
+  const files = new Set(modules.flatMap((id) => ssrManifest[id] || []))
+  const js = [...files].filter((f) => f.endsWith('.js') && !inTemplate(f))
+  const css = [...files].filter((f) => f.endsWith('.css') && !f.includes('/assets/index-'))
+  return [
+    css.length && `<style>${css.map(readCss).join('').replace(/<\/style/gi, '<\\/style')}</style>`,
+    ...js.map((f) => `<link rel="modulepreload" crossorigin href="${f}" />`),
+  ].filter(Boolean).join('\n  ')
+}
 
 for (const { path, file } of prerenderRoutes) {
   const seo = pageSeo(path)
-  const appHtml = await render(path)
+  const { html: appHtml, modules } = await render(path)
   const html = template
     .replace('<html lang="hr">', `<html lang="${seo.lang}">`)
-    .replace('<!--seo-head-->', () => renderHead(seo))
+    .replace('<!--seo-head-->', () => [lcpPreload(appHtml), renderHead(seo)].filter(Boolean).join('\n  '))
+    .replace('</head>', () => `  ${pageAssets(modules)}\n</head>`)
     .replace('<div id="app"></div>', () => `<div id="app">${appHtml}</div>`)
   mkdirSync(dirname(`dist/${file}`), { recursive: true })
   writeFileSync(`dist/${file}`, html)
@@ -81,3 +114,4 @@ writeFileSync('dist/_redirects', `${[...appRules, ...rules].join('\n')}\n`)
 console.log(`prerender: _redirects (${rules.length} pravila)`)
 
 rmSync('dist-ssr', { recursive: true, force: true })
+rmSync('dist/.vite', { recursive: true, force: true }) // SSR manifest služi samo prerenderu

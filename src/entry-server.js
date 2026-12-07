@@ -15,5 +15,8 @@ export async function render(path) {
   const { app, router } = createWebVizijaApp(createMemoryHistory())
   await router.push(path)
   await router.isReady()
-  return renderToString(app)
+  // ctx.modules: izvorni moduli korišteni pri renderu (puni ih @vitejs/plugin-vue) → za modulepreload i CSS stranice
+  const ctx = {}
+  const html = await renderToString(app, ctx)
+  return { html, modules: [...(ctx.modules || [])] }
 }

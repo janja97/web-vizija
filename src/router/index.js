@@ -1,21 +1,24 @@
 import { createRouter } from 'vue-router'
 import Home from '../pages/Home.vue'
-import Photography from '../pages/Photography.vue'
-import PhotographyCategory from '../pages/PhotographyCategory.vue'
-import Web from '../pages/Web.vue'
-import WebService from '../pages/WebService.vue'
-import Management from '../pages/Management.vue'
-import Pricing from '../pages/Pricing.vue'
-import Portfolio from '../pages/Portfolio.vue'
-import PortfolioProject from '../pages/PortfolioProject.vue'
-import About from '../pages/About.vue'
-import Contact from '../pages/Contact.vue'
-import Privacy from '../pages/Privacy.vue'
-import LocalLandingPage from '../pages/LocalLandingPage.vue'
-import NotFound from '../pages/NotFound.vue'
 import { markets } from '../data/markets'
 import { photoCategories, webServices } from '../data/services'
 import { publicProjects } from '../data/portfolio'
+
+// Stranice se učitavaju lijeno (manji početni JS). Prerender dodaje modulepreload i CSS
+// za stranicu koja se prikazuje, pa nema čekanja ni treperenja pri hidrataciji.
+const Photography = () => import('../pages/Photography.vue')
+const PhotographyCategory = () => import('../pages/PhotographyCategory.vue')
+const Web = () => import('../pages/Web.vue')
+const WebService = () => import('../pages/WebService.vue')
+const Management = () => import('../pages/Management.vue')
+const Pricing = () => import('../pages/Pricing.vue')
+const Portfolio = () => import('../pages/Portfolio.vue')
+const PortfolioProject = () => import('../pages/PortfolioProject.vue')
+const About = () => import('../pages/About.vue')
+const Contact = () => import('../pages/Contact.vue')
+const Privacy = () => import('../pages/Privacy.vue')
+const LocalLandingPage = () => import('../pages/LocalLandingPage.vue')
+const NotFound = () => import('../pages/NotFound.vue')
 
 // Statične rute (bez dinamičkih parametara) — svaka se prerenderira u vlastiti HTML.
 const routes = [

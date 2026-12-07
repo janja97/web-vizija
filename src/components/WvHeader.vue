@@ -69,7 +69,7 @@ watch(() => route.fullPath, () => { open.value = false })
 watch(open, (v) => { document.documentElement.style.overflow = v ? 'hidden' : '' })
 
 onMounted(() => {
-  onScroll()
+  requestAnimationFrame(onScroll) // nakon hidratacije, bez prisilnog ponovnog proračuna layouta
   window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('keydown', onKey)
 })

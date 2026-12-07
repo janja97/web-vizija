@@ -7,7 +7,7 @@
     :width="width"
     :height="height"
     :loading="eager ? 'eager' : 'lazy'"
-    :fetchpriority="eager ? 'high' : undefined"
+    :fetchpriority="eager && !lowPriority ? 'high' : undefined"
     decoding="async"
     :style="position ? { objectPosition: position } : undefined"
   />
@@ -22,6 +22,8 @@ const props = defineProps({
   image: { type: Object, required: true },
   sizes: { type: String, default: '100vw' },
   eager: { type: Boolean, default: false },
+  // fetchpriority="high" ima smisla samo za jednu (LCP) sliku po stranici; low-priority ga isključuje
+  lowPriority: { type: Boolean, default: false },
   alt: { type: String, default: undefined },
   position: { type: String, default: undefined },
   fallbackWidth: { type: Number, default: 1200 },

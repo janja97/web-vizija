@@ -57,6 +57,12 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Lokalni fontovi (public/fonts) — ne mijenjaju se, dugo keširanje
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 # Osnovna sigurnosna zaglavlja za cijelu stranicu
 [[headers]]
   for = "/*"

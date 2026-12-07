@@ -1,6 +1,6 @@
 // Pomoćne funkcije za responzivne slike iz registra (src/data/images.js)
 
-const DEFAULT_WIDTHS = [480, 800, 1200, 1600, 2000]
+const DEFAULT_WIDTHS = [400, 600, 800, 1200, 1600, 2000]
 
 export function imageUrl(image, width = 1200) {
   if (!image) return ''

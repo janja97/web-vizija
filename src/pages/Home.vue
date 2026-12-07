@@ -17,13 +17,13 @@
 
       <div class="hero-collage">
         <div class="collage-main media">
-          <WvImage :image="images.perfumeSand" eager sizes="(max-width: 900px) 70vw, 34vw" />
+          <WvImage :image="images.perfumeSand" eager sizes="(max-width: 900px) min(62vw, 350px), 34vw" />
         </div>
         <div class="collage-top media">
-          <WvImage :image="images.fineDiningPour" eager sizes="(max-width: 900px) 40vw, 18vw" />
+          <WvImage :image="images.fineDiningPour" eager low-priority sizes="(max-width: 900px) min(32vw, 180px), 18vw" />
         </div>
         <div class="collage-bottom media">
-          <WvImage :image="images.goldPendant" sizes="(max-width: 900px) 45vw, 20vw" />
+          <WvImage :image="images.goldPendant" sizes="(max-width: 900px) min(40vw, 230px), 20vw" />
         </div>
         <p class="collage-caption">We create. We capture. We grow.</p>
       </div>

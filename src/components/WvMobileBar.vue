@@ -28,7 +28,7 @@ function onScroll() { scrolled.value = window.scrollY > window.innerHeight * 0.6
 function track(action) { window.gtag?.('event', 'mobile_bar_click', { action }) }
 
 onMounted(() => {
-  onScroll()
+  requestAnimationFrame(onScroll) // nakon hidratacije, bez prisilnog ponovnog proračuna layouta
   window.addEventListener('scroll', onScroll, { passive: true })
   // prati otvaranje mobilnog izbornika preko atributa aria-expanded na gumbu izbornika
   const toggle = document.querySelector('.nav-toggle')

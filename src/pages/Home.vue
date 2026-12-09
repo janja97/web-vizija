@@ -107,13 +107,12 @@ const services = [
   {
     to: '/fotografija',
     title: 'Fotografija',
-    text: 'Fotografije proizvoda za web shop i kataloge, fotografija hrane za restorane i tematska studijska fotografiranja.',
-    price: `od ${fromEur('studio')}`,
+    text: 'Fotografije proizvoda za web shop i kataloge te fotografija hrane za restorane, kafiće i QR cjenike.',
+    price: `od ${fromEur('product')}`,
     image: images.serumAmber,
     subs: [
       { to: '/fotografija/product', label: 'Proizvodi' },
       { to: '/fotografija/food', label: 'Hrana' },
-      { to: '/fotografija/studio', label: 'Tematska fotografiranja' },
     ],
   },
   {

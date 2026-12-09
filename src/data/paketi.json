@@ -113,46 +113,6 @@
       }
     ]
   },
-  "studio": {
-    "title": "Tematska studijska fotografiranja",
-    "serviceKey": "studio",
-    "plans": [
-      {
-        "id": "mini",
-        "name": "Mini",
-        "price": 35,
-        "summary": "Kratka uspomena ili čestitka.",
-        "features": [
-          "20 minuta",
-          "8 obrađenih fotografija",
-          "Online galerija"
-        ]
-      },
-      {
-        "id": "classic",
-        "name": "Classic",
-        "price": 55,
-        "recommended": true,
-        "summary": "Najtraženiji termin za obitelji i djecu.",
-        "features": [
-          "30 minuta",
-          "15 obrađenih fotografija",
-          "Sami birate fotografije"
-        ]
-      },
-      {
-        "id": "premium",
-        "name": "Premium",
-        "price": 75,
-        "summary": "Više kadrova i dvije scene.",
-        "features": [
-          "45 minuta",
-          "25 obrađenih fotografija",
-          "Dvije scene"
-        ]
-      }
-    ]
-  },
   "web": {
     "title": "Izrada web stranica",
     "serviceKey": "website",
@@ -319,8 +279,8 @@
     "plans": [
       {
         "id": "qr-start",
-        "name": "QR Start",
-        "price": 69,
+        "name": "Samo cjenik",
+        "price": 59,
         "monthly": 5,
         "summary": "Za kafiće i manje lokale.",
         "features": [
@@ -331,26 +291,27 @@
       },
       {
         "id": "qr-pro",
-        "name": "QR Pro",
-        "price": 119,
+        "name": "Cjenik na 3 jezika",
+        "price": 99,
         "monthly": 8,
         "recommended": true,
-        "summary": "Za restorane.",
+        "summary": "Za lokale s gostima iz inozemstva.",
         "features": [
           "Do 150 stavki",
-          "Do 3 jezika",
-          "Fotografije jela"
+          "3 jezika (npr. hrvatski, engleski, njemački)",
+          "Gost bira jezik jednim dodirom",
+          "QR kod za print"
         ]
       },
       {
         "id": "qr-foto",
-        "name": "QR + Foto",
-        "price": 179,
+        "name": "3 jezika + slike",
+        "price": 149,
         "monthly": 8,
-        "summary": "Cjenik i fotografije jela.",
+        "summary": "Cjenik na 3 jezika i fotografije jela.",
         "features": [
-          "Sve iz paketa QR Pro",
-          "Fotografiranje 5 jela"
+          "Sve iz paketa Cjenik na 3 jezika",
+          "Fotografiranje 5 jela ili pića"
         ]
       }
     ]
@@ -385,7 +346,7 @@
       {
         "id": "paket-restoran",
         "name": "Paket Restoran",
-        "price": 560,
+        "price": 549,
         "serviceKey": "food",
         "parts": [
           {
@@ -404,7 +365,7 @@
         "summary": "Sve za restoran na jednom mjestu.",
         "features": [
           "Fotografija hrane — do 15 jela + ambijent",
-          "QR cjenik (QR Start)",
+          "QR cjenik (Samo cjenik)",
           "Start Website — do 5 stranica"
         ]
       }
@@ -419,7 +380,7 @@
     "photo": "Rok isporuke: 5 radnih dana. Veće količine, styling i zahtjevniji proizvodi (nakit, staklo) — individualna ponuda.",
     "web": "Fiskalizacija, ERP i posebne integracije — po dogovoru.",
     "maintenance": "Godišnje plaćanje: 10 mjeseci umjesto 12. Dodatni rad 30 € (≈ 59 KM) po satu.",
-    "qr": "Izmjene cijena i artikala uključene u mjesečnu naknadu.",
+    "qr": "Izmjene cijena i artikala uključene u mjesečnu naknadu. Veći cjenici, više jezika ili više fotografija — po dogovoru.",
     "bundles": "Redovna cijena je zbroj pojedinačnih paketa."
   }
 }

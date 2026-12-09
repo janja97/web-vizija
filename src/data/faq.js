@@ -7,7 +7,7 @@ export const faq = {
   general: [
     {
       q: 'Koje usluge nudi Web Vizija?',
-      a: 'Web Vizija je kreativni digitalni studio iz Mostara. Najviše se bavimo fotografiranjem proizvoda i izradom web stranica, a radimo i fotografiju hrane, tematska studijska fotografiranja, web shopove, web aplikacije te održavanje web stranica i vođenje web shopova.',
+      a: 'Web Vizija je kreativni digitalni studio iz Mostara. Najviše se bavimo fotografiranjem proizvoda i izradom web stranica, a radimo i fotografiju hrane, QR cjenike, web shopove, web aplikacije te održavanje web stranica i vođenje web shopova.',
     },
     {
       q: 'Koliko košta fotografiranje proizvoda i izrada web stranice u Mostaru?',
@@ -34,11 +34,11 @@ export const faq = {
     },
     {
       q: 'Gdje se održava fotografiranje?',
-      a: 'Proizvode i tematska fotografiranja radimo u studiju u Mostaru. Fotografiranje hrane i ambijenta u pravilu se održava u vašem restoranu ili kafiću, kako bi fotografije prenijele stvarnu atmosferu objekta.',
+      a: 'Proizvode fotografiramo u studiju u Mostaru. Fotografiranje hrane i ambijenta u pravilu se održava u vašem restoranu ili kafiću, kako bi fotografije prenijele stvarnu atmosferu objekta.',
     },
     {
       q: 'Koliko traje isporuka fotografija?',
-      a: 'Obrađene fotografije isporučujemo u roku od 5 radnih dana. Za tematska studijska fotografiranja isporuka je obično brža.',
+      a: 'Obrađene fotografije isporučujemo u roku od 5 radnih dana.',
     },
     {
       q: 'U kojem formatu dobivam fotografije?',
@@ -110,7 +110,7 @@ export const faq = {
     },
     {
       q: 'Koliko košta izrada QR cjenika?',
-      a: `QR Start košta ${eur(P('qr', 'qr-start'))} jednokratno + ${eurKm(P('qr', 'qr-start').monthly)} mjesečno (do 60 stavki), QR Pro ${eur(P('qr', 'qr-pro'))} + ${eurKm(P('qr', 'qr-pro').monthly)} mjesečno (do 150 stavki, do 3 jezika), a QR + Foto ${eur(P('qr', 'qr-foto'))} + ${eurKm(P('qr', 'qr-foto').monthly)} mjesečno uključuje i fotografiranje 5 jela. Pošaljite nam postojeći cjenik i ponudu dobivate u roku od jednog radnog dana.`,
+      a: `Samo cjenik košta ${eur(P('qr', 'qr-start'))} jednokratno + ${eurKm(P('qr', 'qr-start').monthly)} mjesečno (do 60 stavki, 1 jezik), Cjenik na 3 jezika ${eur(P('qr', 'qr-pro'))} + ${eurKm(P('qr', 'qr-pro').monthly)} mjesečno (do 150 stavki), a 3 jezika + slike ${eur(P('qr', 'qr-foto'))} + ${eurKm(P('qr', 'qr-foto').monthly)} mjesečno uključuje i fotografiranje 5 jela ili pića. Veći cjenici i posebne želje — po dogovoru. Pošaljite nam postojeći cjenik i ponudu dobivate u roku od jednog radnog dana.`,
     },
     {
       q: 'Možete li fotografirati naša jela i pića za cjenik?',

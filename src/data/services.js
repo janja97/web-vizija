@@ -48,25 +48,7 @@ export const photoCategories = [
       { title: 'Ambijent i atmosfera', text: 'Interijer, terasa i trenuci s osobljem koji pričaju priču vašeg objekta.' },
       { title: 'Styling hrane', text: 'Pomoć pri slaganju tanjura, odabiru posuđa i rekvizita za dosljedan stil.' },
     ],
-  },
-  {
-    slug: 'studio',
-    serviceKey: 'studio',
-    name: 'Tematska studijska fotografiranja',
-    short: 'Studio Sessions',
-    teaser: 'Tematska fotografiranja za Božić, Uskrs, rođendane i posebne prigode.',
-    heroTitle: 'Tematska fotografiranja za <em>posebne prigode</em>',
-    intro: 'Božić, Uskrs, rođendani i sezonske priče — pripremamo tematsku scenografiju u studiju, a vi dolazite po uspomene koje ćete rado pokazati. Kratki termini, opuštena atmosfera i obrađene digitalne fotografije spremne za čestitke i društvene mreže.',
-    image: images.christmasTree,
-    gallery: ['christmasBaubles', 'easterTable', 'birthdayStudio', 'christmasTree', 'easterNest', 'birthdayMoody', 'easterPastel'],
-    idealFor: ['Obiteljska božićna fotografiranja', 'Uskrsna i proljetna fotografiranja djece', 'Rođendane i jubileje', 'Fotografije za čestitke i poklone', 'Sezonske kampanje brendova', 'Kreativne portretne sesije'],
-    includes: [
-      { title: 'Božićna scenografija', text: 'Topla zimska scena s lampicama, borom i dekoracijom — idealno za obiteljske fotografije i čestitke.' },
-      { title: 'Uskrs i proljeće', text: 'Svijetle proljetne scene s cvijećem i pastelnim detaljima, posebno omiljene za djecu.' },
-      { title: 'Rođendani i jubileji', text: 'Baloni, brojevi i elegantna scena za dječje rođendane i okrugle obljetnice.' },
-      { title: 'Brza isporuka', text: 'Obrađene fotografije dobivate digitalno, u online galeriji, spremne za čestitke i društvene mreže.' },
-    ],
-  },
+  }
 ]
 
 // ── WEB ───────────────────────────────────────────────────
@@ -151,7 +133,6 @@ export const processSteps = [
 export const serviceOptions = [
   { key: 'product', label: 'Fotografija proizvoda' },
   { key: 'food', label: 'Fotografija hrane' },
-  { key: 'studio', label: 'Tematsko studijsko fotografiranje' },
   { key: 'website', label: 'Izrada web stranice' },
   { key: 'shop', label: 'Web shop' },
   { key: 'maintenance', label: 'Održavanje web stranice' },

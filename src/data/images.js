@@ -49,15 +49,6 @@ export const images = {
   espressoCafe:     pexels(2101150, 3 / 2, 'Šalica kave na drvenom šanku kafića'),
   latteArt:         pexels(10633964, 3 / 4, 'Kava s latte artom posluženo uz cvijeće i desert'),
 
-  // ── Tematska studijska fotografiranja ───────────────────
-  christmasBaubles: pexels(19507868, 1, 'Zlatne i srebrne božićne kuglice na bijeloj pozadini, studijska fotografija'),
-  christmasTree:    pexels(3402358, 2 / 3, 'Okićeno božićno drvce s lampicama i poklonima u toplom interijeru'),
-  easterTable:      pexels(6495863, 2 / 3, 'Uskrsni stol s mimozom, svijećama i čokoladnim jajima'),
-  easterNest:       pexels(4346320, 2 / 3, 'Ukrašena uskrsna jaja u gnijezdu među proljetnim cvjetovima'),
-  easterPastel:     pexels(4022217, 3 / 2, 'Pastelna uskrsna jaja i ružičasti cvijet na bijeloj podlozi'),
-  birthdayStudio:   pexels(36351903, 2 / 3, 'Rođendansko studijsko fotografiranje s crnim i srebrnim balonima'),
-  birthdayMoody:    pexels(15248452, 2 / 3, 'Elegantni rođendanski portret u studiju s balonom u obliku broja'),
-
   // ── Studio i web ────────────────────────────────────────
   softbox:          pexels(29877910, 3 / 4, 'Studijska rasvjeta sa softboxom na bijeloj pozadini'),
   photographerStudio: pexels(17094508, 3 / 2, 'Fotograf podešava kameru i studijsko svjetlo'),

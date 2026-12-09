@@ -41,7 +41,6 @@ import { pricing, notes } from '../data/pricing'
 const sections = [
   { key: 'product', eyebrow: 'Fotografija', note: notes.photo },
   { key: 'food', eyebrow: 'Fotografija', note: notes.photo },
-  { key: 'studio', eyebrow: 'Fotografija', note: notes.photo },
   { key: 'web', eyebrow: 'Web', note: notes.web },
   { key: 'shop', eyebrow: 'Web', note: notes.web },
   { key: 'custom', eyebrow: 'Web', note: notes.web },

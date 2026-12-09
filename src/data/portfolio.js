@@ -16,7 +16,6 @@ import { images } from './images'
 export const categories = [
   { key: 'product', label: 'Proizvodi', group: 'photo' },
   { key: 'food', label: 'Hrana', group: 'photo' },
-  { key: 'studio', label: 'Studio', group: 'photo' },
   { key: 'web', label: 'Web dizajn', group: 'web' },
   { key: 'ecommerce', label: 'E-commerce', group: 'web' },
   { key: 'webapp', label: 'Web aplikacije', group: 'web' },
@@ -406,7 +405,6 @@ export const publicProjects = projects.filter((p) => p.visibility !== 'private')
 const inspirationKeys = {
   product: ['perfumeSand', 'serumAmber', 'goldPendant', 'perfumeGlass', 'serumBottles', 'watchSteel', 'diamondRings', 'cosmeticsWhite', 'perfumeDark', 'skincareFlatlay'],
   food: ['fineDiningPour', 'croissants', 'latteWood', 'fineDiningPlates', 'bakeryTable', 'espressoCafe', 'pastryCase', 'latteArt', 'croissantTray'],
-  studio: ['christmasBaubles', 'easterTable', 'birthdayStudio', 'christmasTree', 'easterNest', 'birthdayMoody', 'easterPastel'],
 }
 
 export const inspiration = Object.entries(inspirationKeys).flatMap(([category, keys]) =>

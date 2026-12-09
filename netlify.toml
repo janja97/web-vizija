@@ -21,6 +21,13 @@
   status = 200
   force = true
 
+# Tematska studijska fotografiranja više se ne nude — stara adresa vodi na fotografiju
+[[redirects]]
+  from = "/fotografija/studio"
+  to = "/fotografija"
+  status = 301
+  force = true
+
 # Projekti maknuti iz portfolija — stare adrese vode na popis projekata
 [[redirects]]
   from = "/portfolio/lounge-bar"

@@ -2,7 +2,7 @@
   <WvPageHero
     eyebrow="Portfolio"
     title="Radovi koji govore <em>sami za sebe.</em>"
-    lead="Web stranice, web shopovi i web aplikacije koje smo izradili za klijente iz BiH i regije — i smjer naše fotografije proizvoda, hrane i tematskih studijskih sesija."
+    lead="Web stranice, web shopovi i web aplikacije koje smo izradili za klijente iz BiH i regije — i smjer naše fotografije proizvoda i hrane."
     :crumbs="[{ name: 'Portfolio', path: '/portfolio' }]"
   />
 

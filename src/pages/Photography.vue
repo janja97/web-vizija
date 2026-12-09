@@ -2,7 +2,7 @@
   <WvPageHero
     eyebrow="Fotografija · Studio Mostar"
     title="Fotografija koja vaš brend čini <em>nezaboravnim.</em>"
-    lead="Fotografija proizvoda za web shopove i kataloge, fotografija hrane za restorane i kafiće te tematska studijska fotografiranja za posebne prigode — svjetlo, kompozicija i obrada u jednom prepoznatljivom potpisu."
+    lead="Fotografija proizvoda za web shopove i kataloge te fotografija hrane za restorane, kafiće i QR cjenike — svjetlo, kompozicija i obrada u jednom prepoznatljivom potpisu."
     :image="images.perfumeGlass"
     :crumbs="[{ name: 'Fotografija', path: '/fotografija' }]"
   >
@@ -85,13 +85,13 @@ import { inspiration } from '../data/portfolio'
 import { faq } from '../data/faq'
 
 
-// Miješana galerija iz svih kategorija (svaka treća iz druge kategorije)
+// Miješana galerija: naizmjence proizvod i hrana
 // Opcije po vrsti fotografije: kod proizvoda iz paketa, inače glavne stavke usluge
 const optionsOf = (cat) => (cat.slug === 'product' ? productOptions : cat.includes.slice(0, 3).map((i) => i.title))
 
 const byCat = (c) => inspiration.filter((i) => i.category === c)
-const [p, f, s] = [byCat('product'), byCat('food'), byCat('studio')]
-const galleryItems = Array.from({ length: 4 }).flatMap((_, i) => [p[i], f[i], s[i]]).filter(Boolean).map((i) => ({ image: i.image }))
+const [p, f] = [byCat('product'), byCat('food')]
+const galleryItems = Array.from({ length: 6 }).flatMap((_, i) => [p[i], f[i]]).filter(Boolean).map((i) => ({ image: i.image }))
 </script>
 
 <style scoped>

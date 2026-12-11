@@ -1,5 +1,14 @@
 [
   {
+    "id": "A-prozor-blenda",
+    "name": "Prozor + blenda (odabrano)",
+    "note": "Prozor preglednika (web), blenda objektiva (vizija, fotografija) i kursor (digitalno, klik). Dorađeno: precizna geometrija, jednake debljine linija, razmak oko blende i kursora te boje brenda: petrol, ivory i terracotta za akcent.",
+    "word": "geo",
+    "isNew": false,
+    "featured": true,
+    "stack": true
+  },
+  {
     "id": "D-trazilo",
     "name": "D · Tražilo",
     "note": "Okvir kamere / tražila s V u fokusu: dizajn, fotografija, pogled na brend.",

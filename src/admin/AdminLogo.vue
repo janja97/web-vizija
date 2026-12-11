@@ -17,7 +17,7 @@
       <p class="muted small">Izvor: <code>src/admin/logo/</code>. Odabrani logo dalje se razrađuje s tekstom i bez njega, u svim veličinama, uz favicon i ikone za mreže.</p>
     </section>
 
-    <section v-for="m in marks" :key="m.id" class="adm-card mark">
+    <section v-for="m in marks" :key="m.id" class="adm-card mark" :class="{ featured: m.featured }">
       <header class="mark-head">
         <div>
           <h2>{{ m.name }} <span v-if="m.isNew" class="pill pill--warn">novo</span></h2>
@@ -37,12 +37,21 @@
         </div>
       </div>
 
+      <div v-if="m.stack" class="grid2 stack-row">
+        <div v-for="v in ['light', 'dark']" :key="v" class="tile tall" :class="v">
+          <div class="lockup lockup--stack">
+            <img :src="m[v]" width="150" height="150" alt="" />
+            <span class="nm-geo">Web Vizija</span>
+          </div>
+        </div>
+      </div>
+
       <div class="grid2">
         <div v-for="v in ['light', 'dark']" :key="v" class="tile wide" :class="v">
           <div class="lockup">
             <img :src="m[v]" width="54" height="54" alt="" />
             <span class="wm" :class="m.word">
-              <span v-if="m.word === 'serif'" class="nm">Web Vizija</span>
+              <span v-if="m.word === 'serif' || m.word === 'geo'" class="nm">Web Vizija</span>
               <span v-else class="nm"><b>web</b>vizija</span>
               <span class="tg">Creative Digital Studio</span>
             </span>
@@ -56,7 +65,7 @@
 <script setup>
 import list from './logo/prijedlozi.json'
 
-const files = import.meta.glob('./logo/*.svg', { eager: true, query: '?url', import: 'default' })
+const files = import.meta.glob('./logo/*.svg', { eager: true, query: '?url', 'import': 'default' })
 
 const marks = list.map((m) => ({
   ...m,
@@ -84,6 +93,12 @@ const marks = list.map((m) => ({
 .wm.serif .nm { font-family: var(--font-serif); font-size: 2rem; }
 .wm.sans .nm { font-family: var(--font-sans); font-size: 1.9rem; font-weight: 300; letter-spacing: -0.02em; }
 .wm.sans .nm b { font-weight: 800; }
+.wm.geo .nm { font-family: var(--font-sans); font-size: 1.9rem; font-weight: 600; letter-spacing: -0.01em; }
+.featured { border: 2px solid var(--petrol); }
+.stack-row { margin-bottom: 0.75rem; }
+.tile.tall { min-height: 300px; }
+.lockup--stack { flex-direction: column; gap: 1.1rem; }
+.nm-geo { font-family: var(--font-sans); font-size: 2.6rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1; }
 @media (max-width: 760px) {
   .grid3, .grid2 { grid-template-columns: 1fr; }
 }

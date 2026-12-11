@@ -67,6 +67,7 @@ const routes = [
       { path: 'cjenici', name: 'admin-menus', component: () => import('../admin/AdminMenus.vue') },
       { path: 'cjenici/:id', name: 'admin-menu', component: () => import('../admin/AdminMenu.vue') },
       { path: 'cijene', name: 'admin-pricing', component: () => import('../admin/AdminPricing.vue') },
+      { path: 'logo', name: 'admin-logo', component: () => import('../admin/AdminLogo.vue') },
       { path: 'postavke', name: 'admin-settings', component: () => import('../admin/AdminSettings.vue') },
     ],
   },

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "D-trazilo",
+    "name": "D · Tražilo",
+    "note": "Okvir kamere / tražila s V u fokusu: dizajn, fotografija, pogled na brend.",
+    "word": "sans",
+    "isNew": false
+  },
+  {
+    "id": "E-serifni-v",
+    "name": "E · Serifni V (evolucija)",
+    "note": "Nadogradnja postojećeg znaka: kontrastni serifni V kao u DM Serif fontu, u punom krugu.",
+    "word": "serif",
+    "isNew": false
+  },
+  {
+    "id": "F-blok",
+    "name": "F · Geometrijski blok",
+    "note": "Snažan, moderan znak: V izrezan iz kvadrata. Najbolje radi kao ikona aplikacije / favicon.",
+    "word": "sans",
+    "isNew": false
+  },
+  {
+    "id": "G-trazilo-blok",
+    "name": "G · Tražilo u bloku (D + F)",
+    "note": "Ideja tražila iz D, ali u punom kvadratu iz F. Prepoznatljiv i kao favicon i kao profilna slika na mrežama.",
+    "word": "sans",
+    "isNew": false
+  },
+  {
+    "id": "H-serif-blok",
+    "name": "H · Serifni V u bloku (E + F)",
+    "note": "Elegancija serifa iz E u modernom kvadratu iz F. Spaja ozbiljan studio i digitalno: luksuzno, ali ne staromodno.",
+    "word": "serif",
+    "isNew": false
+  },
+  {
+    "id": "I-serif-trazilo",
+    "name": "I · Serifni V u tražilu (D + E)",
+    "note": "Najlakši i najprozračniji znak. Lijepo stoji u zaglavlju stranice uz serifni naziv, kao potpis studija.",
+    "word": "serif",
+    "isNew": false
+  },
+  {
+    "id": "K-slojevi",
+    "name": "K · Slojevi",
+    "note": "Dva ugniježđena V kao slojevi dizajna ili strelica „prema dolje / u fokus“. Dinamičan, dobar za animaciju na stranici.",
+    "word": "sans",
+    "isNew": false
+  },
+  {
+    "id": "L-traka",
+    "name": "L · Traka",
+    "note": "V kao presavijena traka u dvije boje: desni krak prelazi preko lijevog. Dimenzionalan, topao i lako pamtljiv.",
+    "word": "sans",
+    "isNew": true
+  },
+  {
+    "id": "M-piksel",
+    "name": "M · Od piksela do poteza",
+    "note": "Lijevi krak je složen od piksela, desni je čist potez. Priča o studiju: od koda do dizajna.",
+    "word": "sans",
+    "isNew": true
+  },
+  {
+    "id": "P-kristal",
+    "name": "P · Kristal",
+    "note": "V izbrušen u plohe različitih tonova, kao dragi kamen ili origami. Djeluje trodimenzionalno, a i dalje je samo jedna boja.",
+    "word": "serif",
+    "isNew": true
+  }
+]

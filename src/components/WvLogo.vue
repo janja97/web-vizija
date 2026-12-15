@@ -1,9 +1,11 @@
 <template>
   <router-link to="/" class="wv-logo" :class="{ 'wv-logo--light': light }" aria-label="Web Vizija — početna">
-    <svg class="logo-mark" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
-      <rect width="40" height="40" rx="2" :fill="light ? '#F4F1EB' : '#123D37'" />
-      <circle cx="20" cy="20" r="12" fill="none" stroke="#A9C7BD" stroke-width="1.1" />
-      <path d="M13.6 14.2 L20 27 L26.4 14.2" fill="none" :stroke="light ? '#123D37' : '#F4F1EB'" stroke-width="1.9" stroke-linejoin="miter" />
+    <!-- Znak "Kristal": V izbrušen u plohe; jedna boja u tri tona + terracotta ploha -->
+    <svg class="logo-mark" viewBox="7 9 50 47" width="40" height="38" aria-hidden="true">
+      <path d="M7 11 H21 L32 33 Z" fill="#C2643A" />
+      <path d="M7 11 L32 33 L32 54 Z" :fill="fg" fill-opacity="0.7" />
+      <path d="M57 11 H43 L32 33 Z" :fill="fg" fill-opacity="0.45" />
+      <path d="M57 11 L32 33 L32 54 Z" :fill="fg" fill-opacity="0.88" />
     </svg>
     <span class="logo-text">
       <span class="logo-name">Web Vizija</span>
@@ -13,7 +15,10 @@
 </template>
 
 <script setup>
-defineProps({ light: { type: Boolean, default: false } })
+import { computed } from 'vue'
+
+const props = defineProps({ light: { type: Boolean, default: false } })
+const fg = computed(() => (props.light ? '#F4F1EB' : '#123D37'))
 </script>
 
 <style scoped>

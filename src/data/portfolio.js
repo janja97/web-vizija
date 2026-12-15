@@ -264,6 +264,83 @@ export const projects = [
   },
 
   {
+    slug: 'alba-dent',
+    type: 'web',
+    category: 'web',
+    title: 'Alba Dent',
+    label: 'Web stranica — stomatološka ordinacija (demo)',
+    summary: 'Elegantna web stranica ordinacije s cjenikom, timom i online upitom za termin, uz admin panel za upite, cjenik i tim.',
+    body: [
+      'Alba Dent je demo web stranica stomatološke ordinacije u Mostaru. Napravili smo je da pokažemo kako ordinacija može izgledati na webu: smireno, uredno i s cijenama na vidjelu, jer pacijenti prije prvog dolaska najčešće žele znati koliko će platiti.',
+      'Pacijent pregledava usluge s cijenama u KM i pretragom, upoznaje doktore i u nekoliko koraka šalje upit za termin: bira uslugu, doktora, dan i slobodan termin, pa upisuje kontakt podatke. Ordinacija ga nakon toga potvrđuje telefonom.',
+      'Iza stranice je admin panel u kojem osoblje vidi pregled dana, potvrđuje ili otkazuje upite, ručno upisuje termine dogovorene telefonom te samo uređuje cjenik i tim, bez programera.',
+    ],
+    services: ['Dizajn', 'Razvoj (Nuxt / Vue 3)', 'Online upit za termin', 'Admin panel', 'Responzivnost'],
+    industry: 'usluge',
+    story: null,
+    beforeAfter: null,
+    stats: [],
+    plan: null,
+    quote: null,
+    video: null,
+    url: null,
+    cover: shot('/img/portfolio/alba-dent/cover.jpg', 'Alba Dent — naslovnica demo web stranice stomatološke ordinacije'),
+    mobile: shot('/img/portfolio/alba-dent/m-01.jpg', 'Alba Dent — naslovnica na mobitelu', 390 / 844),
+    featuresTitle: 'Što je stranica <em>dobila</em>',
+    features: [
+      {
+        title: 'Za pacijente',
+        items: [
+          'Cjelovit cjenik po kategorijama, s pretragom i cijenama u KM',
+          'Stranica tima s portretima i biografijama doktora',
+          'Online upit za termin: usluga, doktor, dan i slobodni termini',
+          'Kontakt, radno vrijeme i karta s lokacijom',
+        ],
+      },
+      {
+        title: 'Za ordinaciju (admin panel)',
+        items: [
+          'Pregled dana: novi upiti i današnji termini',
+          'Upiti: potvrdi, završi ili otkaži, uz interne bilješke',
+          'Ručni unos termina dogovorenih telefonom',
+          'Uređivanje cjenika i tima, uz korekciju cijena u postotku',
+        ],
+      },
+      {
+        title: 'Dizajn i tehnologija',
+        items: [
+          'Miran, elegantan dizajn koji ulijeva povjerenje',
+          'Nuxt 3 (Vue 3), brz i moderan kod',
+          'Prilagođeno mobitelu, gdje pacijenti najčešće traže ordinaciju',
+        ],
+      },
+    ],
+    gallery: [
+      {
+        title: 'Web stranica',
+        shots: [
+          shot('/img/portfolio/alba-dent/d-01.jpg', 'Alba Dent — najčešći zahvati s cijenama'),
+          shot('/img/portfolio/alba-dent/d-02.jpg', 'Alba Dent — doktori ordinacije'),
+          shot('/img/portfolio/alba-dent/d-03.jpg', 'Alba Dent — cjenik usluga po kategorijama'),
+          shot('/img/portfolio/alba-dent/d-04.jpg', 'Alba Dent — online upit za termin'),
+        ],
+        mobile: [
+          shot('/img/portfolio/alba-dent/m-02.jpg', 'Alba Dent — cjenik na mobitelu', 390 / 844),
+          shot('/img/portfolio/alba-dent/m-03.jpg', 'Alba Dent — upit za termin na mobitelu', 390 / 844),
+        ],
+      },
+      {
+        title: 'Administracija',
+        shots: [
+          shot('/img/portfolio/alba-dent/d-05.jpg', 'Alba Dent admin — pregled dana s upitima i terminima'),
+          shot('/img/portfolio/alba-dent/d-06.jpg', 'Alba Dent admin — popis upita za termin po statusu'),
+        ],
+      },
+    ],
+    demo: true, // vlastiti demo, nije rad za klijenta
+  },
+
+  {
     slug: 'kartica-vjernosti',
     type: 'web',
     category: 'webapp',

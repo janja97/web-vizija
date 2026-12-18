@@ -341,6 +341,90 @@ export const projects = [
   },
 
   {
+    slug: 'kamena-loza',
+    type: 'web',
+    category: 'web',
+    title: 'Vinarija Kamena Loza',
+    label: 'Web stranica — vinarija i degustacije (demo)',
+    summary: 'Premium web stranica vinarije na tri jezika (HR, EN, DE), s vinima, najavama degustacija i online rezervacijom, uz admin panel s prodajom i popunjenošću.',
+    body: [
+      'Kamena Loza je demo web stranica obiteljske vinarije iz Međugorja, namijenjena prije svega turistima. Napravili smo je da pokažemo kako vinarija može prodavati degustacije preko weba: s atmosferom vinograda i podruma, ali i s jasnim cijenama i terminima.',
+      'Stranica je na hrvatskom, engleskom i njemačkom jeziku, s prevedenim adresama stranica, pa je gosti iz inozemstva pronalaze na svom jeziku. Svako vino ima svoju stranicu s opisom, sortom i preporukom uz hranu, a degustacije su opisane s trajanjem, cijenom i danima održavanja.',
+      'Gost rezervira u tri koraka: bira degustaciju ili najavljeni događaj, termin i broj osoba, pa upisuje podatke, a cijena se računa odmah. Vinarija u admin panelu potvrđuje rezervacije, odgovara na upite, dodaje najave s ograničenim brojem mjesta i prati prodaju po mjesecima, popunjenost i odakle dolaze gosti.',
+    ],
+    services: ['Dizajn', 'Razvoj (Nuxt 3)', 'Višejezičnost (HR / EN / DE)', 'Online rezervacije', 'Admin panel', 'SEO'],
+    industry: 'ugostiteljstvo',
+    story: null,
+    beforeAfter: null,
+    stats: [],
+    plan: null,
+    quote: null,
+    video: null,
+    url: null,
+    cover: shot('/img/portfolio/kamena-loza/cover.jpg', 'Vinarija Kamena Loza — naslovnica demo web stranice vinarije'),
+    mobile: shot('/img/portfolio/kamena-loza/m-01.jpg', 'Vinarija Kamena Loza — naslovnica na mobitelu', 390 / 844),
+    featuresTitle: 'Što je stranica <em>dobila</em>',
+    features: [
+      {
+        title: 'Za goste',
+        items: [
+          'Tri jezika (HR, EN, DE) s prevedenim adresama stranica',
+          'Stranica za svako vino: sorta, berba, opis i preporuka uz hranu',
+          'Paketi degustacija s trajanjem, cijenom i danima održavanja',
+          'Najave degustacija s brojem slobodnih mjesta',
+          'Rezervacija u tri koraka, s cijenom u EUR i KM',
+          'Posjet s kartom i uputama, galerija i česta pitanja',
+        ],
+      },
+      {
+        title: 'Za vinariju (admin panel)',
+        items: [
+          'Pregled: nove i potvrđene rezervacije, broj gostiju i prihod',
+          'Grafikoni prodaje i popunjenosti po mjesecima',
+          'Prodaja po vrsti degustacije, porijeklo gostiju i najprometniji dani',
+          'Rezervacije: potvrdi ili otkaži',
+          'Upiti: odgovoreno ili arhiva',
+          'Najave: nova, uređivanje, brisanje i popunjenost mjesta',
+        ],
+      },
+      {
+        title: 'SEO za turiste',
+        items: [
+          'Hreflang oznake i meta opisi na svakom jeziku',
+          'Strukturirani podaci za vinariju, vina, događaje i česta pitanja',
+          'Brzo učitavanje i prikaz prilagođen mobitelu',
+        ],
+      },
+    ],
+    gallery: [
+      {
+        title: 'Web stranica',
+        shots: [
+          shot('/img/portfolio/kamena-loza/d-01.jpg', 'Kamena Loza — odabrana vina'),
+          shot('/img/portfolio/kamena-loza/d-02.jpg', 'Kamena Loza — stranica vina Žilavka Barrique'),
+          shot('/img/portfolio/kamena-loza/d-03.jpg', 'Kamena Loza — najave degustacija sa slobodnim mjestima'),
+          shot('/img/portfolio/kamena-loza/d-04.jpg', 'Kamena Loza — rezervacija degustacije u tri koraka'),
+          shot('/img/portfolio/kamena-loza/d-05.jpg', 'Kamena Loza — njemačka verzija naslovnice'),
+        ],
+        mobile: [
+          shot('/img/portfolio/kamena-loza/m-02.jpg', 'Kamena Loza — vina na mobitelu', 390 / 844),
+          shot('/img/portfolio/kamena-loza/m-03.jpg', 'Kamena Loza — rezervacija na mobitelu', 390 / 844),
+        ],
+      },
+      {
+        title: 'Administracija',
+        shots: [
+          shot('/img/portfolio/kamena-loza/a-01.jpg', 'Kamena Loza admin — pregled prodaje i popunjenosti s grafikonima'),
+          shot('/img/portfolio/kamena-loza/a-02.jpg', 'Kamena Loza admin — popis rezervacija'),
+          shot('/img/portfolio/kamena-loza/a-03.jpg', 'Kamena Loza admin — upiti gostiju'),
+          shot('/img/portfolio/kamena-loza/a-04.jpg', 'Kamena Loza admin — najave s popunjenošću mjesta'),
+        ],
+      },
+    ],
+    demo: true, // vlastiti demo, nije rad za klijenta
+  },
+
+  {
     slug: 'kartica-vjernosti',
     type: 'web',
     category: 'webapp',

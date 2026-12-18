@@ -17,14 +17,9 @@
           </a>
         </div>
 
-        <nav class="footer-col" aria-label="Navigacija u podnožju">
-          <h2 class="footer-h">Studio</h2>
-          <router-link v-for="item in mainNav" :key="item.to" :to="item.to">{{ item.label }}</router-link>
-        </nav>
-
-        <nav class="footer-col" aria-label="Usluge">
-          <h2 class="footer-h">Usluge</h2>
-          <router-link v-for="item in footerServices" :key="item.to" :to="item.to">{{ item.label }}</router-link>
+        <nav v-for="g in serviceGroups" :key="g.key" class="footer-col" :aria-label="g.title">
+          <h2 class="footer-h"><router-link :to="g.to">{{ g.title }}</router-link></h2>
+          <router-link v-for="it in g.items" :key="it.label" :to="it.to">{{ it.label }}</router-link>
         </nav>
 
         <div class="footer-col">
@@ -36,6 +31,10 @@
           <router-link to="/kontakt" class="link-arrow footer-cta">Zatraži ponudu <span class="arr">→</span></router-link>
         </div>
       </div>
+
+      <nav class="footer-studio" aria-label="Studio">
+        <router-link v-for="item in studioNav" :key="item.to" :to="item.to">{{ item.label }}</router-link>
+      </nav>
 
       <nav class="footer-markets" aria-label="Lokacije">
         <span>Radimo za klijente u:</span>
@@ -53,15 +52,17 @@
 
 <script setup>
 import WvLogo from './WvLogo.vue'
-import { site, mainNav, footerServices } from '../data/site'
+import { site, mainNav } from '../data/site'
+import { serviceGroups } from '../data/services'
 import { marketList } from '../data/markets'
 
 const year = new Date().getFullYear()
+const studioNav = mainNav.filter((n) => n.to !== '/')
 </script>
 
 <style scoped>
 .wv-footer { background: var(--petrol-deep); padding: clamp(4rem, 8vw, 6.5rem) 0 2rem; font-size: 0.9rem; }
-.footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr 1.2fr; gap: 3rem; }
+.footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1.2fr; gap: 2.5rem; }
 .footer-tagline { margin-top: 1.75rem; font-family: var(--font-serif); font-size: 1.6rem; font-style: italic; line-height: 1.2; }
 .footer-desc { margin-top: 0.9rem; color: var(--on-dark-soft); max-width: 26rem; line-height: 1.7; }
 .footer-social { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1.5rem; color: var(--ivory); text-decoration: none; opacity: 0.85; }
@@ -74,10 +75,16 @@ const year = new Date().getFullYear()
 .footer-col { display: flex; flex-direction: column; gap: 0.55rem; align-items: flex-start; }
 .footer-col a, .footer-col span { color: var(--on-dark-soft); text-decoration: none; transition: color var(--t-fast); }
 .footer-col a:hover { color: var(--ivory); }
+.footer-h a { color: inherit !important; }
+.footer-studio {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--line-dark);
+}
+.footer-studio a { color: var(--ivory); text-decoration: none; font-family: var(--font-serif); font-size: 1.3rem; }
+.footer-studio a:hover { color: var(--muted-green); }
 .footer-col .footer-cta { margin-top: 0.75rem; color: var(--ivory); }
 
 .footer-markets {
-  display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--line-dark);
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line-dark);
   font-size: 0.8rem; color: var(--on-dark-soft);
 }
 .footer-markets a { color: var(--on-dark-soft); text-decoration: none; }
@@ -92,7 +99,7 @@ const year = new Date().getFullYear()
 .footer-note { flex: 1 1 320px; }
 
 @media (max-width: 1000px) {
-  .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
 }
 @media (max-width: 760px) {

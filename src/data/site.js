@@ -18,25 +18,13 @@ export const site = {
 }
 
 // Glavni izbornik: samo ono što posjetitelj traži prvo (usluga → primjeri → cijena → tko smo → kontakt).
-// Održavanje i QR cjenici dostupni su sa stranice Web, naslovnice i iz podnožja.
+// Usluge = pregled tri kategorije (web, fotografija, sadržaj); podstranice su dostupne odande, s naslovnice i iz podnožja.
 export const mainNav = [
   { to: '/', label: 'Početna' },
-  { to: '/fotografija', label: 'Fotografija' },
-  { to: '/web', label: 'Web' },
+  { to: '/usluge', label: 'Usluge' },
   { to: '/portfolio', label: 'Portfolio' },
+  { to: '/fotografija', label: 'Fotografija' },
   { to: '/cjenik', label: 'Cjenik' },
   { to: '/o-nama', label: 'O nama' },
   { to: '/kontakt', label: 'Kontakt' },
-]
-
-export const footerServices = [
-  { to: '/fotografija/product', label: 'Fotografiranje proizvoda Mostar' },
-  { to: '/izrada-web-stranica-mostar', label: 'Izrada web stranica Mostar' },
-  { to: '/web/web-stranice', label: 'Web stranice po mjeri' },
-  { to: '/web/web-shopovi', label: 'Izrada web shopova' },
-  { to: '/fotografija/food', label: 'Fotografija hrane' },
-  { to: '/web/web-aplikacije', label: 'Web aplikacije po mjeri' },
-  { to: '/qr-cjenici', label: 'QR cjenici za kafiće i restorane' },
-  { to: '/upravljanje', label: 'Održavanje i vođenje web shopa' },
-  { to: '/cjenik', label: 'Cjenik — svi paketi i cijene' },
 ]

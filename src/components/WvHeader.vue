@@ -61,9 +61,9 @@ const open = ref(false)
 const scrolled = ref(false)
 
 // Održavanje i QR cjenici nisu u izborniku — pripadaju odjeljku "Web"
-const underWeb = ['/upravljanje', '/qr-cjenici']
+const underServices = ['/web', '/upravljanje', '/qr-cjenici']
 const isActive = (to) => route.path === to || route.path.startsWith(`${to}/`)
-  || (to === '/web' && underWeb.some((p) => route.path === p || route.path.startsWith(`${p}/`)))
+  || (to === '/usluge' && underServices.some((p) => route.path === p || route.path.startsWith(`${p}/`)))
 
 function onScroll() { scrolled.value = window.scrollY > 12 }
 function onKey(e) { if (e.key === 'Escape') open.value = false }

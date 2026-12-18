@@ -72,7 +72,7 @@
   --container: 1280px;
   --container-narrow: 860px;
   --gutter: clamp(1.25rem, 5vw, 4rem);
-  --section: clamp(5rem, 11vw, 9.5rem);
+  --section: clamp(5.5rem, 12vw, 10.5rem);
   --header-h: 76px;
 
   --radius: 2px;

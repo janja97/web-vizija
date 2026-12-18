@@ -143,6 +143,11 @@ const staticPages = {
     description: `Studio u Mostaru: fotografija proizvoda od ${fromEur('product')}, web stranice od ${fromEur('web')} i web shop od ${fromEur('shop')}.`,
     alternates: hreflangEntries,
   },
+  '/usluge': {
+    title: 'Usluge — web stranice, fotografija i digitalni sadržaj | Web Vizija',
+    description: 'Izrada web stranica, web shopova, aplikacija i QR cjenika, produktna i food fotografija te SEO, sadržaj i održavanje — kreativni studio iz Mostara.',
+    breadcrumb: [{ name: 'Usluge', path: '/usluge' }],
+  },
   '/fotografija': {
     title: 'Fotograf u Mostaru — proizvodi i hrana | Web Vizija',
     description: 'Fotografski studio u Mostaru: fotografiranje proizvoda na bijeloj pozadini, pozadini u boji ili sa stylingom, fotografija hrane i ambijenta za restorane i kafiće.',

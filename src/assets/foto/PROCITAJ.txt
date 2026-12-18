@@ -1,0 +1,9 @@
+Ovdje stavite VLASTITE fotografije (jpg, jpeg, png ili webp) — pojavit će se same na webu:
+
+  produktna/   → fotografije proizvoda (bijela pozadina, pozadina u boji)
+  tematska/    → tematske / stylirane fotografije
+  hrana/       → fotografija hrane i pića
+
+Dok je mapa prazna, ta se kategorija na webu ne prikazuje.
+Redoslijed = abecedni po nazivu datoteke (npr. 01-parfem.jpg, 02-sat.jpg).
+Preporuka: širina ~2000 px, do ~500 KB po fotografiji.

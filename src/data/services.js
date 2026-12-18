@@ -141,3 +141,45 @@ export const serviceOptions = [
   { key: 'qr-menu', label: 'QR cjenik za kafić / restoran' },
   { key: 'other', label: 'Ostalo' },
 ]
+
+// ── TRI GLAVNE KATEGORIJE USLUGA ──────────────────────────
+// Koriste ih naslovnica, stranica /usluge i podnožje (redoslijed = važnost).
+export const serviceGroups = [
+  {
+    key: 'digital',
+    eyebrow: '01 · Glavna usluga',
+    title: 'Digitalna rješenja',
+    lead: 'Web stranice, web shopovi i aplikacije po mjeri — brzi, pregledni i napravljeni da donose upite i prodaju.',
+    to: '/web',
+    items: [
+      { label: 'Web stranice', to: '/web/web-stranice', text: 'Poslovne web stranice koje predstavljaju brend i donose upite.' },
+      { label: 'Web shopovi', to: '/web/web-shopovi', text: 'Online prodaja s plaćanjem, dostavom i jednostavnim unosom proizvoda.' },
+      { label: 'Web aplikacije', to: '/web/web-aplikacije', text: 'Rezervacije, kartice vjernosti, nadzorne ploče — po mjeri vašeg posla.' },
+      { label: 'QR cjenici', to: '/qr-cjenici', text: 'Digitalni cjenik za kafiće i restorane koji mijenjate u sekundi.' },
+    ],
+  },
+  {
+    key: 'photo',
+    eyebrow: '02',
+    title: 'Fotografija',
+    lead: 'Fotografije koje prodaju — za web shop, kataloge, jelovnike i društvene mreže.',
+    to: '/fotografija',
+    items: [
+      { label: 'Produktna fotografija', to: '/fotografija/product', text: 'Čista pozadina za web shop i kreativne kompozicije za kampanje.' },
+      { label: 'Tematska fotografija', to: '/fotografija/product', text: 'Styling, rekviziti i priča oko proizvoda — za naslovnice i kampanje.' },
+      { label: 'Fotografija hrane', to: '/fotografija/food', text: 'Jela, pića i ambijent za restorane, kafiće i pekare.' },
+    ],
+  },
+  {
+    key: 'content',
+    eyebrow: '03',
+    title: 'Digitalni sadržaj',
+    lead: 'Brinemo da web nakon objave radi, raste i bude pronađen.',
+    to: '/upravljanje',
+    items: [
+      { label: 'SEO optimizacija', to: '/upravljanje', text: 'Naslovi, opisi i struktura koji pomažu da vas nađu na Googleu.' },
+      { label: 'Izrada sadržaja', to: '/upravljanje', text: 'Tekstovi, novosti i opisi proizvoda koji prodaju.' },
+      { label: 'Održavanje i vođenje shopa', to: '/upravljanje', text: 'Ažuriranja, backup, unos proizvoda, akcije i mjesečni izvještaj.' },
+    ],
+  },
+]

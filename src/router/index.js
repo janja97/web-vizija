@@ -8,6 +8,7 @@ import { publicProjects } from '../data/portfolio'
 // za stranicu koja se prikazuje, pa nema čekanja ni treperenja pri hidrataciji.
 const Photography = () => import('../pages/Photography.vue')
 const PhotographyCategory = () => import('../pages/PhotographyCategory.vue')
+const Services = () => import('../pages/Services.vue')
 const Web = () => import('../pages/Web.vue')
 const WebService = () => import('../pages/WebService.vue')
 const Management = () => import('../pages/Management.vue')
@@ -29,6 +30,7 @@ const routes = [
     path: `/fotografija/${c.slug}`, name: `photo-${c.slug}`, component: PhotographyCategory, meta: { slug: c.slug },
   })),
 
+  { path: '/usluge', name: 'services', component: Services },
   { path: '/web', name: 'web', component: Web },
   ...webServices.map((s) => ({
     path: `/web/${s.slug}`, name: `web-${s.slug}`, component: WebService, meta: { slug: s.slug },

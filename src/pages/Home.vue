@@ -145,7 +145,10 @@ const services = [
   },
 ]
 
-const featured = publicProjects.filter((p) => p.featured).slice(0, 2)
+// Dva rada za klijente + dva demo projekta s administracijom (oznaka "demo" vidi se na kartici)
+const featured = ['tvornica-zabave', 'apartmani-sentic', 'kamena-loza', 'alba-dent']
+  .map((slug) => publicProjects.find((p) => p.slug === slug))
+  .filter(Boolean)
 </script>
 
 <style scoped>

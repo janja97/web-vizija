@@ -17,13 +17,14 @@ export const site = {
   instagramHandle: '@web_vizija',
 }
 
+// Glavni izbornik: samo ono što posjetitelj traži prvo (usluga → primjeri → cijena → tko smo → kontakt).
+// Održavanje i QR cjenici dostupni su sa stranice Web, naslovnice i iz podnožja.
 export const mainNav = [
   { to: '/', label: 'Početna' },
   { to: '/fotografija', label: 'Fotografija' },
   { to: '/web', label: 'Web' },
-  { to: '/upravljanje', label: 'Održavanje' },
-  { to: '/qr-cjenici', label: 'QR cjenici' },
   { to: '/portfolio', label: 'Portfolio' },
+  { to: '/cjenik', label: 'Cjenik' },
   { to: '/o-nama', label: 'O nama' },
   { to: '/kontakt', label: 'Kontakt' },
 ]

@@ -70,6 +70,12 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Videi projekata (public/video) — mogu se ponovno snimiti pod istim imenom, pa tjedan dana, ne "immutable"
+[[headers]]
+  for = "/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
 # Osnovna sigurnosna zaglavlja za cijelu stranicu
 [[headers]]
   for = "/*"

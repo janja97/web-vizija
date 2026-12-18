@@ -28,6 +28,16 @@
           <router-link :to="c.to" class="link-arrow card-link">Detalji <span class="arr">→</span></router-link>
         </article>
       </div>
+
+      <!-- Uz web: održavanje i QR cjenici (nisu u glavnom izborniku, pa ih ovdje jasno nudimo) -->
+      <div class="extras">
+        <router-link v-for="x in extras" :key="x.to" :to="x.to" class="extra">
+          <span class="extra-eyebrow">Uz web</span>
+          <span class="extra-title">{{ x.title }}</span>
+          <span class="extra-text">{{ x.text }}</span>
+          <span class="extra-price">{{ x.price }} <span class="arr">→</span></span>
+        </router-link>
+      </div>
     </div>
   </section>
 
@@ -78,7 +88,12 @@ const cards = [
   care: c.care,
 }))
 
-const featured = publicProjects.filter((p) => p.featured).slice(0, 2)
+const extras = [
+  { to: '/upravljanje', title: 'Održavanje i vođenje weba', text: 'Ažuriranja, sigurnosne kopije, izmjene sadržaja i vođenje web shopa svaki mjesec.', price: `od ${fromEur('maintenance')}` },
+  { to: '/qr-cjenici', title: 'QR cjenici', text: 'Digitalni cjenik za kafiće i restorane: gosti skeniraju kod na stolu, vi cijene mijenjate odmah.', price: `od ${fromEur('qr')}` },
+]
+
+const featured = publicProjects.filter((p) => p.featured && !p.demo).slice(0, 2)
 </script>
 
 <style scoped>
@@ -93,9 +108,17 @@ const featured = publicProjects.filter((p) => p.featured).slice(0, 2)
 .card-care { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--text); }
 .card-link { margin-top: auto; padding-top: 1.2rem; align-self: flex-start; }
 
+.extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); margin-top: clamp(3rem, 6vw, 4.5rem); }
+.extra { display: grid; gap: 0.45rem; padding: clamp(1.3rem, 2.5vw, 1.8rem); background: var(--white); border: 1px solid var(--line); color: inherit; text-decoration: none; transition: border-color var(--t-fast), transform var(--t-fast); }
+.extra:hover { border-color: var(--petrol); transform: translateY(-2px); }
+.extra-eyebrow { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-faint); }
+.extra-title { font-family: var(--font-serif); font-size: clamp(1.35rem, 2vw, 1.6rem); }
+.extra-text { color: var(--text-soft); }
+.extra-price { margin-top: 0.4rem; font-size: 0.85rem; font-weight: 600; color: var(--petrol); }
+
 .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 3rem); }
 
 @media (max-width: 900px) {
-  .cards, .project-grid { grid-template-columns: 1fr; }
+  .cards, .project-grid, .extras { grid-template-columns: 1fr; }
 }
 </style>

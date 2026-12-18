@@ -4,7 +4,7 @@
     title="Vaš web shop ne završava objavom. <em>Tu počinje njegov razvoj.</em>"
     lead="Tehničko održavanje web stranica i mjesečno vođenje web shopova — vi se posvetite poslovanju, a mi brinemo da je vaš digitalni nastup uvijek ažuran, siguran i spreman za prodaju."
     :image="images.laptopDesk"
-    :crumbs="[{ name: 'Održavanje i upravljanje', path: '/upravljanje' }]"
+    :crumbs="[{ name: 'Web', path: '/web' }, { name: 'Održavanje i upravljanje', path: '/upravljanje' }]"
   >
     <template #actions>
       <a href="#odrzavanje" class="btn btn--primary">Paketi održavanja</a>

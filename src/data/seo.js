@@ -161,7 +161,7 @@ const staticPages = {
   '/upravljanje': {
     title: 'Održavanje web stranica i vođenje web shopa | Web Vizija',
     description: `Održavanje web stranica i web shopova od ${fromEur('maintenance')}: backup, sigurnost, izmjene, unos proizvoda i akcija, SEO i nove fotografije.`,
-    breadcrumb: [{ name: 'Održavanje i upravljanje', path: '/upravljanje' }],
+    breadcrumb: [{ name: 'Web', path: '/web' }, { name: 'Održavanje i upravljanje', path: '/upravljanje' }],
     faqKey: 'management',
     service: { name: 'Održavanje web stranica i web shopova', groups: ['maintenance'] },
   },
@@ -172,8 +172,8 @@ const staticPages = {
     service: { name: 'Fotografija, izrada web stranica i održavanje', groups: ['product', 'food', 'web', 'shop', 'maintenance', 'bundles'] },
   },
   '/portfolio': {
-    title: 'Portfolio — web stranice, web shopovi i fotografija | Web Vizija',
-    description: 'Odabrani radovi Web Vizije: web shopovi, web stranice i web aplikacije za klijente iz BiH i regije te smjer naše fotografije proizvoda, hrane i studijskih sesija.',
+    title: 'Portfolio — web stranice, web shopovi i web aplikacije | Web Vizija',
+    description: 'Radovi Web Vizije: web stranice, web shopovi i web aplikacije za klijente iz BiH i regije te cjeloviti demo projekti s rezervacijama i administracijom.',
     breadcrumb: [{ name: 'Portfolio', path: '/portfolio' }],
   },
   '/o-nama': {
@@ -189,7 +189,7 @@ const staticPages = {
   '/qr-cjenici': {
     title: 'QR cjenik za kafiće i restorane — Mostar | Web Vizija',
     description: 'Digitalni QR cjenik za kafiće, barove i restorane: gosti skeniraju i vide cjenik bez aplikacije, cijene se mijenjaju odmah. Pogledajte primjere uživo.',
-    breadcrumb: [{ name: 'QR cjenici', path: '/qr-cjenici' }],
+    breadcrumb: [{ name: 'Web', path: '/web' }, { name: 'QR cjenici', path: '/qr-cjenici' }],
     faqKey: 'qr',
     service: { name: 'Izrada QR cjenika za kafiće i restorane' },
     ogImage: ogFrom(images.latteWood),

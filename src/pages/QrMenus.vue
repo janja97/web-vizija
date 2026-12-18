@@ -3,7 +3,7 @@
     eyebrow="QR cjenici · Mostar"
     title="Digitalni QR cjenik za vaš <em>kafić ili restoran</em>"
     lead="Gosti skeniraju QR kod na stolu i odmah vide pregledan cjenik na mobitelu — bez aplikacije. Cijene mijenjate u sekundi, bez ponovnog printanja. Uz to možemo fotografirati i vaša jela i pića."
-    :crumbs="[{ name: 'QR cjenici', path: '/qr-cjenici' }]"
+    :crumbs="[{ name: 'Web', path: '/web' }, { name: 'QR cjenici', path: '/qr-cjenici' }]"
   >
     <template #actions>
       <a href="#primjeri" class="btn btn--primary">Pogledaj primjere <span class="arr">→</span></a>

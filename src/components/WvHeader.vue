@@ -5,7 +5,7 @@
 
       <nav class="nav-desktop" aria-label="Glavna navigacija">
         <router-link
-          v-for="item in mainNav.slice(1)"
+          v-for="item in mainNav.filter((n) => n.to !== '/' && n.to !== '/kontakt')"
           :key="item.to"
           :to="item.to"
           class="nav-link"
@@ -60,7 +60,10 @@ const route = useRoute()
 const open = ref(false)
 const scrolled = ref(false)
 
+// Održavanje i QR cjenici nisu u izborniku — pripadaju odjeljku "Web"
+const underWeb = ['/upravljanje', '/qr-cjenici']
 const isActive = (to) => route.path === to || route.path.startsWith(`${to}/`)
+  || (to === '/web' && underWeb.some((p) => route.path === p || route.path.startsWith(`${p}/`)))
 
 function onScroll() { scrolled.value = window.scrollY > 12 }
 function onKey(e) { if (e.key === 'Escape') open.value = false }

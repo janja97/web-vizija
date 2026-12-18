@@ -119,7 +119,8 @@
     <section v-if="project.video" class="section--tight">
       <div class="container">
         <p class="step-eyebrow"><span>{{ num('video') }}</span> U radu</p>
-        <video class="video" :src="project.video.src" :poster="project.video.poster" autoplay muted loop playsinline preload="none" controls></video>
+        <!-- Bez autoplay atributa: video se preuzima i pokreće tek kad dođe na ekran (vidi onMounted) -->
+        <video ref="videoEl" :key="project.video.src" class="video" :src="project.video.src" :poster="project.video.poster" muted loop playsinline preload="none" controls></video>
       </div>
     </section>
 
@@ -196,7 +197,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import WvPageHero from '../components/WvPageHero.vue'
 import WvImage from '../components/WvImage.vue'
@@ -232,6 +233,20 @@ const steps = computed(() => {
   ].filter(Boolean)
 })
 const num = (key) => String(steps.value.indexOf(key) + 1).padStart(2, '0')
+
+// Video se preuzima i pušta tek kad je na ekranu, a pauzira kad ode s ekrana (ušteda podataka na mobitelu)
+const videoEl = ref(null)
+let io = null
+watch(videoEl, (el) => {
+  io?.disconnect()
+  if (!el || typeof IntersectionObserver === 'undefined') return
+  io = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) el.play().catch(() => {})
+    else el.pause()
+  }, { threshold: 0.35 })
+  io.observe(el)
+})
+onBeforeUnmount(() => io?.disconnect())
 </script>
 
 <style scoped>

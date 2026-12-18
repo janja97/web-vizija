@@ -2,7 +2,7 @@
   <WvPageHero
     eyebrow="Portfolio"
     title="Radovi koji govore <em>sami za sebe.</em>"
-    lead="Web stranice, web shopovi i web aplikacije koje smo izradili za klijente iz BiH i regije — i smjer naše fotografije proizvoda i hrane."
+    lead="Web stranice, web shopovi i web aplikacije: radovi za klijente iz BiH i regije i cjeloviti demo projekti s administracijom."
     :crumbs="[{ name: 'Portfolio', path: '/portfolio' }]"
   />
 
@@ -21,31 +21,27 @@
       </div>
 
       <!-- Stvarni klijentski projekti -->
-      <section v-if="visibleProjects.length" class="block" aria-labelledby="pf-projects">
+      <section v-if="clientProjects.length" class="block" aria-labelledby="pf-projects">
         <div class="block-head">
           <h2 id="pf-projects" class="h3">Klijentski projekti</h2>
           <p class="muted small">Stvarni radovi za naše klijente — kliknite za detalje projekta.</p>
         </div>
-        <!-- Grupirano po djelatnosti, da posjetitelj odmah nađe nešto slično svom poslu -->
-        <div v-for="g in groupedProjects" :key="g.key" class="industry">
-          <h3 class="industry-title">{{ g.label }} <span class="count">{{ g.items.length }}</span></h3>
-          <div class="project-grid">
-            <WvProjectCard v-for="p in g.items" :key="p.slug" :project="p" />
-          </div>
+        <div class="project-grid">
+          <WvProjectCard v-for="p in clientProjects" :key="p.slug" :project="p" />
         </div>
       </section>
 
-      <!-- Inspiracija (privremene fotografije) -->
-      <section v-if="visibleInspiration.length" class="block" aria-labelledby="pf-inspiration">
+      <!-- Vlastiti demo projekti (izmišljene tvrtke i podaci) — odvojeno, da se ne miješaju s klijentskima -->
+      <section v-if="demoProjects.length" class="block" aria-labelledby="pf-demos">
         <div class="block-head">
-          <h2 id="pf-inspiration" class="h3">Fotografija — smjer i inspiracija</h2>
-          <p class="muted small">
-            Privremene ilustrativne fotografije (Pexels) koje prikazuju estetiku kojoj težimo.
-            Ovo <strong>nisu</strong> radovi za klijente — uskoro ih zamjenjujemo vlastitim fotografijama.
-          </p>
+          <h2 id="pf-demos" class="h3">Demo projekti</h2>
+          <p class="muted small">Cjeloviti projekti koje smo izradili da pokažemo što možemo napraviti za vaš posao — tvrtke i podaci su izmišljeni.</p>
         </div>
-        <WvGallery :key="active" :items="visibleInspiration" />
+        <div class="project-grid">
+          <WvProjectCard v-for="p in demoProjects" :key="p.slug" :project="p" />
+        </div>
       </section>
+
     </div>
   </section>
 
@@ -57,30 +53,24 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import WvPageHero from '../components/WvPageHero.vue'
 import WvProjectCard from '../components/WvProjectCard.vue'
-import WvGallery from '../components/WvGallery.vue'
 import WvCtaBand from '../components/WvCtaBand.vue'
-import { categories, industries, publicProjects, inspiration } from '../data/portfolio'
+import { categories, publicProjects } from '../data/portfolio'
 
 const route = useRoute()
 const router = useRouter()
 const active = ref('all')
 
-const countFor = (key) =>
-  publicProjects.filter((p) => p.category === key).length + inspiration.filter((i) => i.category === key).length
+const countFor = (key) => publicProjects.filter((p) => p.category === key).length
 
 const filters = [
-  { key: 'all', label: 'Sve', count: publicProjects.length + inspiration.length },
+  { key: 'all', label: 'Sve', count: publicProjects.length },
   ...categories.map((c) => ({ key: c.key, label: c.label, count: countFor(c.key) })).filter((f) => f.count > 0),
 ]
 
 const visibleProjects = computed(() =>
   active.value === 'all' ? publicProjects : publicProjects.filter((p) => p.category === active.value))
-const groupedProjects = computed(() =>
-  industries
-    .map((ind) => ({ ...ind, items: visibleProjects.value.filter((p) => p.industry === ind.key) }))
-    .filter((g) => g.items.length))
-const visibleInspiration = computed(() =>
-  (active.value === 'all' ? inspiration : inspiration.filter((i) => i.category === active.value)).map((i) => ({ image: i.image })))
+const clientProjects = computed(() => visibleProjects.value.filter((p) => !p.demo))
+const demoProjects = computed(() => visibleProjects.value.filter((p) => p.demo))
 
 function setFilter(key) {
   active.value = key
@@ -103,8 +93,6 @@ onMounted(() => {
 .block-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 2rem; padding-bottom: 1.2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--line-strong); }
 .block-head p { max-width: 36rem; }
 .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 3rem); }
-.industry + .industry { margin-top: clamp(3rem, 6vw, 4.5rem); }
-.industry-title { margin-bottom: 1.4rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--petrol); }
 @media (max-width: 760px) {
   .project-grid { grid-template-columns: 1fr; }
   /* mobitel: traka preko cijele širine ekrana, da sa strane ne proviruje sadržaj */
